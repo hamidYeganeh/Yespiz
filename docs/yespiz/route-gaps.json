@@ -1,0 +1,6 @@
+{
+  "scope": "HTTP method and path pattern only. Matching does not verify authorization, schemas or behavior.",
+  "mappedPatterns": 200,
+  "contractOperations": 226,
+  "unmatched": []
+}

@@ -1,0 +1,30 @@
+.gender-choices { display: grid; gap: 10px; }
+.gender-choices button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding-inline: 16px;
+  background: var(--surface-secondary);
+  border: 1px solid transparent;
+  border-radius: var(--panel-radius);
+  font-size: .9375rem;
+  cursor: pointer;
+}
+.gender-choices span {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 21px;
+  height: 21px;
+  border: 1px solid var(--muted);
+}
+.gender-choices [aria-pressed=true] {
+  border-color: var(--focus);
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface-secondary));
+}
+.gender-choices [aria-pressed=true] span {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-foreground);
+}
