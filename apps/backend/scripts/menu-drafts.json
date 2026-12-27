@@ -1,0 +1,2571 @@
+[
+  {
+    "id": "2",
+    "ordinal": 0,
+    "kind": "pizza",
+    "source": {
+      "id": "2",
+      "key": "margherita",
+      "name": "Margherita",
+      "category": "garden",
+      "price": 1700,
+      "ingredients": [
+        "freshBasil",
+        "mozzarella",
+        "tomatoSauce"
+      ],
+      "promo": true,
+      "vegetarian": true,
+      "spicy": false,
+      "image": "/menu/products/margherita.webp",
+      "angledPhoto": "/menu/products/margherita-angled.webp",
+      "offerPhoto": "/menu/products/margherita-offer.webp",
+      "originalPrice": 1900,
+      "rating": 4.7,
+      "ratings": 184,
+      "starCounts": [
+        147,
+        25,
+        8,
+        3,
+        1
+      ]
+    },
+    "rules": [
+      {
+        "key": "freshBasil",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 50
+      },
+      {
+        "key": "mozzarella",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 150
+      },
+      {
+        "key": "tomatoSauce",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 60
+      },
+      {
+        "key": "neapolitan",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 200
+      },
+      {
+        "key": "freshMushrooms",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 120
+      }
+    ]
+  },
+  {
+    "id": "7",
+    "ordinal": 1,
+    "kind": "pizza",
+    "source": {
+      "id": "7",
+      "key": "marinara",
+      "name": "Marinara",
+      "category": "garden",
+      "price": 1100,
+      "ingredients": [
+        "garlic",
+        "oregano",
+        "oil",
+        "tomatoSauce"
+      ],
+      "promo": false,
+      "vegetarian": true,
+      "spicy": false,
+      "image": "/menu/products/marinara.webp",
+      "angledPhoto": "/menu/products/marinara-angled.webp",
+      "offerPhoto": "/menu/products/marinara-offer.webp",
+      "rating": 4.6,
+      "ratings": 100,
+      "starCounts": [
+        70,
+        23,
+        5,
+        1,
+        1
+      ]
+    },
+    "rules": [
+      {
+        "key": "garlic",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "oregano",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "oil",
+        "remove": false,
+        "less": false,
+        "max": 0,
+        "cents": 100
+      },
+      {
+        "key": "tomatoSauce",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 60
+      },
+      {
+        "key": "mozzarella",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 150
+      },
+      {
+        "key": "freshBasil",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 50
+      },
+      {
+        "key": "neapolitan",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 200
+      },
+      {
+        "key": "freshMushrooms",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 120
+      }
+    ]
+  },
+  {
+    "id": "8",
+    "ordinal": 2,
+    "kind": "pizza",
+    "source": {
+      "id": "8",
+      "key": "funghi",
+      "name": "Funghi",
+      "category": "garden",
+      "price": 1400,
+      "ingredients": [
+        "freshMushrooms",
+        "mozzarella",
+        "tomatoSauce"
+      ],
+      "promo": false,
+      "vegetarian": true,
+      "spicy": false,
+      "image": "/menu/products/funghi.webp",
+      "angledPhoto": "/menu/products/funghi-angled.webp",
+      "offerPhoto": "/menu/products/funghi-offer.webp",
+      "rating": 4.6,
+      "ratings": 100,
+      "starCounts": [
+        70,
+        23,
+        5,
+        1,
+        1
+      ]
+    },
+    "rules": [
+      {
+        "key": "freshMushrooms",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 120
+      },
+      {
+        "key": "mozzarella",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 150
+      },
+      {
+        "key": "tomatoSauce",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 60
+      },
+      {
+        "key": "freshBasil",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 50
+      },
+      {
+        "key": "neapolitan",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 200
+      }
+    ]
+  },
+  {
+    "id": "9",
+    "ordinal": 3,
+    "kind": "pizza",
+    "source": {
+      "id": "9",
+      "key": "caprese",
+      "name": "Caprese",
+      "category": "garden",
+      "price": 1500,
+      "ingredients": [
+        "cherry",
+        "freshBasil",
+        "mozzarella",
+        "tomatoSauce"
+      ],
+      "promo": true,
+      "vegetarian": true,
+      "spicy": false,
+      "image": "/menu/products/caprese.webp",
+      "angledPhoto": "/menu/products/caprese-angled.webp",
+      "offerPhoto": "/menu/products/caprese-offer.webp",
+      "originalPrice": 1700,
+      "rating": 4.7,
+      "ratings": 184,
+      "starCounts": [
+        147,
+        25,
+        8,
+        3,
+        1
+      ]
+    },
+    "rules": [
+      {
+        "key": "cherry",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "freshBasil",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 50
+      },
+      {
+        "key": "mozzarella",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 150
+      },
+      {
+        "key": "tomatoSauce",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 60
+      },
+      {
+        "key": "neapolitan",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 200
+      },
+      {
+        "key": "freshMushrooms",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 120
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "ordinal": 4,
+    "kind": "pizza",
+    "source": {
+      "id": "10",
+      "key": "vegetariana",
+      "name": "Vegetariana",
+      "category": "garden",
+      "price": 1600,
+      "ingredients": [
+        "vegetables",
+        "mozzarella",
+        "tomatoSauce"
+      ],
+      "promo": false,
+      "vegetarian": true,
+      "spicy": false,
+      "image": "/menu/products/vegetariana.webp",
+      "angledPhoto": "/menu/products/vegetariana-angled.webp",
+      "offerPhoto": "/menu/products/vegetariana-offer.webp",
+      "rating": 4.6,
+      "ratings": 100,
+      "starCounts": [
+        70,
+        23,
+        5,
+        1,
+        1
+      ]
+    },
+    "rules": [
+      {
+        "key": "vegetables",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "mozzarella",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 150
+      },
+      {
+        "key": "tomatoSauce",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 60
+      },
+      {
+        "key": "freshBasil",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 50
+      },
+      {
+        "key": "neapolitan",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 200
+      },
+      {
+        "key": "freshMushrooms",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 120
+      }
+    ]
+  },
+  {
+    "id": "11",
+    "ordinal": 5,
+    "kind": "pizza",
+    "source": {
+      "id": "11",
+      "key": "spinaci",
+      "name": "Spinaci",
+      "category": "garden",
+      "price": 1500,
+      "ingredients": [
+        "spinach",
+        "sheep",
+        "mozzarella",
+        "tomatoSauce"
+      ],
+      "promo": false,
+      "vegetarian": true,
+      "spicy": false,
+      "image": "/menu/products/spinaci.webp",
+      "angledPhoto": "/menu/products/spinaci-angled.webp",
+      "offerPhoto": "/menu/products/spinaci-offer.webp",
+      "rating": 4.6,
+      "ratings": 100,
+      "starCounts": [
+        70,
+        23,
+        5,
+        1,
+        1
+      ]
+    },
+    "rules": [
+      {
+        "key": "spinach",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "sheep",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "mozzarella",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 150
+      },
+      {
+        "key": "tomatoSauce",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 60
+      },
+      {
+        "key": "freshBasil",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 50
+      },
+      {
+        "key": "neapolitan",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 200
+      },
+      {
+        "key": "freshMushrooms",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 120
+      }
+    ]
+  },
+  {
+    "id": "12",
+    "ordinal": 6,
+    "kind": "pizza",
+    "source": {
+      "id": "12",
+      "key": "carciofini",
+      "name": "Carciofini",
+      "category": "garden",
+      "price": 1600,
+      "ingredients": [
+        "artichokes",
+        "sheep",
+        "cherry",
+        "mozzarella",
+        "tomatoSauce"
+      ],
+      "promo": false,
+      "vegetarian": true,
+      "spicy": false,
+      "image": "/menu/products/carciofini.webp",
+      "angledPhoto": "/menu/products/carciofini-angled.webp",
+      "offerPhoto": "/menu/products/carciofini-offer.webp",
+      "rating": 4.6,
+      "ratings": 100,
+      "starCounts": [
+        70,
+        23,
+        5,
+        1,
+        1
+      ]
+    },
+    "rules": [
+      {
+        "key": "artichokes",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "sheep",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "cherry",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "mozzarella",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 150
+      },
+      {
+        "key": "tomatoSauce",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 60
+      },
+      {
+        "key": "freshBasil",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 50
+      },
+      {
+        "key": "neapolitan",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 200
+      },
+      {
+        "key": "freshMushrooms",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 120
+      }
+    ]
+  },
+  {
+    "id": "13",
+    "ordinal": 7,
+    "kind": "pizza",
+    "source": {
+      "id": "13",
+      "key": "rucola",
+      "name": "Rucola",
+      "category": "garden",
+      "price": 1600,
+      "ingredients": [
+        "rocket",
+        "grana",
+        "cherry",
+        "oil",
+        "mozzarella",
+        "tomatoSauce"
+      ],
+      "promo": false,
+      "vegetarian": true,
+      "spicy": false,
+      "image": "/menu/products/rucola.webp",
+      "angledPhoto": "/menu/products/rucola-angled.webp",
+      "offerPhoto": "/menu/products/rucola-offer.webp",
+      "rating": 4.6,
+      "ratings": 100,
+      "starCounts": [
+        70,
+        23,
+        5,
+        1,
+        1
+      ]
+    },
+    "rules": [
+      {
+        "key": "rocket",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "grana",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "cherry",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "oil",
+        "remove": false,
+        "less": false,
+        "max": 0,
+        "cents": 100
+      },
+      {
+        "key": "mozzarella",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 150
+      },
+      {
+        "key": "tomatoSauce",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 60
+      },
+      {
+        "key": "freshBasil",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 50
+      },
+      {
+        "key": "neapolitan",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 200
+      },
+      {
+        "key": "freshMushrooms",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 120
+      }
+    ]
+  },
+  {
+    "id": "14",
+    "ordinal": 8,
+    "kind": "pizza",
+    "source": {
+      "id": "14",
+      "key": "bufalina",
+      "name": "Bufalina",
+      "category": "garden",
+      "price": 1800,
+      "ingredients": [
+        "buffalo",
+        "rocket",
+        "cherry",
+        "tomatoSauce"
+      ],
+      "promo": false,
+      "vegetarian": true,
+      "spicy": false,
+      "image": "/menu/products/bufalina.webp",
+      "angledPhoto": "/menu/products/bufalina-angled.webp",
+      "offerPhoto": "/menu/products/bufalina-offer.webp",
+      "rating": 4.6,
+      "ratings": 100,
+      "starCounts": [
+        70,
+        23,
+        5,
+        1,
+        1
+      ]
+    },
+    "rules": [
+      {
+        "key": "buffalo",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "rocket",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "cherry",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "tomatoSauce",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 60
+      },
+      {
+        "key": "mozzarella",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 150
+      },
+      {
+        "key": "freshBasil",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 50
+      },
+      {
+        "key": "neapolitan",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 200
+      },
+      {
+        "key": "freshMushrooms",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 120
+      }
+    ]
+  },
+  {
+    "id": "15",
+    "ordinal": 9,
+    "kind": "pizza",
+    "source": {
+      "id": "15",
+      "key": "piccante",
+      "name": "Piccante",
+      "category": "hot",
+      "price": 1700,
+      "ingredients": [
+        "calabrian",
+        "mozzarella",
+        "tomatoSauce"
+      ],
+      "promo": true,
+      "vegetarian": false,
+      "spicy": true,
+      "image": "/menu/products/piccante.webp",
+      "angledPhoto": "/menu/products/piccante-angled.webp",
+      "offerPhoto": "/menu/products/piccante-offer.webp",
+      "originalPrice": 1900,
+      "rating": 4.7,
+      "ratings": 184,
+      "starCounts": [
+        147,
+        25,
+        8,
+        3,
+        1
+      ]
+    },
+    "rules": [
+      {
+        "key": "calabrian",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 200
+      },
+      {
+        "key": "mozzarella",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 150
+      },
+      {
+        "key": "tomatoSauce",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 60
+      },
+      {
+        "key": "freshBasil",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 50
+      },
+      {
+        "key": "freshMushrooms",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 120
+      }
+    ]
+  },
+  {
+    "id": "16",
+    "ordinal": 10,
+    "kind": "pizza",
+    "source": {
+      "id": "16",
+      "key": "diavolo",
+      "name": "Diavolo",
+      "category": "hot",
+      "price": 1800,
+      "ingredients": [
+        "calabrian",
+        "hotChili",
+        "onion",
+        "garlic",
+        "mozzarella",
+        "tomatoSauce"
+      ],
+      "promo": false,
+      "vegetarian": false,
+      "spicy": true,
+      "image": "/menu/products/diavolo.webp",
+      "angledPhoto": "/menu/products/diavolo-angled.webp",
+      "offerPhoto": "/menu/products/diavolo-offer.webp",
+      "rating": 4.6,
+      "ratings": 100,
+      "starCounts": [
+        70,
+        23,
+        5,
+        1,
+        1
+      ]
+    },
+    "rules": [
+      {
+        "key": "calabrian",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 200
+      },
+      {
+        "key": "hotChili",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "onion",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "garlic",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "mozzarella",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 150
+      },
+      {
+        "key": "tomatoSauce",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 60
+      },
+      {
+        "key": "freshBasil",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 50
+      },
+      {
+        "key": "freshMushrooms",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 120
+      }
+    ]
+  },
+  {
+    "id": "17",
+    "ordinal": 11,
+    "kind": "pizza",
+    "source": {
+      "id": "17",
+      "key": "formaggi",
+      "name": "Quattro Formaggi",
+      "category": "white",
+      "price": 1700,
+      "ingredients": [
+        "blend"
+      ],
+      "promo": false,
+      "vegetarian": true,
+      "spicy": false,
+      "image": "/menu/products/formaggi.webp",
+      "angledPhoto": "/menu/products/formaggi-angled.webp",
+      "offerPhoto": "/menu/products/formaggi-offer.webp",
+      "rating": 4.6,
+      "ratings": 100,
+      "starCounts": [
+        70,
+        23,
+        5,
+        1,
+        1
+      ]
+    },
+    "rules": [
+      {
+        "key": "blend",
+        "remove": false,
+        "less": false,
+        "max": 0,
+        "cents": 100
+      },
+      {
+        "key": "mozzarella",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 150
+      },
+      {
+        "key": "tomatoSauce",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 60
+      },
+      {
+        "key": "freshBasil",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 50
+      },
+      {
+        "key": "neapolitan",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 200
+      },
+      {
+        "key": "freshMushrooms",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 120
+      }
+    ]
+  },
+  {
+    "id": "18",
+    "ordinal": 12,
+    "kind": "pizza",
+    "source": {
+      "id": "18",
+      "key": "mortadellaPistachio",
+      "name": "Mortadella & Pistachio",
+      "category": "white",
+      "price": 1900,
+      "ingredients": [
+        "mortadella",
+        "ricotta",
+        "pistachios",
+        "oil"
+      ],
+      "promo": false,
+      "vegetarian": false,
+      "spicy": false,
+      "image": "/menu/products/mortadellaPistachio.webp",
+      "angledPhoto": "/menu/products/mortadellaPistachio-angled.webp",
+      "offerPhoto": "/menu/products/mortadellaPistachio-offer.webp",
+      "rating": 4.6,
+      "ratings": 100,
+      "starCounts": [
+        70,
+        23,
+        5,
+        1,
+        1
+      ]
+    },
+    "rules": [
+      {
+        "key": "mortadella",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "ricotta",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "pistachios",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "oil",
+        "remove": false,
+        "less": false,
+        "max": 0,
+        "cents": 100
+      },
+      {
+        "key": "mozzarella",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 150
+      },
+      {
+        "key": "tomatoSauce",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 60
+      },
+      {
+        "key": "freshBasil",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 50
+      },
+      {
+        "key": "neapolitan",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 200
+      },
+      {
+        "key": "freshMushrooms",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 120
+      }
+    ]
+  },
+  {
+    "id": "19",
+    "ordinal": 13,
+    "kind": "pizza",
+    "source": {
+      "id": "19",
+      "key": "burrataParma",
+      "name": "Burrata & Parma",
+      "category": "white",
+      "price": 2100,
+      "ingredients": [
+        "parmaHam",
+        "burrata",
+        "cherry",
+        "pesto"
+      ],
+      "promo": false,
+      "vegetarian": false,
+      "spicy": false,
+      "image": "/menu/products/burrataParma.webp",
+      "angledPhoto": "/menu/products/burrataParma-angled.webp",
+      "offerPhoto": "/menu/products/burrataParma-offer.webp",
+      "rating": 4.6,
+      "ratings": 100,
+      "starCounts": [
+        70,
+        23,
+        5,
+        1,
+        1
+      ]
+    },
+    "rules": [
+      {
+        "key": "parmaHam",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "burrata",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "cherry",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "pesto",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "mozzarella",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 150
+      },
+      {
+        "key": "tomatoSauce",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 60
+      },
+      {
+        "key": "freshBasil",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 50
+      },
+      {
+        "key": "neapolitan",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 200
+      },
+      {
+        "key": "freshMushrooms",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 120
+      }
+    ]
+  },
+  {
+    "id": "20",
+    "ordinal": 14,
+    "kind": "pizza",
+    "source": {
+      "id": "20",
+      "key": "pollo",
+      "name": "Pollo",
+      "category": "meat",
+      "price": 1800,
+      "ingredients": [
+        "chicken",
+        "peppers",
+        "corn",
+        "buffalo",
+        "tomatoSauce"
+      ],
+      "promo": false,
+      "vegetarian": false,
+      "spicy": false,
+      "image": "/menu/products/pollo.webp",
+      "angledPhoto": "/menu/products/pollo-angled.webp",
+      "offerPhoto": "/menu/products/pollo-offer.webp",
+      "rating": 4.6,
+      "ratings": 100,
+      "starCounts": [
+        70,
+        23,
+        5,
+        1,
+        1
+      ]
+    },
+    "rules": [
+      {
+        "key": "chicken",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "peppers",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "corn",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "buffalo",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "tomatoSauce",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 60
+      },
+      {
+        "key": "mozzarella",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 150
+      },
+      {
+        "key": "freshBasil",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 50
+      },
+      {
+        "key": "neapolitan",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 200
+      },
+      {
+        "key": "freshMushrooms",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 120
+      }
+    ]
+  },
+  {
+    "id": "21",
+    "ordinal": 15,
+    "kind": "pizza",
+    "source": {
+      "id": "21",
+      "key": "salamiPizza",
+      "name": "Salami",
+      "category": "meat",
+      "price": 1600,
+      "ingredients": [
+        "neapolitan",
+        "mozzarella",
+        "tomatoSauce"
+      ],
+      "promo": true,
+      "vegetarian": false,
+      "spicy": false,
+      "image": "/menu/products/salamiPizza.webp",
+      "angledPhoto": "/menu/products/salamiPizza-angled.webp",
+      "offerPhoto": "/menu/products/salamiPizza-offer.webp",
+      "originalPrice": 1800,
+      "rating": 4.7,
+      "ratings": 184,
+      "starCounts": [
+        147,
+        25,
+        8,
+        3,
+        1
+      ]
+    },
+    "rules": [
+      {
+        "key": "neapolitan",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 200
+      },
+      {
+        "key": "mozzarella",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 150
+      },
+      {
+        "key": "tomatoSauce",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 60
+      },
+      {
+        "key": "freshBasil",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 50
+      },
+      {
+        "key": "freshMushrooms",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 120
+      }
+    ]
+  },
+  {
+    "id": "22",
+    "ordinal": 16,
+    "kind": "pizza",
+    "source": {
+      "id": "22",
+      "key": "cardinale",
+      "name": "Cardinale",
+      "category": "meat",
+      "price": 1500,
+      "ingredients": [
+        "ham",
+        "mozzarella",
+        "tomatoSauce"
+      ],
+      "promo": false,
+      "vegetarian": false,
+      "spicy": false,
+      "image": "/menu/products/cardinale.webp",
+      "angledPhoto": "/menu/products/cardinale-angled.webp",
+      "offerPhoto": "/menu/products/cardinale-offer.webp",
+      "rating": 4.6,
+      "ratings": 100,
+      "starCounts": [
+        70,
+        23,
+        5,
+        1,
+        1
+      ]
+    },
+    "rules": [
+      {
+        "key": "ham",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "mozzarella",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 150
+      },
+      {
+        "key": "tomatoSauce",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 60
+      },
+      {
+        "key": "freshBasil",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 50
+      },
+      {
+        "key": "neapolitan",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 200
+      },
+      {
+        "key": "freshMushrooms",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 120
+      }
+    ]
+  },
+  {
+    "id": "23",
+    "ordinal": 17,
+    "kind": "pizza",
+    "source": {
+      "id": "23",
+      "key": "provinciale",
+      "name": "Provinciale",
+      "category": "meat",
+      "price": 1800,
+      "ingredients": [
+        "ham",
+        "speck",
+        "corn",
+        "chili",
+        "mozzarella",
+        "tomatoSauce"
+      ],
+      "promo": false,
+      "vegetarian": false,
+      "spicy": true,
+      "image": "/menu/products/provinciale.webp",
+      "angledPhoto": "/menu/products/provinciale-angled.webp",
+      "offerPhoto": "/menu/products/provinciale-offer.webp",
+      "rating": 4.6,
+      "ratings": 100,
+      "starCounts": [
+        70,
+        23,
+        5,
+        1,
+        1
+      ]
+    },
+    "rules": [
+      {
+        "key": "ham",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "speck",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "corn",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "chili",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "mozzarella",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 150
+      },
+      {
+        "key": "tomatoSauce",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 60
+      },
+      {
+        "key": "freshBasil",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 50
+      },
+      {
+        "key": "neapolitan",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 200
+      },
+      {
+        "key": "freshMushrooms",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 120
+      }
+    ]
+  },
+  {
+    "id": "24",
+    "ordinal": 18,
+    "kind": "pizza",
+    "source": {
+      "id": "24",
+      "key": "capricciosa",
+      "name": "Capricciosa",
+      "category": "meat",
+      "price": 1800,
+      "ingredients": [
+        "ham",
+        "mushrooms",
+        "olives",
+        "artichokes",
+        "mozzarella",
+        "tomatoSauce"
+      ],
+      "promo": false,
+      "vegetarian": false,
+      "spicy": false,
+      "image": "/menu/products/capricciosa.webp",
+      "angledPhoto": "/menu/products/capricciosa-angled.webp",
+      "offerPhoto": "/menu/products/capricciosa-offer.webp",
+      "rating": 4.6,
+      "ratings": 100,
+      "starCounts": [
+        70,
+        23,
+        5,
+        1,
+        1
+      ]
+    },
+    "rules": [
+      {
+        "key": "ham",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "mushrooms",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 120
+      },
+      {
+        "key": "olives",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "artichokes",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "mozzarella",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 150
+      },
+      {
+        "key": "tomatoSauce",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 60
+      },
+      {
+        "key": "freshBasil",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 50
+      },
+      {
+        "key": "neapolitan",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 200
+      }
+    ]
+  },
+  {
+    "id": "25",
+    "ordinal": 19,
+    "kind": "pizza",
+    "source": {
+      "id": "25",
+      "key": "roma",
+      "name": "Roma",
+      "category": "meat",
+      "price": 1900,
+      "ingredients": [
+        "ham",
+        "speck",
+        "neapolitan",
+        "mozzarella",
+        "tomatoSauce"
+      ],
+      "promo": false,
+      "vegetarian": false,
+      "spicy": false,
+      "image": "/menu/products/roma.webp",
+      "angledPhoto": "/menu/products/roma-angled.webp",
+      "offerPhoto": "/menu/products/roma-offer.webp",
+      "rating": 4.6,
+      "ratings": 100,
+      "starCounts": [
+        70,
+        23,
+        5,
+        1,
+        1
+      ]
+    },
+    "rules": [
+      {
+        "key": "ham",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "speck",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "neapolitan",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 200
+      },
+      {
+        "key": "mozzarella",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 150
+      },
+      {
+        "key": "tomatoSauce",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 60
+      },
+      {
+        "key": "freshBasil",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 50
+      },
+      {
+        "key": "freshMushrooms",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 120
+      }
+    ]
+  },
+  {
+    "id": "26",
+    "ordinal": 20,
+    "kind": "pizza",
+    "source": {
+      "id": "26",
+      "key": "tirolese",
+      "name": "Tirolese",
+      "category": "meat",
+      "price": 1800,
+      "ingredients": [
+        "speck",
+        "mushrooms",
+        "gorgonzola",
+        "mozzarella",
+        "tomatoSauce"
+      ],
+      "promo": false,
+      "vegetarian": false,
+      "spicy": false,
+      "image": "/menu/products/tirolese.webp",
+      "angledPhoto": "/menu/products/tirolese-angled.webp",
+      "offerPhoto": "/menu/products/tirolese-offer.webp",
+      "rating": 4.6,
+      "ratings": 100,
+      "starCounts": [
+        70,
+        23,
+        5,
+        1,
+        1
+      ]
+    },
+    "rules": [
+      {
+        "key": "speck",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "mushrooms",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 120
+      },
+      {
+        "key": "gorgonzola",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "mozzarella",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 150
+      },
+      {
+        "key": "tomatoSauce",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 60
+      },
+      {
+        "key": "freshBasil",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 50
+      },
+      {
+        "key": "neapolitan",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 200
+      }
+    ]
+  },
+  {
+    "id": "27",
+    "ordinal": 21,
+    "kind": "pizza",
+    "source": {
+      "id": "27",
+      "key": "parma",
+      "name": "Parma",
+      "category": "meat",
+      "price": 1900,
+      "ingredients": [
+        "parmaHam",
+        "rocket",
+        "parmesan",
+        "mozzarella",
+        "tomatoSauce"
+      ],
+      "promo": false,
+      "vegetarian": false,
+      "spicy": false,
+      "image": "/menu/products/parma.webp",
+      "angledPhoto": "/menu/products/parma-angled.webp",
+      "offerPhoto": "/menu/products/parma-offer.webp",
+      "rating": 4.6,
+      "ratings": 100,
+      "starCounts": [
+        70,
+        23,
+        5,
+        1,
+        1
+      ]
+    },
+    "rules": [
+      {
+        "key": "parmaHam",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "rocket",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "parmesan",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "mozzarella",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 150
+      },
+      {
+        "key": "tomatoSauce",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 60
+      },
+      {
+        "key": "freshBasil",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 50
+      },
+      {
+        "key": "neapolitan",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 200
+      },
+      {
+        "key": "freshMushrooms",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 120
+      }
+    ]
+  },
+  {
+    "id": "28",
+    "ordinal": 22,
+    "kind": "pizza",
+    "source": {
+      "id": "28",
+      "key": "calzone",
+      "name": "Calzone",
+      "category": "meat",
+      "price": 1600,
+      "ingredients": [
+        "ham",
+        "mushrooms",
+        "mozzarella",
+        "tomatoSauce"
+      ],
+      "promo": false,
+      "vegetarian": false,
+      "spicy": false,
+      "image": "/menu/products/calzone.webp",
+      "angledPhoto": "/menu/products/calzone-angled.webp",
+      "offerPhoto": "/menu/products/calzone-offer.webp",
+      "rating": 4.6,
+      "ratings": 100,
+      "starCounts": [
+        70,
+        23,
+        5,
+        1,
+        1
+      ]
+    },
+    "rules": [
+      {
+        "key": "ham",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "mushrooms",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 120
+      },
+      {
+        "key": "mozzarella",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 150
+      },
+      {
+        "key": "tomatoSauce",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 60
+      },
+      {
+        "key": "freshBasil",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 50
+      },
+      {
+        "key": "neapolitan",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 200
+      }
+    ]
+  },
+  {
+    "id": "29",
+    "ordinal": 23,
+    "kind": "pizza",
+    "source": {
+      "id": "29",
+      "key": "tonno",
+      "name": "Tonno",
+      "category": "seafood",
+      "price": 1600,
+      "ingredients": [
+        "tuna",
+        "onion",
+        "olives",
+        "mozzarella",
+        "tomatoSauce"
+      ],
+      "promo": false,
+      "vegetarian": false,
+      "spicy": false,
+      "image": "/menu/products/tonno.webp",
+      "angledPhoto": "/menu/products/tonno-angled.webp",
+      "offerPhoto": "/menu/products/tonno-offer.webp",
+      "rating": 4.6,
+      "ratings": 100,
+      "starCounts": [
+        70,
+        23,
+        5,
+        1,
+        1
+      ]
+    },
+    "rules": [
+      {
+        "key": "tuna",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "onion",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "olives",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "mozzarella",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 150
+      },
+      {
+        "key": "tomatoSauce",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 60
+      },
+      {
+        "key": "freshBasil",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 50
+      },
+      {
+        "key": "neapolitan",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 200
+      },
+      {
+        "key": "freshMushrooms",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 120
+      }
+    ]
+  },
+  {
+    "id": "30",
+    "ordinal": 24,
+    "kind": "pizza",
+    "source": {
+      "id": "30",
+      "key": "taormina",
+      "name": "Taormina",
+      "category": "seafood",
+      "price": 1700,
+      "ingredients": [
+        "anchovies",
+        "capers",
+        "olives",
+        "cherry",
+        "tomatoSauce"
+      ],
+      "promo": false,
+      "vegetarian": false,
+      "spicy": false,
+      "image": "/menu/products/taormina.webp",
+      "angledPhoto": "/menu/products/taormina-angled.webp",
+      "offerPhoto": "/menu/products/taormina-offer.webp",
+      "rating": 4.6,
+      "ratings": 100,
+      "starCounts": [
+        70,
+        23,
+        5,
+        1,
+        1
+      ]
+    },
+    "rules": [
+      {
+        "key": "anchovies",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "capers",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "olives",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "cherry",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "tomatoSauce",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 60
+      },
+      {
+        "key": "mozzarella",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 150
+      },
+      {
+        "key": "freshBasil",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 50
+      },
+      {
+        "key": "neapolitan",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 200
+      },
+      {
+        "key": "freshMushrooms",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 120
+      }
+    ]
+  },
+  {
+    "id": "31",
+    "ordinal": 25,
+    "kind": "pizza",
+    "source": {
+      "id": "31",
+      "key": "frutti",
+      "name": "Frutti di Mare",
+      "category": "seafood",
+      "price": 2000,
+      "ingredients": [
+        "mixedSeafood",
+        "garlic",
+        "mozzarella",
+        "tomatoSauce"
+      ],
+      "promo": false,
+      "vegetarian": false,
+      "spicy": false,
+      "image": "/menu/products/frutti.webp",
+      "angledPhoto": "/menu/products/frutti-angled.webp",
+      "offerPhoto": "/menu/products/frutti-offer.webp",
+      "rating": 4.6,
+      "ratings": 100,
+      "starCounts": [
+        70,
+        23,
+        5,
+        1,
+        1
+      ]
+    },
+    "rules": [
+      {
+        "key": "mixedSeafood",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "garlic",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "mozzarella",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 150
+      },
+      {
+        "key": "tomatoSauce",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 60
+      },
+      {
+        "key": "freshBasil",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 50
+      },
+      {
+        "key": "neapolitan",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 200
+      },
+      {
+        "key": "freshMushrooms",
+        "remove": false,
+        "less": false,
+        "max": 3,
+        "cents": 120
+      }
+    ]
+  },
+  {
+    "id": "32",
+    "ordinal": 26,
+    "kind": "pizza",
+    "source": {
+      "id": "32",
+      "key": "nutellaBanana",
+      "name": "Nutella & Banana",
+      "category": "dessert",
+      "price": 1300,
+      "ingredients": [
+        "nutellaSpread",
+        "banana",
+        "nuts",
+        "pizzaDough"
+      ],
+      "promo": false,
+      "vegetarian": true,
+      "spicy": false,
+      "image": "/menu/products/nutellaBanana.webp",
+      "angledPhoto": "/menu/products/nutellaBanana-angled.webp",
+      "offerPhoto": "/menu/products/nutellaBanana-offer.webp",
+      "rating": 4.6,
+      "ratings": 100,
+      "starCounts": [
+        70,
+        23,
+        5,
+        1,
+        1
+      ]
+    },
+    "rules": [
+      {
+        "key": "nutellaSpread",
+        "remove": false,
+        "less": false,
+        "max": 0,
+        "cents": 100
+      },
+      {
+        "key": "banana",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "nuts",
+        "remove": true,
+        "less": true,
+        "max": 3,
+        "cents": 100
+      },
+      {
+        "key": "pizzaDough",
+        "remove": false,
+        "less": false,
+        "max": 0,
+        "cents": 100
+      }
+    ]
+  },
+  {
+    "id": "side-cola",
+    "ordinal": 27,
+    "kind": "drink",
+    "source": {
+      "id": "side-cola",
+      "name": "Coca-Cola",
+      "en": "Coca-Cola",
+      "de": "Coca-Cola",
+      "category": "soft",
+      "price": 250,
+      "size": "330 ml",
+      "alcoholFree": false,
+      "image": "/menu/products/side-cola.webp",
+      "angledPhoto": "/menu/products/side-cola-angled.webp"
+    },
+    "rules": []
+  },
+  {
+    "id": "side-zero",
+    "ordinal": 28,
+    "kind": "drink",
+    "source": {
+      "id": "side-zero",
+      "name": "Coca-Cola Zero",
+      "en": "Coca-Cola Zero",
+      "de": "Coca-Cola Zero",
+      "category": "soft",
+      "price": 250,
+      "size": "330 ml",
+      "alcoholFree": false,
+      "image": "/menu/products/side-zero.webp",
+      "angledPhoto": "/menu/products/side-zero-angled.webp"
+    },
+    "rules": []
+  },
+  {
+    "id": "side-sprite",
+    "ordinal": 29,
+    "kind": "drink",
+    "source": {
+      "id": "side-sprite",
+      "name": "Sprite",
+      "en": "Sprite",
+      "de": "Sprite",
+      "category": "soft",
+      "price": 260,
+      "size": "250 ml",
+      "alcoholFree": false,
+      "image": "/menu/products/side-sprite.webp",
+      "angledPhoto": "/menu/products/side-sprite-angled.webp"
+    },
+    "rules": []
+  },
+  {
+    "id": "side-fanta",
+    "ordinal": 30,
+    "kind": "drink",
+    "source": {
+      "id": "side-fanta",
+      "name": "Fanta Orange",
+      "en": "Fanta Orange",
+      "de": "Fanta Orange",
+      "category": "soft",
+      "price": 260,
+      "size": "250 ml",
+      "alcoholFree": false,
+      "image": "/menu/products/side-fanta.webp",
+      "angledPhoto": "/menu/products/side-fanta-angled.webp"
+    },
+    "rules": []
+  },
+  {
+    "id": "side-almdudler",
+    "ordinal": 31,
+    "kind": "drink",
+    "source": {
+      "id": "side-almdudler",
+      "name": "Almdudler",
+      "en": "Almdudler",
+      "de": "Almdudler",
+      "category": "soft",
+      "price": 320,
+      "size": "350 ml",
+      "alcoholFree": false,
+      "image": "/menu/products/side-almdudler.webp",
+      "angledPhoto": "/menu/products/side-almdudler-angled.webp"
+    },
+    "rules": []
+  },
+  {
+    "id": "side-peach",
+    "ordinal": 32,
+    "kind": "drink",
+    "source": {
+      "id": "side-peach",
+      "name": "Rauch Peach Iced Tea",
+      "en": "Rauch Peach Iced Tea",
+      "de": "Rauch Peach Iced Tea",
+      "category": "soft",
+      "price": 310,
+      "size": "330 ml",
+      "alcoholFree": false,
+      "image": "/menu/products/side-peach.webp",
+      "angledPhoto": "/menu/products/side-peach-angled.webp"
+    },
+    "rules": []
+  },
+  {
+    "id": "side-lemon-tea",
+    "ordinal": 33,
+    "kind": "drink",
+    "source": {
+      "id": "side-lemon-tea",
+      "name": "Rauch Lemon Iced Tea",
+      "en": "Rauch Lemon Iced Tea",
+      "de": "Rauch Lemon Iced Tea",
+      "category": "soft",
+      "price": 310,
+      "size": "330 ml",
+      "alcoholFree": false,
+      "image": "/menu/products/side-lemon-tea.webp",
+      "angledPhoto": "/menu/products/side-lemon-tea-angled.webp"
+    },
+    "rules": []
+  },
+  {
+    "id": "side-tonic",
+    "ordinal": 34,
+    "kind": "drink",
+    "source": {
+      "id": "side-tonic",
+      "name": "Schweppes Tonic Water",
+      "en": "Schweppes Tonic Water",
+      "de": "Schweppes Tonic Water",
+      "category": "soft",
+      "price": 290,
+      "size": "200 ml",
+      "alcoholFree": false,
+      "image": "/menu/products/side-tonic.webp",
+      "angledPhoto": "/menu/products/side-tonic-angled.webp"
+    },
+    "rules": []
+  },
+  {
+    "id": "side-bitter",
+    "ordinal": 35,
+    "kind": "drink",
+    "source": {
+      "id": "side-bitter",
+      "name": "Schweppes Bitter Lemon",
+      "en": "Schweppes Bitter Lemon",
+      "de": "Schweppes Bitter Lemon",
+      "category": "soft",
+      "price": 290,
+      "size": "200 ml",
+      "alcoholFree": false,
+      "image": "/menu/products/side-bitter.webp",
+      "angledPhoto": "/menu/products/side-bitter-angled.webp"
+    },
+    "rules": []
+  },
+  {
+    "id": "side-still",
+    "ordinal": 36,
+    "kind": "drink",
+    "source": {
+      "id": "side-still",
+      "name": "Still Water",
+      "en": "Still Water",
+      "de": "Stilles Wasser",
+      "category": "water",
+      "price": 220,
+      "size": "",
+      "alcoholFree": false,
+      "image": "/menu/products/side-still.webp",
+      "angledPhoto": "/menu/products/side-still-angled.webp"
+    },
+    "rules": []
+  },
+  {
+    "id": "side-sparkling",
+    "ordinal": 37,
+    "kind": "drink",
+    "source": {
+      "id": "side-sparkling",
+      "name": "Sparkling Water",
+      "en": "Sparkling Water",
+      "de": "Mineralwasser prickelnd",
+      "category": "water",
+      "price": 240,
+      "size": "",
+      "alcoholFree": false,
+      "image": "/menu/products/side-sparkling.webp",
+      "angledPhoto": "/menu/products/side-sparkling-angled.webp"
+    },
+    "rules": []
+  },
+  {
+    "id": "side-maerzen-300",
+    "ordinal": 38,
+    "kind": "drink",
+    "source": {
+      "id": "side-maerzen-300",
+      "name": "Schladminger Märzen",
+      "en": "Schladminger Märzen",
+      "de": "Schladminger Märzen",
+      "category": "beer",
+      "price": 360,
+      "size": "300 ml",
+      "alcoholFree": false,
+      "image": "/menu/products/side-maerzen-300.webp",
+      "angledPhoto": "/menu/products/side-maerzen-300-angled.webp"
+    },
+    "rules": []
+  },
+  {
+    "id": "side-maerzen-500",
+    "ordinal": 39,
+    "kind": "drink",
+    "source": {
+      "id": "side-maerzen-500",
+      "name": "Schladminger Märzen",
+      "en": "Schladminger Märzen",
+      "de": "Schladminger Märzen",
+      "category": "beer",
+      "price": 490,
+      "size": "500 ml",
+      "alcoholFree": false,
+      "image": "/menu/products/side-maerzen-500.webp",
+      "angledPhoto": "/menu/products/side-maerzen-500-angled.webp"
+    },
+    "rules": []
+  },
+  {
+    "id": "side-radler",
+    "ordinal": 40,
+    "kind": "drink",
+    "source": {
+      "id": "side-radler",
+      "name": "Gösser NaturRadler",
+      "en": "Gösser NaturRadler",
+      "de": "Gösser NaturRadler",
+      "category": "beer",
+      "price": 450,
+      "size": "500 ml",
+      "alcoholFree": false,
+      "image": "/menu/products/side-radler.webp",
+      "angledPhoto": "/menu/products/side-radler-angled.webp"
+    },
+    "rules": []
+  },
+  {
+    "id": "side-naturgold",
+    "ordinal": 41,
+    "kind": "drink",
+    "source": {
+      "id": "side-naturgold",
+      "name": "Gösser NaturGold",
+      "en": "Gösser NaturGold",
+      "de": "Gösser NaturGold",
+      "category": "beer",
+      "price": 430,
+      "size": "500 ml",
+      "alcoholFree": true,
+      "image": "/menu/products/side-naturgold.webp",
+      "angledPhoto": "/menu/products/side-naturgold-angled.webp"
+    },
+    "rules": []
+  }
+]

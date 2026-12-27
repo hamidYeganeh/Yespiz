@@ -2,6 +2,16 @@ import OrderContact from './OrderContact'
 import { useEffect, useState } from 'react'
 import { api } from './panel-api'
 const root = 'admin/operations/orders'
+type DispatchHealth = {
+    heartbeatAt: string | null
+    lastSuccessAt: string | null
+    failures: number
+    waiting: number
+    matching: number
+    due: number
+    lagSeconds: number
+    openRefunds: number
+}
 const labels = {
     claim: 'Take case',
     release: 'Release case',
@@ -264,6 +274,7 @@ export default function Operations({
     openThread: (id: string) => void
 }) {
     const [rows, set] = useState<Row[]>()
+    const [health, setHealth] = useState<DispatchHealth>()
     const [zone, filter] = useState('')
     const [issue, choose] = useState('')
     const [revision, reload] = useState(0)
@@ -274,9 +285,16 @@ export default function Operations({
             timer: number
         async function load() {
             try {
-                const result = await api<Row[]>(root, token)
+                const [result, worker] = await Promise.all([
+                    api<Row[]>(root, token),
+                    api<DispatchHealth>(
+                        'admin/operations/dispatch',
+                        token,
+                    ).catch(() => undefined),
+                ])
                 if (live) {
                     set(result)
+                    setHealth(worker)
                     fail(false)
                 }
             } catch {
@@ -305,6 +323,34 @@ export default function Operations({
     return (
         <section>
             <h2>Order operations · {visible?.length ?? '…'}</h2>
+            {health && (
+                <section aria-label="Dispatch health">
+                    <strong>
+                        Dispatch · {health.matching} matching · {health.waiting}{' '}
+                        waitlisted
+                    </strong>
+                    <p>
+                        {health.due} due · Oldest delay {health.lagSeconds}s ·{' '}
+                        {health.openRefunds} open refunds
+                    </p>
+                    <p>
+                        Scheduled worker ·{' '}
+                        {health.heartbeatAt
+                            ? new Date(health.heartbeatAt).toLocaleString()
+                            : 'No scheduled run recorded'}{' '}
+                        · {health.failures} total errors
+                    </p>
+                    {(health.lagSeconds > 60 ||
+                        (health.heartbeatAt &&
+                            Date.now() - Date.parse(health.heartbeatAt) >
+                                120000)) && (
+                        <p role="alert">
+                            Dispatch may be delayed. Check the scheduled worker
+                            and database.
+                        </p>
+                    )}
+                </section>
+            )}
             <label>
                 Region
                 <select value={zone} onChange={(e) => filter(e.target.value)}>

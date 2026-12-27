@@ -16959,6 +16959,62 @@
           }
         }
       }
+    },
+    "/api/v1/admin/operations/dispatch": {
+      "get": {
+        "operationId": "getDispatchHealth",
+        "tags": [
+          "operations"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DispatchHealth"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/api/v1/internal/dispatch": {
+      "get": {
+        "operationId": "getDispatchRun",
+        "tags": [
+          "operations"
+        ],
+        "security": [
+          {
+            "cron": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DispatchRun"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -16976,6 +17032,11 @@
         "type": "apiKey",
         "in": "header",
         "name": "Stripe-Signature"
+      },
+      "cron": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "CRON_SECRET configured on the backend only"
       }
     },
     "schemas": {
@@ -23847,6 +23908,102 @@
           "clientSecret"
         ],
         "additionalProperties": false
+      },
+      "DispatchHealth": {
+        "type": "object",
+        "properties": {
+          "heartbeatAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "lastSuccessAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "failures": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "matching": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "waiting": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "due": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "lagSeconds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "openRefunds": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "heartbeatAt",
+          "lastSuccessAt",
+          "failures",
+          "matching",
+          "waiting",
+          "due",
+          "lagSeconds",
+          "openRefunds"
+        ],
+        "additionalProperties": false
+      },
+      "DispatchRun": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "const": true
+              },
+              "duplicate": {
+                "const": true
+              }
+            },
+            "required": [
+              "ok",
+              "duplicate"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "const": true
+              },
+              "passes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "processed": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "ok",
+              "passes",
+              "processed"
+            ],
+            "additionalProperties": false
+          }
+        ]
       }
     },
     "responses": {

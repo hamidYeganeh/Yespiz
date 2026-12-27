@@ -1,0 +1,88 @@
+// Preview builds must never migrate the production database.
+if (process.env.VERCEL_ENV === 'production') {
+  const required = [
+    'DATABASE_URL',
+    'MIGRATION_DATABASE_URL',
+    'OTP_SECRET',
+    'CRON_SECRET',
+    'WEB_ORIGINS',
+    'RESEND_API_KEY',
+    'RESEND_FROM',
+    'STRIPE_SECRET_KEY',
+    'STRIPE_WEBHOOK_SECRET',
+    'TWILIO_ACCOUNT_SID',
+    'TWILIO_API_KEY_SID',
+    'TWILIO_API_KEY_SECRET',
+    'GOOGLE_CLIENT_ID',
+    'APPLE_SERVICE_ID',
+  ];
+  const missing = required.filter((key) => !process.env[key]?.trim());
+  if (process.env.AUTO_INVITE_FIRST_ADMIN === 'true') {
+    const origin = process.env.ADMIN_ORIGIN;
+    if (
+      !origin ||
+      !process.env.WEB_ORIGINS?.split(',')
+        .map((x) => x.trim())
+        .includes(origin)
+    )
+      missing.push('ADMIN_ORIGIN in WEB_ORIGINS');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(process.env.FIRST_ADMIN_EMAIL || ''))
+      missing.push('FIRST_ADMIN_EMAIL');
+  }
+  if (!process.env.TWILIO_MESSAGING_SERVICE_SID && !process.env.TWILIO_FROM)
+    missing.push('TWILIO_MESSAGING_SERVICE_SID or TWILIO_FROM');
+  if (missing.length)
+    throw Error('Missing production variables: ' + missing.join(', '));
+  if (
+    process.env.CRON_SECRET.trim().length < 16 ||
+    process.env.OTP_SECRET.trim().length < 32 ||
+    process.env.CRON_SECRET === process.env.OTP_SECRET
+  )
+    throw Error('Use distinct random secrets for cron (16+) and OTP (32+)');
+  for (const origin of process.env.WEB_ORIGINS.split(',')) {
+    const url = new URL(origin.trim());
+    if (url.protocol !== 'https:' || url.origin !== origin.trim())
+      throw Error(
+        'WEB_ORIGINS requires HTTPS origins without a trailing slash',
+      );
+  }
+  if (process.argv.includes('--check'))
+    console.log('Production variable checks passed');
+  else {
+    await import('./migrate.mjs');
+    const { default: pg } = await import('pg');
+    const client = new pg.Client({
+      connectionString: process.env.DATABASE_URL,
+      connectionTimeoutMillis: 10000,
+    });
+    await client.connect();
+    try {
+      const {
+        rows: [check],
+      } = await client.query(`SELECT
+        has_table_privilege('dispatch_worker','INSERT') AND has_table_privilege('dispatch_worker','UPDATE')
+        AND has_table_privilege('kitchen_offers','INSERT') AND has_table_privilege('orders','UPDATE')
+        AND has_table_privilege('trip_position','DELETE') AND has_table_privilege('stripe_intents','UPDATE')
+        AND has_table_privilege('accounts','SELECT') AS ready`);
+      if (!check.ready)
+        throw Error(
+          'Missing runtime database grants. Check the application role.',
+        );
+      const { storeDrafts } = await import('./store-drafts.ts');
+      const { readFileSync } = await import('node:fs');
+      const drafts = JSON.parse(
+        readFileSync(new URL('./menu-drafts.json', import.meta.url), 'utf8'),
+      );
+      await client.query('BEGIN');
+      try {
+        console.log('Unpublished products:', await storeDrafts(client, drafts));
+        await client.query('COMMIT');
+      } catch (error) {
+        await client.query('ROLLBACK');
+        throw error;
+      }
+    } finally {
+      await client.end();
+    }
+  }
+}

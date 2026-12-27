@@ -1,0 +1,25 @@
+name: yespiz-local
+services:
+  db:
+    image: postgis/postgis:17-3.6-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: yespiz
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set local database password}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pg17:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "yespiz"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  mail:
+    image: axllent/mailpit:v1.22.3
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1125:1025"
+      - "127.0.0.1:8025:8025"
+volumes:
+  pg17:
