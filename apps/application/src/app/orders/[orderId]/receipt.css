@@ -104,7 +104,7 @@
 }
 .receipt-facts dd { margin-top: .125rem; user-select: text; -webkit-user-select: text; }
 .receipt-facts > div + div, .receipt-items li + li { border-top: 1px solid color-mix(in srgb, currentColor 10%, transparent); }
-.receipt-items h2 {
+.receipt-items > h2 {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -113,7 +113,7 @@
   font-size: 1.125rem;
   letter-spacing: -.025em;
 }
-.receipt-items h2 span, .receipt-items li small {
+.receipt-items > h2 > span, .receipt-items li small {
   display: block;
   color: var(--muted);
   font-size: .8125rem;
@@ -128,7 +128,7 @@
   padding-block: .625rem;
 }
 .receipt-items img { width: 100%; aspect-ratio: 1; object-fit: contain; }
-.receipt-items b {
+.receipt-items > p > b, .receipt-items li b {
   border-radius: 999px;
   background: var(--surface);
   padding: .3rem .6rem;

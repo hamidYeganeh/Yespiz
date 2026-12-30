@@ -794,6 +794,8 @@ export async function verifyMarkets(url, db, code, first, second) {
       const chat = customer.getByRole('dialog',{name:'Message courier'});
       await chat.getByRole('textbox').fill('Where should we meet?');
       await review(customer,'courier-chat');
+      const heading = await chat.getByRole('heading').boundingBox();
+      assert.ok(heading && heading.width > 100 && heading.height < 68, 'Courier chat heading must fit in two lines');
       await chat.getByRole('button',{name:'Close',exact:true}).click();
       await chat.waitFor({state:'hidden'});
       await customer.getByRole('button',{name:'Message courier'}).click();
