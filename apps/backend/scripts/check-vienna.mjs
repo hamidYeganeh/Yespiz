@@ -4,11 +4,15 @@ import { PGlite } from '@electric-sql/pglite';
 import { migrate } from '../src/migrations.ts';
 import { initializeVienna } from './vienna.mjs';
 import { storeDrafts } from './store-drafts.ts';
+import { catalogEntries } from './import-catalog.ts';
 import drafts from './menu-drafts.json' with { type: 'json' };
 import { deliveryZone } from '../src/features/markets/delivery-zone.ts';
 
 const db = new PGlite();
 try {
+  assert.deepEqual(drafts, JSON.parse(JSON.stringify(catalogEntries())),
+    'Refresh menu-drafts.json from the application before releasing');
+  console.log('Vienna app menu matches all draft sources and recipe rules:', drafts.length);
   await migrate({ query: (q, args) => db.query(q, args), script: q => db.exec(q) },
     resolve(import.meta.dirname, '../migrations'));
   await db.transaction(async sql => {

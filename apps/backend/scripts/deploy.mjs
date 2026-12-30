@@ -103,6 +103,16 @@ if (process.env.VERCEL_ENV === 'production' || checkOnly) {
           const { initializeVienna } = await import('./vienna.mjs');
           await initializeVienna(client);
         }
+        if (catalogOnly) {
+          const { rows } = await client.query(`
+            SELECT d.kind, count(*)::int AS matching
+            FROM city_catalog_drafts d JOIN markets m ON m.id=d.city_id
+            JOIN jsonb_to_recordset($1::jsonb) AS a(id text,ordinal integer,kind text,source jsonb,rules jsonb)
+              ON (d.id,d.ordinal,d.kind,d.source,d.rules)=(a.id,a.ordinal,a.kind,a.source,a.rules)
+            WHERE m.kind='cities' AND m.data->>'name'='Wien'
+            GROUP BY d.kind ORDER BY d.kind`, [JSON.stringify(drafts)]);
+          console.log('Vienna matching application drafts:', JSON.stringify(rows));
+        }
         await client.query('COMMIT');
       } catch (error) {
         await client.query('ROLLBACK');
