@@ -1,6 +1,6 @@
-import type { INestApplication } from '@nestjs/common';
+import { ServiceUnavailableException, type INestApplication } from '@nestjs/common';
 import type { Request, Response } from 'express';
-import { map, mergeMap } from 'rxjs';
+import { map, mergeMap, of } from 'rxjs';
 import { RideEvents } from './features/courier/ride-events.js';
 
 export function configureApi(app: INestApplication) {
@@ -21,6 +21,16 @@ export function configureApi(app: INestApplication) {
       const res = context.switchToHttp().getResponse<Response>();
       const cookieMode = req.get('X-Yespiz-Session') === 'cookie';
       res.setHeader('Cache-Control', 'no-store');
+      if (process.env.YESPIZ_CATALOG_ONLY === '1') {
+        const path = req.path.replace(/\/$/, '');
+        const publicRead = ['GET', 'HEAD'].includes(req.method) &&
+          /^\/api\/v1\/(health\/(live|ready)|resources\/locations\/cities|menu\/(recipes|items(\/[^/]+(\/reviews)?)?)|offers(\/[^/]+)?)$/.test(path);
+        if (!publicRead) {
+          if (req.method === 'GET' && path === '/api/v1/account/auth/providers')
+            return of({ providers: {} });
+          throw new ServiceUnavailableException('CATALOG_ONLY');
+        }
+      }
       const response = next.handle();
       const push =
         process.env.YESPIZ_EXTERNAL_WORKER !== '1' &&

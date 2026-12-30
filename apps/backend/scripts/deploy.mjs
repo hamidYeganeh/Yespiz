@@ -6,12 +6,18 @@ if (process.env.VERCEL_ENV === 'production' || checkOnly) {
     await import('../src/neon.ts');
     process.env.MIGRATION_DATABASE_URL = process.env.DATABASE_URL;
   }
+  // Only an explicit read-only deployment may start before onboarding providers.
+  // release:check always validates the full ordering configuration.
+  const catalogOnly = !checkOnly && process.env.YESPIZ_CATALOG_ONLY === '1';
+  process.env.MIGRATION_DATABASE_URL ||= process.env.DATABASE_URL_UNPOOLED;
   const required = [
     'DATABASE_URL',
     'MIGRATION_DATABASE_URL',
+    'WEB_ORIGINS',
+  ];
+  if (!catalogOnly) required.push(
     'OTP_SECRET',
     'CRON_SECRET',
-    'WEB_ORIGINS',
     'RESEND_API_KEY',
     'RESEND_FROM',
     'STRIPE_SECRET_KEY',
@@ -25,7 +31,7 @@ if (process.env.VERCEL_ENV === 'production' || checkOnly) {
     'YESRIDE_FCM_PROJECT',
     'YESRIDE_FCM_EMAIL',
     'YESRIDE_FCM_KEY',
-  ];
+  );
   const missing = required.filter((key) => !process.env[key]?.trim());
   if (process.env.AUTO_INVITE_FIRST_ADMIN === 'true') {
     const origin = process.env.ADMIN_ORIGIN;
@@ -39,15 +45,15 @@ if (process.env.VERCEL_ENV === 'production' || checkOnly) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(process.env.FIRST_ADMIN_EMAIL || ''))
       missing.push('FIRST_ADMIN_EMAIL');
   }
-  if (!process.env.TWILIO_MESSAGING_SERVICE_SID && !process.env.TWILIO_FROM)
+  if (!catalogOnly && !process.env.TWILIO_MESSAGING_SERVICE_SID && !process.env.TWILIO_FROM)
     missing.push('TWILIO_MESSAGING_SERVICE_SID or TWILIO_FROM');
   if (missing.length)
     throw Error('Missing production variables: ' + missing.join(', '));
-  if (
+  if (!catalogOnly && (
     process.env.CRON_SECRET.trim().length < 16 ||
     process.env.OTP_SECRET.trim().length < 32 ||
     process.env.CRON_SECRET === process.env.OTP_SECRET
-  )
+  ))
     throw Error('Use distinct random secrets for cron (16+) and OTP (32+)');
   for (const origin of process.env.WEB_ORIGINS.split(',')) {
     const url = new URL(origin.trim());
@@ -56,7 +62,7 @@ if (process.env.VERCEL_ENV === 'production' || checkOnly) {
         'WEB_ORIGINS requires HTTPS origins without a trailing slash',
       );
   }
-  if (!/^[1-9]\d{0,6}$/.test(process.env.YESRIDE_DELIVERY_CENTS))
+  if (!catalogOnly && !/^[1-9]\d{0,6}$/.test(process.env.YESRIDE_DELIVERY_CENTS))
     throw Error('Delivery fee must be specified in positive euro cents');
   if (checkOnly) console.log('Production variable checks passed');
   else {
