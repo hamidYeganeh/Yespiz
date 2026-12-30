@@ -1,24 +1,16 @@
-// Datenquelle: Stadt Wien – data.wien.gv.at, Landesgrenze Wien (CC BY 4.0).
-// https://www.data.gv.at/katalog/dataset/86c29af5-c52c-423d-8764-82c1bb037936
+// © BEV 2026, Verwaltungsgrenzen (VGD), Stichtag 01.04.2026, CC BY 4.0.
+// https://data.bev.gv.at/geonetwork/srv/api/records/2d7b8f24-deb9-42eb-82f2-c7c1c7ff7075
 // https://creativecommons.org/licenses/by/4.0/
+// Union of all 89 cadastral areas of municipality 90001. Transformed from
+// EPSG:31287 to WGS84 (MGI to WGS 84 (8)), rounded to eight decimals.
+import { readFileSync } from 'node:fs';
 import { booleanPointInPolygon } from '@turf/boolean-point-in-polygon';
 import { createHash } from 'node:crypto';
 
 export async function boundary() {
-  const url = 'https://data.wien.gv.at/daten/geo?service=WFS&request=GetFeature&version=1.0.0&typeName=ogdwien:LANDESGRENZEOGD&outputFormat=json&srsName=EPSG:4326';
-  const res = await fetch(url, { signal: AbortSignal.timeout(45000) });
-  if (!res.ok) {
-    if (process.env.VERCEL_ENV === 'preview') {
-      console.log('Vienna WFS response:', (await res.text()).replace(/<[^>]+>/g, ' ').trim().slice(0,350));
-      const caps = await fetch('https://data.wien.gv.at/daten/geo?service=WFS&request=GetCapabilities&version=1.1.0');
-      const xml = await caps.text();
-      console.log('Vienna WFS layers:', caps.status, xml.match(/ogdwien:[A-Z0-9_]*GRENZE[A-Z0-9_]*/gi)?.slice(0,20));
-    }
-    throw Error('Vienna WFS status ' + res.status);
-  }
-  const data = await res.json();
-  const shape = data.features?.[0]?.geometry;
-  if (data.features?.length !== 1 || !['MultiPolygon', 'Polygon'].includes(shape?.type))
+  const raw = readFileSync(new URL('./vienna-boundary.json', import.meta.url));
+  const shape = JSON.parse(raw);
+  if (!['MultiPolygon', 'Polygon'].includes(shape?.type))
     throw Error('Expected one Vienna boundary');
   const rings = shape.type === 'Polygon' ? shape.coordinates : shape.coordinates.flat();
   const points = rings.flat();
@@ -30,7 +22,7 @@ export async function boundary() {
     booleanPointInPolygon([16.57, 48.11], shape))
     throw Error('Unexpected Vienna coordinates or extent');
   const geometry = { type: shape.type, coordinates: shape.coordinates };
-  const digest = createHash('sha256').update(JSON.stringify(geometry)).digest('hex');
+  const digest = createHash('sha256').update(raw).digest('hex');
   console.log('Vienna boundary:', points.length, 'vertices', digest);
   return { geometry, digest };
 }

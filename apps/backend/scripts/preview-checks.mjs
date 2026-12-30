@@ -2,10 +2,7 @@ import { execFileSync } from 'node:child_process';
 
 // Preview tests use ephemeral PGlite. Never pass deployment credentials to tests.
 if (process.env.VERCEL_ENV === 'preview') {
-  if (process.env.VERCEL_GIT_COMMIT_REF === 'stabilization/vercel-rc') {
-    const { boundary } = await import('./vienna.mjs');
-    await boundary();
-  }
+  run(process.execPath, 'scripts/check-vienna.mjs');
   const env = { PATH: process.env.PATH, CI: 'true', NODE_ENV: 'test' };
   const run = (command, ...args) =>
     execFileSync(command, args, { env, stdio: 'inherit' });
