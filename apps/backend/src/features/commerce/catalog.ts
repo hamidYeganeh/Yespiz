@@ -358,12 +358,19 @@ export class Catalog {
   getRecipes(@Req() req: Request) {
     return this.db.transaction(async (sql) => {
       const city = await catalogCity(sql, req);
-      const release = await displayMenu(sql, city.id);
+      const {
+        rows: [release],
+      } = await sql.query(
+        'SELECT revision,recipes FROM catalog_releases WHERE city_id=$1 ORDER BY revision DESC LIMIT 1',
+        [city.id],
+      );
       if (
         req.query.revision !== undefined &&
         String(Number(release?.revision ?? 0)) !== req.query.revision
       )
         throw new ConflictException();
+      if (!release && process.env.YESPIZ_CATALOG_ONLY === '1')
+        return (await displayMenu(sql, city.id)).recipes;
       return release?.recipes ?? {};
     });
   }
