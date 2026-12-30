@@ -601,7 +601,9 @@ export async function checkService(
   const free = new Map<string, number>();
   for (const row of open) {
     const id = String(row.id);
-    free.set(id, (await ovenCapacity(sql, id, instant)).free);
+    const capacity = await ovenCapacity(sql, id, instant);
+    free.set(id, capacity.free);
+    if (!data.basket && capacity.free > 0) break;
   }
   if (open.length && !data.basket && ![...free.values()].some((n) => n > 0))
     status = 'NO_CAPACITY';
@@ -610,14 +612,16 @@ export async function checkService(
   if (data.basket && status === 'AVAILABLE') {
     const catalog = await publishedRelease(sql, String(hit.city_id));
     const checked = calculateBasket(data.basket, catalog);
-    const matches = await availableStock(
-      sql,
-      open.map((b) => String(b.id)),
-      catalog.revision,
-      checked.demand,
-      instant,
-    );
-    if (checked.unavailable.length || !matches.length) {
+    const matches = checked.unavailable.length
+      ? []
+      : await availableStock(
+          sql,
+          open.map((b) => String(b.id)),
+          catalog.revision,
+          checked.demand,
+          instant,
+        );
+    if (!matches.length) {
       status = 'BASKET_UNAVAILABLE';
       unavailable = checked.unavailable.length
         ? checked.unavailable
