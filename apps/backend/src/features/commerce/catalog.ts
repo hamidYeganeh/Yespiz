@@ -153,6 +153,20 @@ export async function publishedRelease(sql: Sql, city: string) {
     revision: Number(row?.revision ?? 0),
   };
 }
+async function displayMenu(sql: Sql, city: string) {
+  const release = await published(sql, city);
+  if (release.revision || process.env.YESPIZ_CATALOG_ONLY !== '1') return release;
+  const { rows } = await sql.query('SELECT products FROM catalog_display WHERE city_id=$1', [city]);
+  const list = (rows[0]?.products ?? []) as Pick<Draft, 'id' | 'source' | 'rules'>[];
+  const products = list.map(d => ({
+    ...d, enabled: false, promo: false, packaging: null, approved_price: null,
+    allergens: null, cross_contact: 'Allergen information pending / Allergenangaben ausstehend',
+  }));
+  return {
+    revision: 0, recipes: recipes(products),
+    items: products.map(d => ({ ...view(d), alcoholFree: d.source.alcoholFree })),
+  };
+}
 export async function published(sql: Sql, city: string) {
   const release = await publishedRelease(sql, city);
   const { items } = release;
@@ -273,7 +287,7 @@ export class Catalog {
     );
     return this.db.transaction(async (sql) => {
       const city = await catalogCity(sql, req);
-      const data = await published(sql, city.id);
+      const data = await displayMenu(sql, city.id);
       const categories = query.cuisines?.toString().split(',') ?? [];
       const words = query.query?.toLowerCase().trim().split(/\s+/) ?? [];
       const items = data.items.filter((i) => {
@@ -312,7 +326,7 @@ export class Catalog {
   item(@Req() req: Request) {
     return this.db.transaction(async (sql) => {
       const item = (
-        await published(sql, (await catalogCity(sql, req)).id)
+        await displayMenu(sql, (await catalogCity(sql, req)).id)
       ).items.find((i) => i.id === req.params.id);
       if (!item) throw new NotFoundException();
       return item;
@@ -344,12 +358,7 @@ export class Catalog {
   getRecipes(@Req() req: Request) {
     return this.db.transaction(async (sql) => {
       const city = await catalogCity(sql, req);
-      const {
-        rows: [release],
-      } = await sql.query(
-        'SELECT revision,recipes FROM catalog_releases WHERE city_id=$1 ORDER BY revision DESC LIMIT 1',
-        [city.id],
-      );
+      const release = await displayMenu(sql, city.id);
       if (
         req.query.revision !== undefined &&
         String(Number(release?.revision ?? 0)) !== req.query.revision
