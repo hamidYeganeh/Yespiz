@@ -25,7 +25,21 @@ export function configureApi(app: INestApplication) {
         const path = req.path.replace(/\/$/, '');
         const publicRead = ['GET', 'HEAD'].includes(req.method) &&
           /^\/api\/v1\/(health\/(live|ready)|resources\/locations\/cities|menu\/(recipes|items(\/[^/]+(\/reviews)?)?)|offers(\/[^/]+)?)$/.test(path);
-        if (!publicRead) {
+        // These controllers still verify the invitation, password, OTP and admin session.
+        const adminReady = Boolean(process.env.FIRST_ADMIN_EMAIL &&
+          process.env.RESEND_API_KEY && process.env.RESEND_FROM &&
+          (process.env.OTP_SECRET?.length ?? 0) >= 32);
+        const adminSetup = adminReady && (
+          (req.method === 'POST' &&
+            /^\/api\/v1\/admin\/account\/auth\/(invitations\/accept|sign-in|otp|otp\/confirm|password\/reset|sign-out)$/.test(path)) ||
+          (req.method === 'GET' &&
+            /^\/api\/v1\/admin\/(account\/roles\/requests|resources\/(locations\/(countries|cities|zones)|menu\/items))$/.test(path)) ||
+          (req.method === 'PUT' &&
+            /^\/api\/v1\/admin\/resources\/menu\/items\/[^/]+\/(price|recipes|review)$/.test(path)) ||
+          (req.method === 'POST' &&
+            /^\/api\/v1\/admin\/resources\/menu\/versions(\/publish)?$/.test(path))
+        );
+        if (!publicRead && !adminSetup) {
           if (req.method === 'GET' && path === '/api/v1/account/auth/providers')
             return of({ providers: {} });
           throw new ServiceUnavailableException('CATALOG_ONLY');

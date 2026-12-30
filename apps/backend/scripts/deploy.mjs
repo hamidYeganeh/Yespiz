@@ -111,5 +111,15 @@ if (process.env.VERCEL_ENV === 'production' || checkOnly) {
     } finally {
       await client.end();
     }
+    // Opt in for one reviewed release. A redeploy cannot replace a live invitation.
+    const inviteRelease = process.env.YESPIZ_ADMIN_INVITE_RELEASE_SHA;
+    if (catalogOnly && inviteRelease && /^[a-f0-9]{40}$/.test(inviteRelease) &&
+        inviteRelease === process.env.VERCEL_GIT_COMMIT_SHA) {
+      if (!process.env.FIRST_ADMIN_EMAIL || !process.env.RESEND_API_KEY ||
+          !process.env.RESEND_FROM || (process.env.OTP_SECRET?.length ?? 0) < 32 ||
+          !process.env.WEB_ORIGINS.split(',').map(o => o.trim()).includes(process.env.ADMIN_ORIGIN))
+        throw Error('Administrator email configuration incomplete');
+      await import('./invite-admin.mjs');
+    }
   }
 }

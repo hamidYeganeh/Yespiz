@@ -23,6 +23,11 @@ export class OtpMail {
     if (key) {
       const from = process.env.RESEND_FROM?.trim();
       if (!from) throw new ServiceUnavailableException('Resend sender missing');
+      if (process.env.YESPIZ_CATALOG_ONLY === '1' || /@resend\.dev>?$/i.test(from)) {
+        const owner = process.env.FIRST_ADMIN_EMAIL?.trim().toLowerCase();
+        if (!owner || to.trim().toLowerCase() !== owner)
+          throw new ServiceUnavailableException('Email delivery restricted');
+      }
       try {
         const response = await fetch('https://api.resend.com/emails', {
           method: 'POST',
