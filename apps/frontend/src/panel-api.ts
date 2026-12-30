@@ -20,6 +20,10 @@ export async function api<T>(
         },
         body: JSON.stringify(data),
     })
-    if (!res.ok) throw Error(String(res.status))
+    if (!res.ok) {
+        if (res.status === 503 && (await res.json().catch(() => null))?.message === 'CATALOG_ONLY')
+            throw Error('CATALOG_ONLY')
+        throw Error(String(res.status))
+    }
     return res.json()
 }

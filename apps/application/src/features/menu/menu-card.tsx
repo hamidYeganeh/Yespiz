@@ -96,7 +96,7 @@ export function MenuCard({ item, eager = false, vertical = false, graphic = fals
         {!footerPrice && <b>{price}</b>}
         {availability && <small>{availability}</small>}
       </Card.Content>
-      {!quickAdd && <span aria-hidden="true" className="menu-card-bag"><Icon name="shopping-bag" /></span>}
+      {!quickAdd && !availability && <span aria-hidden="true" className="menu-card-bag"><Icon name="shopping-bag" /></span>}
     </Link>
     {quickAdd && image && <div className={graphic ? "menu-card-footer" : "menu-card-quick-control"}>
       {footerPrice && <strong>{price}</strong>}
@@ -113,7 +113,7 @@ export function LiveMenuCard({ item, vertical, graphic, hideSave, availability }
   const name = item.name ?? item.id;
   const image = catalogImage(item);
   if (vertical) return <MenuCard item={{ id: item.id, image, price: item.price / 100 }} liveName={name}
-    vertical hideSave={hideSave || !presentation} availability={availability} />;
+    vertical hideSave={hideSave || !presentation || !item.available} availability={availability} />;
   if (presentation && image) return <MenuCard item={{ ...presentation, image, price: item.price / 100, ingredients: item.ingredients }} liveName={name}
     graphic={graphic} hideSave={hideSave} availability={availability} />;
   return <Card><Card.Content><Link href={`/menu/${encodeURIComponent(item.id)}`}>

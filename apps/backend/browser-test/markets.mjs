@@ -54,6 +54,65 @@ async function review(page, name) {
   await page.setViewportSize(size);
 }
 
+export async function verifyBrowsing(url, db, code, items) {
+  const password = randomBytes(16).toString('hex');
+  const salt = randomBytes(16).toString('hex');
+  await db.query("UPDATE accounts SET password_hash=$1 WHERE email='admin@example.org'",
+    [salt + ':' + scryptSync(password, salt, 64).toString('hex')]);
+  const browser = await chromium.launch({ channel: 'chrome', headless: true });
+  try {
+    const panel = await browser.newPage();
+    const customer = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    const blocked = [];
+    for (const page of [customer, panel]) {
+      page.on('response', response => {
+        if (response.status() === 503) blocked.push(new URL(response.url()).pathname);
+      });
+    }
+    await customer.addInitScript(() => {
+      sessionStorage.setItem('browse-city', 'stale-city');
+      sessionStorage.setItem('yespiz.profile.addresses', JSON.stringify([
+        { id: 'home', point: { lat: 48.2, lng: 16.3 } },
+      ]));
+    });
+    for (const [query, expected] of [
+      ['?category=beverages', items.filter(item => !item.key)],
+      ['?taste=spicy', items.filter(item => item.spicy)],
+      ['?taste=vegetarian', items.filter(item => item.vegetarian)],
+      ['', items],
+    ]) {
+      await customer.goto(url + '/menu/' + query);
+      const cards = customer.locator('.browse-list [data-pizza-id]');
+      await cards.first().waitFor();
+      assert.deepEqual((await cards.evaluateAll(list => list.map(card => card.dataset.pizzaId))).sort(),
+        expected.map(item => item.id).sort());
+    }
+    await customer.locator('.browse-list [data-pizza-id="2"] a').first().click();
+    const detail = customer.getByRole('dialog', { name: 'Margherita' });
+    await detail.getByText(/Ordering currently unavailable|Derzeit nicht bestellbar/).waitFor();
+    await detail.getByRole('button', { name: /Back|Zurück/ }).click();
+    await detail.waitFor({ state: 'hidden' });
+    await customer.goto(url + '/menu/side-cola/');
+    await customer.getByText(/Ordering currently unavailable|Derzeit nicht bestellbar/).waitFor();
+    await panel.goto(url + '/admin');
+    await panel.locator('[type=email]').fill('admin@example.org');
+    await panel.locator('[name=password]').fill(password);
+    await panel.getByText('Continue', { exact: true }).click();
+    await panel.locator('[name=otp]').waitFor();
+    await panel.locator('[name=otp]').fill(code());
+    await panel.getByText('Verify', { exact: true }).click();
+    await panel.getByRole('heading', { name: 'Menu management' }).waitFor();
+    await panel.getByText(/Browsing only/).waitFor();
+    await panel.getByText(/Margherita/).first().waitFor();
+    assert.equal(await panel.getByRole('button', { name: 'Show dispatch alerts' }).count(), 0);
+    assert.deepEqual(blocked, []);
+  } finally {
+    await browser.close();
+    // The next scenario logs in to the same isolated fixture in full-service mode.
+    await db.query("DELETE FROM auth_challenges WHERE target='admin@example.org'");
+  }
+}
+
 export async function verifyMarkets(url, db, code, first, second) {
   const password = randomBytes(16).toString('hex');
   const salt = randomBytes(16).toString('hex');

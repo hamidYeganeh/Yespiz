@@ -385,8 +385,11 @@ export function SharePosition({
       }
     }
     function problem(error: GeolocationPositionError) {
-      if (!alive || sending || Date.now() < nextSend) return;
+      if (!alive) return;
+      // Revocation must stop native GPS and clear the last point even during
+      // the 15-second sending cooldown or an outstanding upload.
       if (error.code === 1) return fail("Allow precise location in Settings.");
+      if (sending || Date.now() < nextSend) return;
       gps?.start();
       update(error.code === 3 ? "Still locating. Try moving outside." : "Waiting for GPS. Check location services.");
     }
@@ -424,21 +427,21 @@ export function SharePosition({
         fail("Check location permissions.");
       }
     }
-    function hide() {
-      if (alive && document.hidden) {
+    function hide(event?: Event) {
+      if (alive && (document.hidden || event?.type === "pagehide")) {
         stop();
         toggle(false);
         update("Sharing paused while the app is hidden.");
       }
     }
     document.addEventListener("visibilitychange", hide);
-    window.addEventListener("pagehide", stop);
+    window.addEventListener("pagehide", hide);
     window.addEventListener("offline", offline);
     retry = window.setTimeout(locate, 0);
     return () => {
       stop();
       document.removeEventListener("visibilitychange", hide);
-      window.removeEventListener("pagehide", stop);
+      window.removeEventListener("pagehide", hide);
       window.removeEventListener("offline", offline);
     };
   }, [enabled, api, token, path]);

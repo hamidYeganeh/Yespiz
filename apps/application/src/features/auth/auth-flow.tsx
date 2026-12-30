@@ -195,7 +195,11 @@ export default function AuthFlow({ oauthFailed = false, initialStep = "welcome",
     try {
       await operation();
     } catch (error) {
-      if(error instanceof ApiFailure && error.code==="INVALID_INVITATION"){
+      if (error instanceof ApiFailure && error.code === "CATALOG_ONLY") {
+        setRequestError(german
+          ? "Die Anmeldung ist noch nicht verfügbar. Du kannst die Speisekarte als Gast ansehen."
+          : "Sign-in is not available yet. You can browse the menu as a guest.");
+      } else if(error instanceof ApiFailure && error.code==="INVALID_INVITATION"){
         setRequestError(german?"Einladungscode ungültig. Bitte korrigieren oder entfernen.":"Invalid invitation code. Correct it or leave it blank.");
       }else setRequestError(german
         ? "Die Anfrage konnte nicht abgeschlossen werden. Versuche es erneut."

@@ -111,6 +111,7 @@ export function AuthScreen({ children }: { children: ReactNode }) {
 type Props = {
     page: string
     admin: boolean
+    catalogOnly?: boolean
     active?: boolean
     email?: string
     busy: boolean
@@ -122,6 +123,7 @@ type Props = {
 export default function PanelLayout({
     page,
     admin,
+    catalogOnly,
     active,
     email,
     busy,
@@ -133,7 +135,9 @@ export default function PanelLayout({
     const [mobile, open] = useState(false)
     const [search, show] = useState(false)
     const [query, filter] = useState('')
-    const groups = admin ? adminGroups : active ? businessGroups : []
+    const groups = admin && catalogOnly
+        ? [{ title: 'Catalog', links: [['Menu', 'Menu', TbPizza]] as const }]
+        : admin ? adminGroups : active ? businessGroups : []
     const links = groups.flatMap((g) => [...g.links])
     const results = links.filter(([, label]) =>
         label.toLowerCase().includes(query.trim().toLowerCase()),
@@ -247,7 +251,7 @@ export default function PanelLayout({
                     }
                     headerEnd={
                         <>
-                            {admin && (
+                            {admin && !catalogOnly && (
                                 <UiButton
                                     data-yp-control=""
                                     type="button"

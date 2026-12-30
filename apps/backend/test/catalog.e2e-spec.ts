@@ -167,6 +167,32 @@ it('imports UI menu once and publishes only separately reviewed items', async ()
     ).toMatchObject({ price: 250 });
     const publicMenu = () => http.get(menu).expect(200);
     expect((await publicMenu()).body.items).toEqual([]);
+    await db.query(`INSERT INTO catalog_display(city_id, products)
+      SELECT $1,jsonb_agg(jsonb_build_object('id',id,'source',source,'rules',rules) ORDER BY ordinal)
+      FROM city_catalog_drafts WHERE city_id=$1`, [first]);
+    vi.stubEnv('YESPIZ_CATALOG_ONLY', '1');
+    try {
+      const display = (await publicMenu()).body;
+      expect(display.revision).toBe(0);
+      expect(display.items).toHaveLength(42);
+      expect(display.items.every((i: { available: boolean }) => !i.available)).toBe(true);
+      expect((await http.get('/api/v1/resources/locations/cities?summary=true').expect(200)).body[0])
+        .toMatchObject({ cityId: first, catalogOnly: true });
+      await http.get(menu + '/side-cola').expect(200);
+      await http.get(menu + '/2/reviews').expect(200);
+      await http.get('/api/v1/menu/recipes?revision=0').expect(200);
+      if (browserTest) {
+        vi.stubEnv('FIRST_ADMIN_EMAIL', 'admin@example.org');
+        vi.stubEnv('RESEND_API_KEY', 'test');
+        vi.stubEnv('RESEND_FROM', 'test@example.org');
+        const { verifyBrowsing } = await import(resolve('browser-test/markets.mjs'));
+        await app.listen(0, '127.0.0.1');
+        await verifyBrowsing(await app.getUrl(), db, () => otp, display.items);
+      }
+    } finally {
+      vi.stubEnv('YESPIZ_CATALOG_ONLY', '0');
+    }
+    expect((await publicMenu()).body.items).toEqual([]);
     const publish = (expectedVersion: number) =>
       http
         .post(root + '/versions/publish')
@@ -200,6 +226,15 @@ it('imports UI menu once and publishes only separately reviewed items', async ()
     await publish(3).expect(200);
     await publish(3).expect(200);
     const live = (await publicMenu()).body;
+    vi.stubEnv('YESPIZ_CATALOG_ONLY', '1');
+    try {
+      expect((await publicMenu()).body.items).toMatchObject([{ available: false, price: 1800 }]);
+      expect((await http.get(menu + '/2').expect(200)).body.available).toBe(false);
+      await http.get(menu + '/side-cola').expect(404);
+      await http.post('/api/v1/checkout/match-requests').expect(503);
+    } finally {
+      vi.stubEnv('YESPIZ_CATALOG_ONLY', '0');
+    }
     expect(live.items).toHaveLength(1);
     expect(live.items[0]).toMatchObject({
       price: 1800,
@@ -327,7 +362,6 @@ it('imports UI menu once and publishes only separately reviewed items', async ()
     if (browserTest) {
       const runner = resolve('browser-test/markets.mjs');
       const { verifyMarkets } = await import(runner);
-      await app.listen(0, '127.0.0.1');
       await verifyMarkets(await app.getUrl(), db, () => otp, first, second);
     } else
       await db.query("UPDATE markets SET status='PAUSED' WHERE id=$1", [

@@ -203,7 +203,7 @@ export default function Home() {
     } catch (e) {
       const status = e instanceof Error ? e.message : "";
       if (session && status === "401") clear();
-      if (!session && !/^\d{3}$/.test(status) && navigator.onLine) report(true);
+      if (!session && status !== "CATALOG_ONLY" && !/^\d{3}$/.test(status) && navigator.onLine) report(true);
       setError(
         (
           {
@@ -213,6 +213,7 @@ export default function Home() {
                 : "Your code or session is invalid. Please try again.",
             429: "Too many attempts. Please try again later.",
             503: "SMS or server unavailable. Please try again later.",
+            CATALOG_ONLY: "Courier sign-in is unavailable until deliveries open.",
             409: "Application already submitted. Check your status.",
             422: "Please check your details.",
           } as Record<string, string>

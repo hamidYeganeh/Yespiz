@@ -22,6 +22,7 @@ import { SearchSuggestions, SearchAlternatives } from "./search-suggestions";
 import { useLocale, useTranslations } from "next-intl";
 import { memo, startTransition, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useCatalog } from "@/shared/use-catalog";
+import { ingredientLabels, menu as baseMenu } from "@/shared/base-menu";
 import { Drinks } from "./drinks";
 import { defaults, groups, toggle } from "./menu-filters";
 import { menuViews, type Screen, type Taste } from "./menu-session";
@@ -260,13 +261,19 @@ export function MenuBrowser({
   const liveItems = (live ?? [])
     .filter((item) => {
       if (menu.some((p) => p.id === item.id) || drinks.some((p) => p.id === item.id)) return false;
-      if (filters.cuisines.length && !filters.cuisines.includes(item.category ?? "")) return false;
-      const presentation = menu.find((entry) => entry.id === item.id);
+      const beverage = ["water", "soft", "beer"].includes(item.category ?? "");
+      const category = beverage ? "beverages" : item.category ?? "";
+      if (filters.cuisines.length && !filters.cuisines.includes(category)) return false;
+      if ((filters.promo && !item.promo) || (taste && !item[taste])) return false;
+      const presentation = baseMenu.find((entry) => entry.id === item.id);
       return matchesSearch([
-        item.name,
+        item.name, item.de, item.en, item.size,
         item.category,
+        beverage ? t("beverages") + " drinks Getränke" : t("pizza"),
+        item.vegetarian ? t("vegetarian") + " vegetarian" : undefined,
+        item.spicy ? t("spicy") + " spicy" : undefined,
         presentation && dish(presentation.key),
-        ...item.ingredients,
+        ...item.ingredients.flatMap(key => ingredientLabels[key as keyof typeof ingredientLabels] ?? [key]),
       ]);
     })
     .sort(

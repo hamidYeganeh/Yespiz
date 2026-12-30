@@ -59,6 +59,14 @@ export async function initializeVienna(client) {
     [city],
   );
   if (!drafts.rowCount) throw Error('Empty Vienna draft import');
+  // Migrations run before first provisioning. Freeze only the shipped menu,
+  // never subsequent edits in the city's working copy.
+  const products = JSON.parse(readFileSync(new URL('./menu-drafts.json', import.meta.url), 'utf8'))
+    .map(({ id, source, rules }) => ({ id, source, rules }));
+  await client.query(
+    'INSERT INTO catalog_display(city_id,products) VALUES($1,$2::jsonb) ON CONFLICT DO NOTHING',
+    [city, JSON.stringify(products)],
+  );
   await client.query('INSERT INTO market_provisioning(operation,boundary_sha256) VALUES($1,$2)', [op, digest]);
   console.log('Vienna city drafts:', drafts.rowCount);
 }

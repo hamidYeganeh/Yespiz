@@ -53,7 +53,7 @@ type Roles = {
         scopeType: string
     }[]
 }
-type Login = { token: string; user: { userName: string; email: string } }
+type Login = { token: string; catalogOnly?: boolean; user: { userName: string; email: string } }
 type Challenge = { challengeId: string }
 type Proof = { verificationToken: string }
 type Stage = 'login' | 'code' | 'reset'
@@ -123,6 +123,9 @@ export default function Panel({ admin }: { admin: boolean }) {
                         409: 'This record has changed. Refresh and try again.',
                         422: 'Please check the fields.',
                         429: 'Please wait before requesting another code.',
+                        CATALOG_ONLY: admin
+                            ? 'Administrator sign-in is not configured for this menu yet.'
+                            : 'Restaurant sign-in is unavailable while the menu is open for browsing only.',
                     } as Record<string, string>
                 )[status] || 'Request failed. Please try again.',
             )
@@ -186,11 +189,11 @@ export default function Panel({ admin }: { admin: boolean }) {
                 setStage('reset')
                 return
             }
-            if (admin) setPage('Dashboard')
+            if (admin) setPage(result.catalogOnly ? 'Menu' : 'Dashboard')
             setLogin(result)
             setProof('')
             setChallenge('')
-            await refresh(result.token)
+            if (!result.catalogOnly) await refresh(result.token)
         })
     }
     const latest = roles?.businessRequest
@@ -203,6 +206,7 @@ export default function Panel({ admin }: { admin: boolean }) {
             email={login?.user.email}
             active={active}
             admin={admin}
+            catalogOnly={login?.catalogOnly}
             busy={busy}
             navigate={(x) => {
                 setThread('')
@@ -319,7 +323,7 @@ export default function Panel({ admin }: { admin: boolean }) {
                 ) : login && admin && page === 'Payments' ? (
                     <PaymentSettings token={login.token} />
                 ) : login && admin && page === 'Menu' ? (
-                    <MenuAdmin token={login.token} />
+                    <MenuAdmin token={login.token} catalogOnly={login.catalogOnly} />
                 ) : login && (admin ? page !== 'Access' : active) ? (
                     <Operations
                         key={page}

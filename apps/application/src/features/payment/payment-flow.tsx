@@ -156,6 +156,7 @@ export function PaymentFlow() {
   function deliveryError(error:unknown){
     const code=error instanceof ApiFailure?error.code:undefined;
     const reasons:Record<string,[string,string]>={
+      CATALOG_ONLY:["Bestellungen sind noch nicht möglich.","The menu is open for browsing only."],
       OUTSIDE_COVERAGE:["Außerhalb des Liefergebiets.","Outside the delivery area."],
       AREA_PAUSED:["Lieferungen sind in diesem Gebiet vorübergehend pausiert.","Delivery is temporarily paused in this area."],
       ADDRESS_UNCERTAIN:["Bitte Adresse und Markierung überprüfen.","Please check the address and pin."],

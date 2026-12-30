@@ -155,7 +155,10 @@ export async function publishedRelease(sql: Sql, city: string) {
 }
 async function displayMenu(sql: Sql, city: string) {
   const release = await published(sql, city);
-  if (release.revision || process.env.YESPIZ_CATALOG_ONLY !== '1') return release;
+  if (process.env.YESPIZ_CATALOG_ONLY !== '1') return release;
+  // Reviewing a release does not enable checkout on a browse-only deployment.
+  if (release.revision)
+    return { ...release, items: release.items.map(item => ({ ...item, available: false })) };
   const { rows } = await sql.query('SELECT products FROM catalog_display WHERE city_id=$1', [city]);
   const list = (rows[0]?.products ?? []) as Pick<Draft, 'id' | 'source' | 'rules'>[];
   const products = list.map(d => ({
@@ -203,7 +206,7 @@ export class Catalog {
   offers(@Req() req: Request) {
     return this.db.transaction(async (sql) => {
       const city = await catalogCity(sql, req);
-      const catalog = await published(sql, city.id);
+      const catalog = await displayMenu(sql, city.id);
       const tickets = catalog.items
         .filter((i) => i.promo && i.available && i.key)
         .map((product) => ({
@@ -337,7 +340,7 @@ export class Catalog {
   reviews(@Req() req: Request) {
     return this.db.transaction(async (sql) => {
       const city = await catalogCity(sql, req);
-      const item = (await published(sql, city.id)).items.find(
+      const item = (await displayMenu(sql, city.id)).items.find(
         (i) => i.id === req.params.id,
       );
       if (!item) throw new NotFoundException();

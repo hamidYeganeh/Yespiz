@@ -366,6 +366,7 @@ UPDATE oven_queue SET released_at=now() WHERE reference IN (SELECT id::text FROM
         (
           await sql.query(`
       SELECT c.id AS "cityId", c.data->>'name' AS name,p.data->>'name' AS country
+      ${summary && process.env.YESPIZ_CATALOG_ONLY === '1' ? ',true AS "catalogOnly"' : ''}
       ${summary ? '' : ",jsonb_agg(z.data->'geometry' ORDER BY z.id) AS areas"}
       FROM markets c JOIN markets p ON p.id=c.parent_id JOIN markets z ON z.parent_id=c.id
       WHERE c.kind='cities' AND p.kind='countries' AND z.kind='zones' AND z.published

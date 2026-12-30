@@ -205,6 +205,9 @@ export class PanelAuth {
       );
       return {
         token,
+        ...(scope === 'admin' && process.env.YESPIZ_CATALOG_ONLY === '1'
+          ? { catalogOnly: true }
+          : {}),
         user: {
           userId: user.id,
           userName: user.name,

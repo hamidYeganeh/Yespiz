@@ -27,6 +27,8 @@ export async function api<T>(
       readTimeout: 15000,
       disableRedirects: true,
     });
+    if (result.status === 503 && result.data?.message === "CATALOG_ONLY")
+      throw Error("CATALOG_ONLY");
     if (result.status < 200 || result.status >= 300)
       throw Error(String(result.status));
     return result.data;
@@ -38,6 +40,8 @@ export async function api<T>(
     headers,
     body: JSON.stringify(body),
   });
+  if (res.status === 503 && (await res.json().catch(() => null))?.message === "CATALOG_ONLY")
+    throw Error("CATALOG_ONLY");
   if (!res.ok) throw Error(String(res.status));
   return res.json();
 }

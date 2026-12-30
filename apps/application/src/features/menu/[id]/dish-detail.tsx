@@ -112,7 +112,7 @@ export function DishDetail({ item: initialItem, presentation }: { item: MenuItem
     if (!failure) confirmAddition(key, custom ? pizzaDropOrigin(trigger) : trigger.getBoundingClientRect());
   }
 
-  if(live && !live.available && !failed) return <DisplayDetail id={live.id} />;
+  if (live && !live.available && !failed) return <DisplayDetail id={live.id} close={presentation?.close} />;
   if(!live?.available||failed)return <section className="pantry"><Link href="/menu/">{back}</Link>
     {presentation&&<UiButton data-yp-control="" type="button" onClick={presentation.close}>{back}</UiButton>}
     {failed?<UiButton data-yp-control="" type="button" onClick={retry}>↻ Retry</UiButton>:items?<p role="status">Unavailable</p>:<LoadingSkeleton layout="rows"/>}

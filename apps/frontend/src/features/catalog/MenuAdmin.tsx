@@ -41,7 +41,7 @@ type Item = {
 type Catalog = { items: Item[]; revision: number; currency: string }
 const path = 'admin/resources/menu'
 type City = { id: string; name: string; countryId: string; status: string }
-export default function MenuAdmin({ token }: { token: string }) {
+export default function MenuAdmin({ token, catalogOnly }: { token: string; catalogOnly?: boolean }) {
     const [cities, setCities] = useState<City[]>()
     const [selected, selectCity] = useState('')
     const [failed, fail] = useState(false)
@@ -101,7 +101,10 @@ export default function MenuAdmin({ token }: { token: string }) {
                         ...cities.map((c) => ({ id: c.id, label: c.name })),
                     ]}
                 />
-                {city && (
+                {catalogOnly && (
+                    <p role="status">Browsing only. Publishing updates the menu. Ordering stays off.</p>
+                )}
+                {city && !catalogOnly && (
                     <ReferralSettings
                         key={'referral-' + city.id}
                         city={city}
@@ -115,6 +118,7 @@ export default function MenuAdmin({ token }: { token: string }) {
                     city={city}
                     token={token}
                     cities={cities}
+                    catalogOnly={catalogOnly}
                 />
             )}
         </>
@@ -274,10 +278,12 @@ function CityMenu({
     token,
     city,
     cities,
+    catalogOnly,
 }: {
     token: string
     city: City
     cities: City[]
+    catalogOnly?: boolean
 }) {
     const scope = '?cityId=' + city.id
     const [catalog, setCatalog] = useState<Catalog>()
@@ -348,7 +354,7 @@ function CityMenu({
             </div>
             {error && <p role="alert">{error}</p>}
             {notice && <p role="status">{notice}</p>}
-            {catalog && cities.length > 1 && (
+            {catalog && !catalogOnly && cities.length > 1 && (
                 <details>
                     <summary>Copy a draft from another city</summary>
                     <UiForm
@@ -564,7 +570,7 @@ function CityMenu({
                                 <UiButton data-yp-control="" type="submit">
                                     Confirm this price
                                 </UiButton>
-                                {item.priceApproved && (
+                                {item.priceApproved && !catalogOnly && (
                                     <UiButton
                                         data-yp-control=""
                                         type="button"

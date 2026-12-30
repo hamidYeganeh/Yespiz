@@ -446,6 +446,20 @@ try {
     await pause(650);
     assert.equal(observed.at(-1)[0], 'DELETE');
     await snap('stopped');
+    await page.evaluate(() => {
+      const watch = navigator.geolocation.watchPosition.bind(navigator.geolocation);
+      navigator.geolocation.watchPosition = (success, error, options) => {
+        window.revokePosition = () => error({ code: 1 });
+        return watch(success, error, options);
+      };
+    });
+    await click('Share position');
+    await page.getByText(/Last shared/).first().waitFor();
+    const removed = page.waitForRequest(r => r.method() === 'DELETE' && r.url().endsWith('/position'));
+    await page.evaluate(() => window.revokePosition());
+    await page.getByText(/Allow precise location in Settings/).first().waitFor();
+    await removed;
+    assert.deepEqual(observed.splice(3).map(([method]) => method), ['PUT', 'DELETE']);
     await click('Share position');
     await page.getByText(/Last shared/).first().waitFor();
     await page.evaluate(() => {

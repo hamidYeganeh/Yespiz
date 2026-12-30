@@ -18,6 +18,11 @@ export type LiveItem = {
   ingredients: string[];
   allergens: string[];
   category?: string;
+  spicy?: boolean;
+  vegetarian?: boolean;
+  de?: string;
+  en?: string;
+  size?: string;
   rating: number;
   ratingCount: number;
   sizes: { id: string; price: number }[];
@@ -48,7 +53,7 @@ export function catalogImage(item: LiveItem) {
     : undefined;
 }
 
-type City = { cityId: string; name: string; country: string };
+type City = { cityId: string; name: string; country: string; catalogOnly?: boolean };
 type Snapshot = {
   items: LiveItem[] | null;
   failed: boolean;
@@ -110,23 +115,25 @@ async function refresh() {
     lastKey = key();
     const address = destination();
     const preferred = shoppingStorage().getItem("browse-city");
-    const [regions, coverage] = await Promise.all([
-      api<City[]>("resources/locations/cities?summary=true"),
-      address?.point
-        ? api<{ cityId?: string; status: string }>("resources/locations/serviceability", {
-            point: address.point,
-          })
-        : undefined,
-    ]);
+    const regions = await api<City[]>("resources/locations/cities?summary=true");
     if (seq !== sequence) return;
     cities = regions;
+    // A saved address must not break browsing when the server refuses checkout.
+    const browsing = cities.some(city => city.catalogOnly);
+    const coverage = address?.point && !browsing && cities.length
+      ? await api<{ cityId?: string; status: string }>("resources/locations/serviceability", {
+          point: address.point,
+        })
+      : undefined;
+    if (seq !== sequence) return;
     const deliveryIssue = coverage?.status === "AREA_PAUSED" || coverage?.status === "OUTSIDE_COVERAGE" ? coverage.status : undefined;
     const addressCity = coverage?.cityId;
     const location = { cities, addressCity, deliveryIssue } as const;
     const cityId =
-      preferred ||
+      // With checkout enabled, a suspended city requires a new explicit choice.
+      (browsing && !cities.some(city => city.cityId === preferred) ? "" : preferred) ||
       addressCity ||
-      (!address?.point && cities.length === 1 ? cities[0].cityId : "");
+      ((browsing || !address?.point) && cities.length === 1 ? cities[0].cityId : "");
     if (!cityId || !cities.some((c) => c.cityId === cityId)) {
       notify({ ...initial, ...location, items: [] });
       return;
