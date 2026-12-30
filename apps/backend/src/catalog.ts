@@ -149,10 +149,15 @@ export async function published(sql: Sql, city: string) {
     'SELECT product_id,stars,count(*)::int AS votes FROM product_reviews WHERE visible AND city_id=$1 GROUP BY product_id,stars',
     [city],
   );
+  const byProduct = new Map<unknown, typeof totals.rows>();
+  for (const entry of totals.rows) {
+    const group = byProduct.get(entry.product_id);
+    if (group) group.push(entry);
+    else byProduct.set(entry.product_id, [entry]);
+  }
   for (const item of items) {
     let points = 0;
-    for (const entry of totals.rows) {
-      if (entry.product_id !== item.id) continue;
+    for (const entry of byProduct.get(item.id) ?? []) {
       const count = Number(entry.votes),
         stars = Number(entry.stars);
       item.starCounts[5 - stars] = count;
