@@ -601,7 +601,9 @@ export async function checkService(
   const free = new Map<string, number>();
   for (const row of open) {
     const id = String(row.id);
-    free.set(id, (await ovenCapacity(sql, id, instant)).free);
+    const capacity = await ovenCapacity(sql, id, instant);
+    free.set(id, capacity.free);
+    if (!data.basket && capacity.free > 0) break;
   }
   if (open.length && !data.basket && ![...free.values()].some((n) => n > 0))
     status = 'NO_CAPACITY';
