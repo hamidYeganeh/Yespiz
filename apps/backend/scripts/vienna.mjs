@@ -27,18 +27,23 @@ export async function boundary() {
   return { geometry, digest };
 }
 
-export async function initializeVienna(client, expected) {
+export async function initializeVienna(client) {
   // Called in the same transaction as the initial catalog import.
   await client.query('SELECT pg_advisory_xact_lock(777403)');
+  const expected = 'faff195c0508660a850b11b8924d6ff26b628dbc9ea6b399b65ead53f08880dc';
+  const op = 'AT-90001-bev-20260401';
+  const done = await client.query('SELECT 1 FROM market_provisioning WHERE operation=$1', [op]);
+  if (done.rows.length) return;
   const existing = await client.query('SELECT 1 FROM markets LIMIT 1');
-  if (existing.rows.length) return;
+  if (existing.rows.length) throw Error('Refusing to overwrite an existing market');
   const { geometry, digest } = await boundary();
   if (digest !== expected) throw Error('Vienna boundary changed since review');
   async function add(kind, parent, data) {
     const result = await client.query(
-      "INSERT INTO markets(kind,parent_id,data,status,published) VALUES($1,$2,$3,'ACTIVE',$4) RETURNING id",
+      "INSERT INTO markets(kind,parent_id,data,status,published) VALUES($1,$2,$3,'ACTIVE',$4) ON CONFLICT DO NOTHING RETURNING id",
       [kind, parent, data, kind === 'zones'],
     );
+    if (!result.rows.length) throw Error('Conflicting market during Vienna setup');
     return result.rows[0].id;
   }
   const country = await add('countries', null, {
@@ -53,5 +58,7 @@ export async function initializeVienna(client, expected) {
     'INSERT INTO city_catalog_drafts(city_id,id,ordinal,kind,source,rules) SELECT $1,id,ordinal,kind,source,rules FROM catalog_drafts',
     [city],
   );
+  if (!drafts.rowCount) throw Error('Empty Vienna draft import');
+  await client.query('INSERT INTO market_provisioning(operation,boundary_sha256) VALUES($1,$2)', [op, digest]);
   console.log('Vienna city drafts:', drafts.rowCount);
 }
