@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import { shoppingStorage } from "@/lib/app-entry";
 import { api } from "../auth/actions";
 import { menu, ingredientLabels } from "@/shared/base-menu";
-import { validRules, type Recipes } from "@/shared/recipe-rules";
+import { reusableRecipes, validRules, type Recipes } from "@/shared/recipe-rules";
 
 export type LiveItem = {
   packaging?: { depositCents: number };
@@ -149,9 +149,8 @@ async function refresh() {
       items.some((i) => !Number.isSafeInteger(i.price) || i.price < 1)
     )
       throw Error("Invalid menu");
-    const recipes = await api<Recipes>(
-      "menu/recipes?revision=" + revision + "&cityId=" + cityId,
-    );
+    const recipes = reusableRecipes(current, cityId, revision) ??
+      await api<Recipes>("menu/recipes?revision=" + revision + "&cityId=" + cityId);
     for (const item of menu) {
       if (
         items.some((p) => p.id === item.id) &&

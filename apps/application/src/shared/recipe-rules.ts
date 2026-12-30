@@ -2,6 +2,20 @@ import type { Ingredient, MenuItem } from "./base-menu";
 
 export type Rule = { key: Ingredient; remove: boolean; less: boolean; max: number; cents: number };
 export type Recipes = Record<string, Rule[]>;
+
+// Published recipes are immutable within a city's release. Only a completed
+// menu snapshot has validated recipes, even when the menu itself is empty.
+export function reusableRecipes(
+  current: { items: unknown[] | null; failed: boolean; cityId: string; revision: number; recipes: Recipes },
+  cityId: string,
+  revision: number,
+) {
+  return current.items !== null && !current.failed &&
+    current.cityId === cityId && current.revision === revision
+    ? current.recipes
+    : undefined;
+}
+
 // -2 = none, -1 = half, 0 = as served. Positive values are extra portions.
 export type Changes = Partial<Record<Ingredient, number>>;
 
