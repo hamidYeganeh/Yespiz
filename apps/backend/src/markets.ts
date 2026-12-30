@@ -610,14 +610,16 @@ export async function checkService(
   if (data.basket && status === 'AVAILABLE') {
     const catalog = await published(sql, String(hit.city_id));
     const checked = calculateBasket(data.basket, catalog);
-    const matches = await availableStock(
-      sql,
-      open.map((b) => String(b.id)),
-      catalog.revision,
-      checked.demand,
-      instant,
-    );
-    if (checked.unavailable.length || !matches.length) {
+    const matches = checked.unavailable.length
+      ? []
+      : await availableStock(
+          sql,
+          open.map((b) => String(b.id)),
+          catalog.revision,
+          checked.demand,
+          instant,
+        );
+    if (!matches.length) {
       status = 'BASKET_UNAVAILABLE';
       unavailable = checked.unavailable.length
         ? checked.unavailable
