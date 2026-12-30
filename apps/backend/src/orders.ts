@@ -260,10 +260,11 @@ export class Orders {
           version: Number(history.at(-1)?.version) + 1,
         });
       }
-      const {
-        rows: [location],
-      } = await sql.query(
-        `SELECT p.observed_at,p.lat,p.lng,m.destination,
+      const dispatched = order.stage === 'out_for_delivery';
+      const location = dispatched
+        ? (
+            await sql.query(
+              `SELECT p.observed_at,p.lat,p.lng,m.destination,
       extract(epoch FROM p.observed_at+interval '45 seconds'-clock_timestamp()) AS ttl
       FROM trip_position p JOIN trips t ON t.id=p.trip_id JOIN courier_shifts s ON t.shift_id=s.id
       JOIN fleets f ON f.id=s.fleet_id JOIN orders o ON o.reference=t.reference
@@ -271,19 +272,20 @@ export class Orders {
       JOIN accounts a ON s.user_id=a.id JOIN memberships r ON r.user_id=a.id AND r.role='RIDER' AND r.status='ACTIVE' AND r.scope_type='account'
       WHERE t.reference=$1 AND o.user_id=$2 AND t.status='PICKED_UP' AND o.state='dispatched' AND s.status='ACTIVE'
       AND f.status='ACTIVE' AND s.branch_id=ANY(f.branch_ids) AND a.disabled_at IS NULL AND p.lat IS NOT NULL`,
-        [ref, uid],
-      );
-      const incident =
-        order.stage === 'out_for_delivery'
-          ? (
-              await sql.query(
-                `SELECT i.resolved_at FROM delivery_incidents i
+              [ref, uid],
+            )
+          ).rows[0]
+        : undefined;
+      const incident = dispatched
+        ? (
+            await sql.query(
+              `SELECT i.resolved_at FROM delivery_incidents i
              JOIN trips t ON t.id=i.trip_id
              WHERE t.reference=$1 ORDER BY i.reported_at DESC LIMIT 1`,
-                [ref],
-              )
-            ).rows[0]
-          : undefined;
+              [ref],
+            )
+          ).rows[0]
+        : undefined;
       const deliveryPaused = incident?.resolved_at === null;
       const dest = location?.destination as
         { lat: number; lng: number } | undefined;
