@@ -1,0 +1,53 @@
+name: Backend checks
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/backend.yml
+      - apps/backend/**
+      # The guest cart tests import application code.
+      - apps/application/src/**
+      - apps/application/tsconfig.json
+      - .npmrc
+      - package.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: apps/backend
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            apps/backend
+            apps/application/src
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/backend/package-lock.json
+      - run: npm ci --workspaces=false --no-audit --no-fund
+      - name: Build and run unit tests
+        shell: bash
+        run: |
+          npm run build --workspaces=false &
+          build=$!
+          npm test --workspaces=false -- --maxWorkers=2 &
+          tests=$!
+
+          status=0
+          wait "$build" || status=1
+          wait "$tests" || status=1
+          exit "$status"

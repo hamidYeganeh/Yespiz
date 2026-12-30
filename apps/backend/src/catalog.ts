@@ -137,14 +137,26 @@ function recipes(list: Draft[]) {
     list.filter((d) => d.source.ingredients).map((d) => [d.id, d.rules]),
   );
 }
-export async function published(sql: Sql, city: string) {
+export async function publishedRelease(sql: Sql, city: string) {
   const {
     rows: [row],
   } = await sql.query(
-    'SELECT * FROM catalog_releases WHERE city_id=$1 ORDER BY revision DESC LIMIT 1',
+    'SELECT items,recipes,revision FROM catalog_releases WHERE city_id=$1 ORDER BY revision DESC LIMIT 1',
     [city],
   );
   const items = (row?.items ?? []) as Item[];
+  return {
+    items: items.filter(
+      (i) => i.key || packaging.safeParse(i.packaging).success,
+    ),
+    recipes: row?.recipes ?? {},
+    revision: Number(row?.revision ?? 0),
+  };
+}
+export async function published(sql: Sql, city: string) {
+  const release = await publishedRelease(sql, city);
+  const { items } = release;
+  if (!items.length) return release;
   const totals = await sql.query(
     'SELECT product_id,stars,count(*)::int AS votes FROM product_reviews WHERE visible AND city_id=$1 GROUP BY product_id,stars',
     [city],
@@ -163,13 +175,7 @@ export async function published(sql: Sql, city: string) {
       ? Math.round((points * 10) / item.ratingCount) / 10
       : 0;
   }
-  return {
-    items: items.filter(
-      (i) => i.key || packaging.safeParse(i.packaging).success,
-    ),
-    recipes: row?.recipes ?? {},
-    revision: Number(row?.revision ?? 0),
-  };
+  return release;
 }
 @Controller()
 export class Catalog {
@@ -332,13 +338,19 @@ export class Catalog {
   @Header('Cache-Control', 'private, no-store')
   getRecipes(@Req() req: Request) {
     return this.db.transaction(async (sql) => {
-      const data = await published(sql, (await catalogCity(sql, req)).id);
+      const city = await catalogCity(sql, req);
+      const {
+        rows: [release],
+      } = await sql.query(
+        'SELECT revision,recipes FROM catalog_releases WHERE city_id=$1 ORDER BY revision DESC LIMIT 1',
+        [city.id],
+      );
       if (
         req.query.revision !== undefined &&
-        String(data.revision) !== req.query.revision
+        String(Number(release?.revision ?? 0)) !== req.query.revision
       )
         throw new ConflictException();
-      return data.recipes;
+      return release?.recipes ?? {};
     });
   }
   @Get(admin + '/items')
