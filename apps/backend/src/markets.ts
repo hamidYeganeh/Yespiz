@@ -13,7 +13,7 @@ import {
 } from './oven-queue.js';
 import { basketInput, calculateBasket } from './basket.js';
 import { availableStock } from './stock.js';
-import { published } from './catalog.js';
+import { publishedRelease } from './catalog.js';
 import { openBranches } from './schedule.js';
 import {
   Controller,
@@ -181,7 +181,7 @@ export class Markets {
           : new Date();
         if (data.scheduledAt && instant.getTime() <= Date.now())
           throw new ConflictException('REQUOTE_REQUIRED');
-        const catalog = await published(sql, String(hit.city_id));
+        const catalog = await publishedRelease(sql, String(hit.city_id));
         const checked = calculateBasket(data, catalog);
         if (checked.unavailable.length)
           throw new ConflictException('BASKET_UNAVAILABLE');
@@ -610,7 +610,7 @@ export async function checkService(
   let subtotal: number | undefined;
   let unavailable: string[] | undefined;
   if (data.basket && status === 'AVAILABLE') {
-    const catalog = await published(sql, String(hit.city_id));
+    const catalog = await publishedRelease(sql, String(hit.city_id));
     const checked = calculateBasket(data.basket, catalog);
     const matches = await availableStock(
       sql,

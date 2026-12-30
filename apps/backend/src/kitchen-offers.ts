@@ -19,7 +19,7 @@ import { business } from './markets.js';
 import { openBranches } from './schedule.js';
 import { availableStock } from './stock.js';
 import { basketInput, calculateBasket } from './basket.js';
-import { published } from './catalog.js';
+import { publishedRelease } from './catalog.js';
 import { ovenCapacity, reserveOvens, deliveryMinutes } from './oven-queue.js';
 import { courierSlot } from './supply.js';
 import { lockCheckout } from './market-lock.js';
@@ -48,7 +48,7 @@ async function candidates(sql: Sql, ref: string, only?: string) {
       payload.scheduledAt ? Date.parse(payload.scheduledAt) : 0,
     ),
   );
-  const catalog = await published(sql, String(m.city));
+  const catalog = await publishedRelease(sql, String(m.city));
   if (catalog.revision !== m.revision) return [];
   const checked = calculateBasket(payload, catalog);
   if (checked.unavailable.length) return [];
