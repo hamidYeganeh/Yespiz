@@ -63,7 +63,10 @@ type Draft = {
   enabled: boolean;
   promo: boolean;
 };
-function allowedDrink(d: Draft, pack: Draft['packaging'] | undefined) {
+function allowedDrink(
+  d: Pick<Draft, 'source'>,
+  pack: Draft['packaging'] | undefined,
+) {
   return (
     !!pack &&
     (d.source.category !== 'beer' || d.source.alcoholFree === true) &&
@@ -378,9 +381,15 @@ export class Catalog {
       const city = await catalogCity(sql, req, true);
       const rev = await revision(sql, city.id);
       const id = String(req.params.id);
-      const d = (await drafts(sql, city.id)).find((i) => i.id === id);
+      const { rows } = await sql.query(
+        'SELECT source,rules,approved_price FROM city_catalog_drafts WHERE city_id=$1 AND id=$2',
+        [city.id, id],
+      );
+      const d = rows[0] as
+        Pick<Draft, 'source' | 'rules' | 'approved_price'> | undefined;
       if (!d) throw new NotFoundException();
       const action = req.path.split('/').filter(Boolean).pop();
+      let update: Awaited<ReturnType<Sql['query']>> | undefined;
       if (action === 'price') {
         const price =
           req.method === 'DELETE'
@@ -391,8 +400,8 @@ export class Catalog {
                 z.strictObject({ price: z.number().int().min(1).max(99999) }),
                 req.body,
               ).price;
-        await sql.query(
-          'UPDATE city_catalog_drafts SET approved_price=$2,reviewed_by=$3,enabled=false WHERE id=$1 AND city_id=$4',
+        update = await sql.query(
+          'UPDATE city_catalog_drafts SET approved_price=$2,reviewed_by=$3,enabled=false WHERE id=$1 AND city_id=$4 RETURNING *',
           [id, price, price === null ? null : uid, city.id],
         );
       } else if (action === 'review') {
@@ -412,8 +421,8 @@ export class Catalog {
         if (body.enabled && !d.source.key && !allowedDrink(d, body.packaging))
           throw new ConflictException('DRINK_REVIEW_REQUIRED');
         if (d.source.key && body.packaging) throw new ConflictException();
-        await sql.query(
-          'UPDATE city_catalog_drafts SET allergens=$2,cross_contact=$3,enabled=$4,packaging=$5,promo=$7 WHERE id=$1 AND city_id=$6',
+        update = await sql.query(
+          'UPDATE city_catalog_drafts SET allergens=$2,cross_contact=$3,enabled=$4,packaging=$5,promo=$7 WHERE id=$1 AND city_id=$6 RETURNING *',
           [
             id,
             body.allergens,
@@ -454,10 +463,10 @@ export class Catalog {
         if (!result.rows.length) throw new ConflictException();
       }
       await bump(sql, city.id);
-      const all = await drafts(sql, city.id);
-      return action === 'recipes'
-        ? recipes(all)
-        : view(all.find((i) => i.id === id)!);
+      if (action === 'recipes') return recipes(await drafts(sql, city.id));
+      const updated = update?.rows[0];
+      if (!updated) throw new NotFoundException();
+      return view(updated as Draft);
     });
   }
   @Post([admin + '/versions', admin + '/versions/publish'])
