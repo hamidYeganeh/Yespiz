@@ -16,7 +16,7 @@ import { Database, type Sql } from './database.js';
 import { actor, bearer } from './access.js';
 import { validate } from './customer-auth.js';
 import { owner } from './restaurants.js';
-import { published } from './catalog.js';
+import { publishedRelease } from './catalog.js';
 
 export async function managedBranch(sql: Sql, req: Request, id: string) {
   const uid = await actor(sql, bearer(req), false);
@@ -40,7 +40,7 @@ export class Inventory {
     const branch = validate(z.uuid(), req.query.branchId);
     return this.db.transaction(async (sql) => {
       await managedBranch(sql, req, branch);
-      const menu = await published(sql, await branchCity(sql, branch));
+      const menu = await publishedRelease(sql, await branchCity(sql, branch));
       const { rows } = await sql.query(
         'SELECT * FROM branch_inventory WHERE branch_id=$1',
         [branch],
@@ -83,7 +83,10 @@ export class Inventory {
     return this.db.transaction(async (sql) => {
       const uid = await managedBranch(sql, req, data.branchId);
       await sql.query('SELECT revision FROM catalog_state FOR SHARE');
-      const menu = await published(sql, await branchCity(sql, data.branchId));
+      const menu = await publishedRelease(
+        sql,
+        await branchCity(sql, data.branchId),
+      );
       const item = menu.items.find((i) => i.id === data.itemId);
       if (!item) throw new NotFoundException();
       if (data.revision !== undefined && menu.revision !== data.revision)
