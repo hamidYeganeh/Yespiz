@@ -332,13 +332,19 @@ export class Catalog {
   @Header('Cache-Control', 'private, no-store')
   getRecipes(@Req() req: Request) {
     return this.db.transaction(async (sql) => {
-      const data = await published(sql, (await catalogCity(sql, req)).id);
+      const city = await catalogCity(sql, req);
+      const {
+        rows: [release],
+      } = await sql.query(
+        'SELECT revision,recipes FROM catalog_releases WHERE city_id=$1 ORDER BY revision DESC LIMIT 1',
+        [city.id],
+      );
       if (
         req.query.revision !== undefined &&
-        String(data.revision) !== req.query.revision
+        String(Number(release?.revision ?? 0)) !== req.query.revision
       )
         throw new ConflictException();
-      return data.recipes;
+      return release?.recipes ?? {};
     });
   }
   @Get(admin + '/items')
