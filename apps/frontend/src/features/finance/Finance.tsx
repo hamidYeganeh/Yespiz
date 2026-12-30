@@ -1,3 +1,4 @@
+import { useDecision } from '../shared/DecisionDialog'
 import { Choice } from '@/features/shared/Choice'
 import {
     Input as UiInput,
@@ -200,6 +201,7 @@ export default function Finance({
     token: string
     admin: boolean
 }) {
+    const decision = useDecision()
     const [day, changeDay] = useState(today)
     const [branch, select] = useState('')
     const [data, set] = useState<Report>()
@@ -515,7 +517,7 @@ export default function Finance({
                                     </p>
                                     <UiForm
                                         data-yp-control=""
-                                        onSubmit={(e) => {
+                                        onSubmit={async (e) => {
                                             e.preventDefault()
                                             const f = new FormData(
                                                 e.currentTarget,
@@ -524,7 +526,7 @@ export default function Finance({
                                                 Number(f.get('rate')) * 100,
                                             )
                                             if (
-                                                window.confirm(
+                                                await decision.confirm('Save commission',
                                                     'Apply ' +
                                                         bps / 100 +
                                                         '% commission to ' +
@@ -732,14 +734,14 @@ export default function Finance({
                                         {admin && !held && amount > 0 && (
                                             <UiForm
                                                 data-yp-control=""
-                                                onSubmit={(e) => {
+                                                onSubmit={async (e) => {
                                                     e.preventDefault()
                                                     const receipt =
                                                         new FormData(
                                                             e.currentTarget,
                                                         ).get('receipt')
                                                     if (
-                                                        window.confirm(
+                                                        await decision.confirm('Record settlement',
                                                             'Record ' +
                                                                 fmt(amount) +
                                                                 ' for ' +

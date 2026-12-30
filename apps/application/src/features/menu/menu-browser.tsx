@@ -109,6 +109,7 @@ export function MenuBrowser({
   const { menu, drinks } = useCatalog();
   const soldOut = german ? "Derzeit nicht verfügbar" : "Currently unavailable";
   const { items: live, failed, retry, cities, cityId, addressCity } = useLiveCatalogState();
+  const browsingOnly = cities.some(city => city.cityId === cityId && city.catalogOnly);
   const { lines, subtotal } = useBasketContents();
   const [previousBasket, setPreviousBasket] = useState<{ city: string; items: string; cents: number }>();
   const basketKey = JSON.stringify(lines.map(line => [line.key, line.quantity]));
@@ -504,6 +505,11 @@ export function MenuBrowser({
               {live?.length === 0 && (!cities.length || cityId) && (
                 <p role="status">{german ? "Noch keine Produkte verfügbar." : "No items available yet."}</p>
               )}
+              {browsingOnly && !!count && (
+                <p className="catalog-preview-note" role="status">
+                  {german ? "Nur Speisekarte · Bestellungen sind derzeit pausiert" : "Menu preview · Ordering is currently paused"}
+                </p>
+              )}
               <div className="browse-list">
                 {term && count > 0 && (
                   <p className="browse-result-count" role="status">
@@ -513,12 +519,14 @@ export function MenuBrowser({
                 {entries.map((item, index) => (
                   <CatalogCard key={item.id} item={item} eager={index < 2} vertical quickAdd />
                 ))}
-                {liveItems.map((item) => (
+                {liveItems.map((item, index) => (
                   <LiveMenuCard
                     key={`live-${item.id}`}
                     item={item}
+                    eager={entries.length + index < 4}
+                    browsingOnly={browsingOnly}
                     vertical
-                    availability={item.available ? undefined : soldOut}
+                    availability={item.available || browsingOnly ? undefined : soldOut}
                   />
                 ))}
                 {drinkResults.length > 0 && <Drinks entries={drinkResults} />}

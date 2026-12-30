@@ -9,7 +9,7 @@ import { clearLocalOffer } from "../features/account/alerts";
 import { Privacy } from "../features/account/privacy";
 import { Button } from "@heroui/react";
 import { ArrowLeft, Eye, EyeOff } from "lucide-react";
-import { Code, Art } from "../shared/elements";
+import { Code, Art, Fleet } from "../shared/elements";
 import { PageTransition } from "../shared/page-transition";
 import { api } from "../shared/api";
 import { useEffect, useState, type FormEvent } from "react";
@@ -347,7 +347,7 @@ export default function Home() {
       </main>
     );
   return (
-    <main className="shell auth">
+    <main className="shell auth courier-shell">
       <div aria-hidden className="skyline" />
       <video className="splash launch-film" preload="auto" muted autoPlay playsInline aria-hidden="true" src="/launch.mp4" />
       <PageTransition
@@ -359,6 +359,9 @@ export default function Home() {
           className="login-card"
           data-mode={session ? "account" : challenge ? "otp" : "phone"}
         >
+          {!session && !challenge && mode === "phone" && (
+            <div className="ride-welcome" aria-hidden><Fleet /></div>
+          )}
           {session && (
             <RideButton variant="ghost" className="leave" type="button" onPress={logout}>
               <ArrowLeft size={16} />
@@ -490,6 +493,8 @@ export default function Home() {
                       <RideInput
                         required
                         type="tel"
+                        inputMode="tel"
+                        aria-describedby={error || (touched && !validPhone) ? "phone-error" : undefined}
                         pattern="[+][1-9][0-9]{6,14}"
                         autoComplete="tel"
                         placeholder="+43 664 1234567"
@@ -503,7 +508,7 @@ export default function Home() {
                       />
                     </label>
                     {(error || (touched && !validPhone)) && (
-                      <p role="alert">
+                      <p id="phone-error" role="alert">
                         {error || (!phone.startsWith("+")
                           ? "Include the country code, e.g. +43."
                           : !/^\+[1-9]\d*$/.test(phone)
@@ -513,6 +518,13 @@ export default function Home() {
                               : "This number is too long. Use at most 15 digits.")}
                       </p>
                     )}
+                    <Button
+                      className="primary"
+                      type="submit"
+                      isDisabled={busy || !validPhone}
+                    >
+                      {busy ? "Sending…" : "Send SMS code"}
+                    </Button>
                     <RideButton variant="ghost"
                       className="text secondary-login"
                       type="button"
@@ -521,13 +533,6 @@ export default function Home() {
                     >
                       Use a password
                     </RideButton>
-                    <Button
-                      className="primary"
-                      type="submit"
-                      isDisabled={busy || !validPhone}
-                    >
-                      Send SMS code
-                    </Button>
                   </>
                 ) : (
                   <>

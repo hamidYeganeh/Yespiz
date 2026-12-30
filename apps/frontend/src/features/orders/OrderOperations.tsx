@@ -1,3 +1,4 @@
+import { useDecision } from '../shared/DecisionDialog'
 import { Choice } from '@/features/shared/Choice'
 import { Button as UiButton, TextArea as UiTextArea } from '@heroui/react'
 import OrderContact from './OrderContact'
@@ -87,13 +88,14 @@ function Case({
     token: string
     refresh: () => void
 }) {
+    const decision = useDecision()
     const [reason, setReason] = useState('')
     const [busy, wait] = useState(false)
     const [error, fail] = useState('')
     async function act(action: Action) {
         if (
             (action === 'replace' || action === 'request-return') &&
-            !window.confirm(labels[action] + ' · ' + row.reference + '?')
+            !(await decision.confirm('Confirm action', labels[action] + ' · ' + row.reference + '?'))
         )
             return
         wait(true)
@@ -167,16 +169,7 @@ function Case({
                             const max = (remaining / 100).toFixed(2)
                             const value =
                                 row.state === 'delivered'
-                                    ? window
-                                          .prompt(
-                                              'Refund amount in ' +
-                                                  row.currency +
-                                                  ' (maximum ' +
-                                                  max +
-                                                  ')',
-                                              max,
-                                          )
-                                          ?.trim()
+                                    ? (await decision.input('Refund amount in ' + row.currency + ' (maximum ' + max + ')', { value: max, min: 1, max: 20, decimal: true }))?.trim()
                                           .replace(',', '.')
                                     : max
                             if (value === undefined) return
@@ -194,13 +187,11 @@ function Case({
                                 )
                                 return
                             }
-                            const note = window
-                                .prompt('Reason for refund')
-                                ?.trim()
+                            const note = (await decision.input('Reason for refund', { value: '', min: 3, max: 500 }))?.trim()
                             if (
                                 !note ||
                                 note.length < 3 ||
-                                !window.confirm(
+                                !(await decision.confirm('Issue refund',
                                     'Refund ' +
                                         (amountMinor / 100).toFixed(2) +
                                         ' ' +
@@ -208,7 +199,7 @@ function Case({
                                         ' for ' +
                                         row.reference +
                                         '?',
-                                )
+                                ))
                             )
                                 return
                             wait(true)

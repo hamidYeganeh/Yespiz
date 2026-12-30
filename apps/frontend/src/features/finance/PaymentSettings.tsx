@@ -1,3 +1,4 @@
+import { useDecision } from '../shared/DecisionDialog'
 import { Form as UiForm, Input as UiInput, Button as UiButton } from "@heroui/react";
 import { useEffect, useState } from 'react'
 import { api } from '../../panel-api'
@@ -13,6 +14,7 @@ type Key = keyof typeof labels
 type Settings = { version: number; methods: Record<Key, boolean> }
 const path = 'admin/resources/payment-methods'
 export default function PaymentSettings({ token }: { token: string }) {
+    const decision = useDecision()
     const [data, set] = useState<Settings>()
     const [busy, wait] = useState(false)
     const [status, show] = useState('')
@@ -52,7 +54,7 @@ export default function PaymentSettings({ token }: { token: string }) {
                         )
                         if (
                             !Object.values(methods).some(Boolean) &&
-                            !window.confirm('Pause checkout in all cities?')
+                            !(await decision.confirm('Pause checkout', 'Pause checkout in all cities?'))
                         )
                             return
                         wait(true)

@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "@heroui/styles";
 @import "../../../application/src/shared/styles/theme.css";
+@import "../../../application/src/shared/styles/mobile-controls.css";
+@import "../../../application/src/shared/styles/glass-fields.css";
 
 * {
   box-sizing: border-box;
@@ -13,10 +15,7 @@
 }
 body {
   margin: 0;
-  font:
-    0.91rem/1.5 "Segoe UI",
-    system-ui,
-    sans-serif;
+  font: 0.91rem/1.5 var(--font-sans);
   letter-spacing: -0.012em;
   background: var(--surface-secondary);
   -webkit-tap-highlight-color: transparent;

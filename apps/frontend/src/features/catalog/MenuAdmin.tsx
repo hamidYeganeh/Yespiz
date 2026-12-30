@@ -1,3 +1,4 @@
+import { useDecision } from '../shared/DecisionDialog'
 import { Choice } from '@/features/shared/Choice'
 import {
     Form as UiForm,
@@ -285,6 +286,7 @@ function CityMenu({
     cities: City[]
     catalogOnly?: boolean
 }) {
+    const decision = useDecision()
     const scope = '?cityId=' + city.id
     const [catalog, setCatalog] = useState<Catalog>()
     const [error, setError] = useState('')
@@ -359,13 +361,13 @@ function CityMenu({
                     <summary>Copy a draft from another city</summary>
                     <UiForm
                         data-yp-control=""
-                        onSubmit={(e) => {
+                        onSubmit={async (e) => {
                             e.preventDefault()
                             const sourceCityId = String(
                                 new FormData(e.currentTarget).get('source'),
                             )
                             if (
-                                window.confirm(
+                                await decision.confirm('Replace draft',
                                     'Replace the draft in ' +
                                         city.name +
                                         '? All price approvals and product availability will be reset. The published menu will stay unchanged.',

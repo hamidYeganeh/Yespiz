@@ -58,6 +58,7 @@ export function Restaurants({
   accountId,
   refresh,
 }: Pick<Props, "links" | "submit" | "go" | "accountId" | "refresh">) {
+  const [leaving, setLeaving] = useState<Link>();
   return (
     <>
       <h2>Restaurant invitations</h2>
@@ -88,24 +89,27 @@ export function Restaurants({
           {["ACTIVE", "SUSPENDED", "INCOMPLETE"].includes(l.status) && (
             <RideButton variant="ghost"
               className="text"
-              onPress={() => {
-                if (
-                  window.confirm(
-                    "Leave " +
-                      l.restaurantName +
-                      "? A new invitation is required to rejoin.",
-                  )
-                )
-                  void submit("restaurants/memberships/" + l.id + "/leave", {
-                    expectedVersion: l.version,
-                  });
-              }}
+              onPress={() => setLeaving(l)}
             >
               Leave fleet
             </RideButton>
           )}
         </article>
       ))}
+      {leaving && (
+        <Panel title="Leave fleet?" close={() => setLeaving(undefined)} art="warning">
+          <p>You’ll need a new invitation to rejoin {leaving.restaurantName}.</p>
+          <div className="actions">
+            <RideButton variant="ghost" onPress={() => setLeaving(undefined)}>Cancel</RideButton>
+            <RideButton variant="danger" onPress={() => {
+              setLeaving(undefined);
+              void submit("restaurants/memberships/" + leaving.id + "/leave", {
+                expectedVersion: leaving.version,
+              });
+            }}>Leave fleet</RideButton>
+          </div>
+        </Panel>
+      )}
       <MenuRow
         label="Courier profile"
         icon={<CircleUserRound />}

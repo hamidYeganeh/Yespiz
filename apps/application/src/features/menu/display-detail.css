@@ -1,0 +1,77 @@
+.display-dish {
+  max-width: var(--app-width);
+  margin: auto;
+  padding: max(12px, env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  overflow-wrap: anywhere;
+  color: var(--foreground);
+}
+.display-dish-nav {
+  position: sticky;
+  top: max(10px, env(safe-area-inset-top));
+  z-index: 1;
+  justify-self: start;
+}
+.display-dish :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  min-height: 44px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-weight: 600;
+  font-size: .9rem;
+}
+.display-dish-art {
+  display: grid;
+  place-items: center;
+  border-radius: 2rem;
+  background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--accent) 24%, var(--surface)), var(--surface-secondary) 72%);
+  padding-block: 12px 20px;
+  overflow: hidden;
+}
+.display-dish-art img {
+  width: 92%;
+  height: clamp(150px, 34svh, 330px);
+  object-fit: contain;
+  filter: drop-shadow(0 12px 8px #21140940);
+}
+.display-dish-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.display-dish-title h1 {
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1.18;
+}
+.display-dish-title strong {
+  font-size: 1.1rem;
+  font-weight: 800;
+  padding: .45rem .9rem;
+  background: var(--accent);
+  color: var(--accent-foreground);
+  border-radius: 999px;
+}
+.display-dish-status {
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.display-dish section {
+  display: grid;
+  gap: 6px;
+  border-top: 1px solid var(--border);
+  padding-block-start: 14px;
+  font-size: .93rem;
+  line-height: 1.6;
+}
+.display-dish h2 { font-size: 1rem; font-weight: 700; }

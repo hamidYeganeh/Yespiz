@@ -1,3 +1,4 @@
+import { useDecision } from '../shared/DecisionDialog'
 import { Choice } from '@/features/shared/Choice'
 import { Input as UiInput } from '@heroui/react'
 import { useState } from 'react'
@@ -235,6 +236,7 @@ export function Cashbook({ admin, token }: Context) {
     )
 }
 function CourierDesk({ token }: { token: string }) {
+    const decision = useDecision()
     const rows = useReport<Desk>('admin/yesride', token, 25000)
     return (
         <>
@@ -245,13 +247,13 @@ function CourierDesk({ token }: { token: string }) {
             <details className="ops-panel">
                 <summary>Credit an optional bonus</summary>
                 <Form
-                    onSubmit={(e) => {
+                    onSubmit={async (e) => {
                         e.preventDefault()
                         const form = e.currentTarget
                         const { userId, amount, description } =
                             Object.fromEntries(new FormData(form))
                         if (
-                            window.confirm(
+                            await decision.confirm('Credit bonus',
                                 'Credit ' +
                                     eur(Math.round(Number(amount) * 100)) +
                                     ' to ' +
@@ -353,10 +355,11 @@ function CourierDesk({ token }: { token: string }) {
                             </Button>
                         )}
                         <Form
-                            onSubmit={(e) => {
+                            onSubmit={async (e) => {
                                 e.preventDefault()
+                                const outcome = Object.fromEntries(new FormData(e.currentTarget))
                                 if (
-                                    window.confirm(
+                                    await decision.confirm('Record result',
                                         'Record this result? No bank transfer will be initiated.',
                                     )
                                 )
@@ -366,9 +369,7 @@ function CourierDesk({ token }: { token: string }) {
                                                 ? 'reconcile'
                                                 : 'settle',
                                         id: t.id,
-                                        ...Object.fromEntries(
-                                            new FormData(e.currentTarget),
-                                        ),
+                                        ...outcome,
                                     })
                             }}
                         >

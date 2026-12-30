@@ -1,3 +1,4 @@
+import { useDecision } from '../shared/DecisionDialog'
 import { Input as UiInput, Button as UiButton, Form as UiForm } from "@heroui/react";
 import { useEffect, useState, type FormEvent } from 'react'
 import { api } from '../../panel-api'
@@ -531,6 +532,7 @@ export function BranchZones({
     branchId: string
     token: string
 }) {
+    const decision = useDecision()
     const path = 'admin/resources/branches/' + branchId + '/zones'
     const [data, setData] = useState<Coverage>()
     const [revision, reload] = useState(0)
@@ -565,11 +567,11 @@ export function BranchZones({
         )
         if (
             removed.length &&
-            !window.confirm(
+            !(await decision.confirm('Remove coverage',
                 'Remove ' +
                     removed.map((z) => z.name).join(', ') +
                     '? Unpaid reservations for these areas at this kitchen will expire.',
-            )
+            ))
         )
             return
         setSaving(true)

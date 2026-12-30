@@ -3,6 +3,7 @@ import { firstOrderDiscount } from '../src/features/commerce/referral-rules.js';
 import { SmsSender } from '../src/features/delivery/courier.js';
 import { PositionCleanup } from '../src/features/delivery/position-cleanup.js';
 import { reserveOvens } from '../src/features/restaurants/oven-queue.js';
+import { distribute } from '../src/features/fulfillment/kitchen-offers.js';
 import { importCatalog } from '../scripts/import-catalog.js';
 import { PGlite } from '@electric-sql/pglite';
 import { Test } from '@nestjs/testing';
@@ -1047,6 +1048,41 @@ async function exerciseDelivery(returnToBranch: boolean) {
         expect(refused.cashDue).toBe(
           returnToBranch ? waitingQuote.total : null,
         );
+        // Simulate a release timestamp still ahead of the database clock.
+        // The only rider and final pizza are held by this very checkout.
+        await db.transaction(async (tx) => {
+          const ref = waitingOrder.reference;
+          await tx.query('DELETE FROM kitchen_offers WHERE reference=$1', [
+            ref,
+          ]);
+          await tx.query(
+            "UPDATE checkout_matches SET expires_at=now()+interval '1 minute' WHERE id=$1",
+            [temporary.matchRequestId],
+          );
+          await tx.query(
+            "UPDATE branch_inventory SET remaining=1 WHERE branch_id=$1 AND product_id='2'",
+            [refused.branchId],
+          );
+          await distribute(tx, ref);
+          const offers = () =>
+            tx.query(
+              'SELECT branch_id FROM kitchen_offers WHERE reference=$1',
+              [ref],
+            );
+          expect((await offers()).rows).toEqual([
+            { branch_id: refused.branchId },
+          ]);
+          await tx.query('DELETE FROM kitchen_offers WHERE reference=$1', [
+            ref,
+          ]);
+          await tx.query(
+            "UPDATE branch_inventory SET remaining=0 WHERE branch_id=$1 AND product_id='2'",
+            [refused.branchId],
+          );
+          await distribute(tx, ref);
+          expect((await offers()).rows).toEqual([]);
+          await tx.rollback();
+        });
         await create(
           offersPath + '/' + refused.id + '/decline',
           { expectedVersion: refused.version, reason: 'Busy' },

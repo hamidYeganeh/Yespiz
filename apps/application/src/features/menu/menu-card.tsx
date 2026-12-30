@@ -6,7 +6,7 @@ import { Icon } from "@/shared/icons/icon";
 import Image from "next/image";
 import { ProductImage } from "./product-image";
 import Link, { useLinkStatus } from "next/link";
-import { useFormatter, useTranslations } from "next-intl";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useInView } from "motion/react";
 import { useContext, useId, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
@@ -96,7 +96,7 @@ export function MenuCard({ item, eager = false, vertical = false, graphic = fals
         {!footerPrice && <b>{price}</b>}
         {availability && <small>{availability}</small>}
       </Card.Content>
-      {!quickAdd && !availability && <span aria-hidden="true" className="menu-card-bag"><Icon name="shopping-bag" /></span>}
+      {!quickAdd && !availability && !hideSave && <span aria-hidden="true" className="menu-card-bag"><Icon name="shopping-bag" /></span>}
     </Link>
     {quickAdd && image && <div className={graphic ? "menu-card-footer" : "menu-card-quick-control"}>
       {footerPrice && <strong>{price}</strong>}
@@ -107,13 +107,13 @@ export function MenuCard({ item, eager = false, vertical = false, graphic = fals
   </Card>;
 }
 
-export function LiveMenuCard({ item, vertical, graphic, hideSave, availability }: { item: LiveItem; vertical?: boolean; graphic?: boolean; hideSave?: boolean; availability?: string }) {
+export function LiveMenuCard({ item, vertical, graphic, hideSave, availability, eager, browsingOnly }: { item: LiveItem; vertical?: boolean; graphic?: boolean; hideSave?: boolean; availability?: string; eager?: boolean; browsingOnly?: boolean }) {
   const format = useFormatter();
   const presentation = menu.find(entry => entry.id === item.id);
-  const name = item.name ?? item.id;
+  const name = (useLocale().startsWith("de") ? item.de : item.en) ?? item.name ?? item.id;
   const image = catalogImage(item);
   if (vertical) return <MenuCard item={{ id: item.id, image, price: item.price / 100 }} liveName={name}
-    vertical hideSave={hideSave || !presentation || !item.available} availability={availability} />;
+    vertical eager={eager} hideSave={browsingOnly || hideSave || !presentation || !item.available} availability={availability} />;
   if (presentation && image) return <MenuCard item={{ ...presentation, image, price: item.price / 100, ingredients: item.ingredients }} liveName={name}
     graphic={graphic} hideSave={hideSave} availability={availability} />;
   return <Card><Card.Content><Link href={`/menu/${encodeURIComponent(item.id)}`}>

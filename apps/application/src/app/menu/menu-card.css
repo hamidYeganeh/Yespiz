@@ -48,6 +48,16 @@
 .menu-card-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .menu-card-quick-control { position: absolute; right: 0; bottom: 0; }
 
+.catalog-preview-note {
+  margin: .55rem 0 .75rem;
+  padding: .7rem 1rem;
+  font-size: .8rem;
+  line-height: 1.45;
+  border-radius: 1rem;
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--accent) 13%, var(--surface));
+}
+
 .menu-card.menu-card-tall {
   --card-radius: 1.4rem;
   --lift: 0px;

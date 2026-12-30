@@ -87,13 +87,20 @@ export async function verifyBrowsing(url, db, code, items) {
       assert.deepEqual((await cards.evaluateAll(list => list.map(card => card.dataset.pizzaId))).sort(),
         expected.map(item => item.id).sort());
     }
+    await customer.getByText(/Menu preview|Nur Speisekarte/).waitFor();
+    const photo = customer.locator('.browse-list [data-pizza-id="2"] img[data-product-photo]').first();
+    await photo.evaluate(img => img.decode());
+    assert.equal(await customer.locator('.browse-list .menu-card-bag').count(), 0);
+    await review(customer, 'public-menu');
     await customer.locator('.browse-list [data-pizza-id="2"] a').first().click();
     const detail = customer.getByRole('dialog', { name: 'Margherita' });
     await detail.getByText(/Ordering currently unavailable|Derzeit nicht bestellbar/).waitFor();
+    await review(customer, 'public-detail');
     await detail.getByRole('button', { name: /Back|Zurück/ }).click();
     await detail.waitFor({ state: 'hidden' });
     await customer.goto(url + '/menu/side-cola/');
     await customer.getByText(/Ordering currently unavailable|Derzeit nicht bestellbar/).waitFor();
+    await review(customer, 'public-drink');
     await panel.goto(url + '/admin');
     await panel.locator('[type=email]').fill('admin@example.org');
     await panel.locator('[name=password]').fill(password);
@@ -489,8 +496,15 @@ export async function verifyMarkets(url, db, code, first, second) {
       await area.waitFor();
       assert.equal(await area.isChecked(), true);
       await area.uncheck();
-      panel.once('dialog', (dialog) => dialog.accept());
       await shop.getByText('Save coverage').click();
+      const coverageDialog = panel.getByRole('dialog', {name:'Remove coverage'});
+      await coverageDialog.getByText(/Unpaid reservations/).waitFor();
+      await review(panel, 'coverage-confirm');
+      await coverageDialog.getByRole('button', {name:'Cancel'}).click();
+      await coverageDialog.waitFor({state:'hidden'});
+      assert.equal(await area.isChecked(), false);
+      await shop.getByText('Save coverage').click();
+      await coverageDialog.getByRole('button', {name:'Remove coverage'}).click();
       await shop.getByText('Coverage saved.').waitFor();
       await area.waitFor();
       assert.equal(await area.isChecked(), false);
@@ -546,12 +560,10 @@ export async function verifyMarkets(url, db, code, first, second) {
         .locator('input[name=reason]')
         .last()
         .fill('Browser test suspension');
-      panel.once('dialog', (dialog) =>
-        dialog.message().startsWith('pause · DE?')
-          ? dialog.accept()
-          : dialog.dismiss(),
-      );
       await country.locator('button[value=pause]').click();
+      const impact = panel.getByRole('dialog', {name:'Apply change'});
+      await impact.getByText(/pause · DE\?/).waitFor();
+      await impact.getByRole('button', {name:'Apply change'}).click();
       await country
         .getByText(/PAUSED/)
         .first()
@@ -778,6 +790,16 @@ export async function verifyMarkets(url, db, code, first, second) {
       ).rows[0].reference;
       await customer.goto(url + '/orders/demo/?ref=' + ref);
       const showPin = customer.getByText('Show delivery PIN', { exact: true });
+      await customer.getByRole('button',{name:'Message courier'}).click();
+      const chat = customer.getByRole('dialog',{name:'Message courier'});
+      await chat.getByRole('textbox').fill('Where should we meet?');
+      await review(customer,'courier-chat');
+      await chat.getByRole('button',{name:'Close',exact:true}).click();
+      await chat.waitFor({state:'hidden'});
+      await customer.getByRole('button',{name:'Message courier'}).click();
+      assert.equal(await chat.getByRole('textbox').inputValue(),'Where should we meet?');
+      await customer.keyboard.press('Escape');
+      await chat.waitFor({state:'hidden'});
       const visibleCode = customer
         .locator('.receipt-items b')
         .filter({ hasText: /^\d{6}$/ });
@@ -964,14 +986,14 @@ export async function verifyMarkets(url, db, code, first, second) {
       await panel.getByText('Commission agreement').click();
       await panel.getByLabel('Commission (%)').fill('12.50');
       await panel.getByLabel('Contract reference or reason').fill('Browser test contract');
-      panel.once('dialog',d=>d.accept());
       await panel.getByText('Save commission').click();
+      await panel.getByRole('dialog').getByRole('button',{name:'Save commission'}).click();
       await panel.getByText('Commission saved.').waitFor();
       await panel.getByText('Commission · 12.5%').waitFor();
       await review(panel,'finance');
       await panel.getByLabel('External transfer reference').fill('browser-123');
-      panel.once('dialog',d=>d.accept());
       await panel.getByText(/Record simulated settlement/).click();
+      await panel.getByRole('dialog').getByRole('button',{name:'Record settlement'}).click();
       await panel.getByText('Settlement recorded.').waitFor();
       await business.getByRole('button',{name:'Finance',exact:true}).click();
       await business.getByText('Commission · 12.5%').waitFor();

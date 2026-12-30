@@ -63,7 +63,13 @@ export function OrderTracking({ orderId, order }: { orderId: string; order?: Sto
   const [avatarSource, setAvatarSource] = useState("courier-card-avatar");
   const [portraitOpen, setPortraitOpen] = useState(false);
   const [cancelOpen, setCancelOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [copyResult, setCopyResult] = useState<"copied" | "manual">();
+  const manualCopy = useTranslations("Application.settings")("copyManually");
+  useEffect(() => {
+    if (copyResult !== "copied") return;
+    const timer = window.setTimeout(() => setCopyResult(undefined), 2000);
+    return () => window.clearTimeout(timer);
+  }, [copyResult]);
   const router = useRouter();
   const showProfile = (open: boolean, source = "courier-card-avatar") =>
     startTransition(() => {
@@ -143,7 +149,7 @@ export function OrderTracking({ orderId, order }: { orderId: string; order?: Sto
                 </PageTransitionShared>
               </h2>
               <div>
-                {phone}{" "}
+                <span className="select-all">{phone}</span>{" "}
                 <Button
                   variant="ghost"
                   size="lg"
@@ -152,15 +158,16 @@ export function OrderTracking({ orderId, order }: { orderId: string; order?: Sto
                   onPress={async () => {
                     try {
                       await navigator.clipboard.writeText(phone);
-                      setCopied(true);
+                      setCopyResult("copied");
                     } catch {
-                      window.prompt(t("copy"), phone);
+                      setCopyResult("manual");
                     }
                   }}
                 >
-                  <Icon name={copied ? "check" : "copy-1"} />
+                  <Icon name={copyResult === "copied" ? "check" : "copy-1"} />
                 </Button>
               </div>
+              {copyResult === "manual" && <small role="status">{manualCopy}</small>}
             </div>
             <div className="driver-stats">
               {(

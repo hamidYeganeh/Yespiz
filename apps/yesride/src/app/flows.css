@@ -1,10 +1,10 @@
 /* Compact mobile flows and route states */
 .login-card .secondary-login.text {
-  align-self: flex-end;
-  font-size: 0.76rem;
-  color: var(--muted);
+  align-self: center;
+  font-size: 0.84rem;
+  color: var(--foreground);
   background: none;
-  min-height: 28px;
+  min-height: 44px;
 }
 .login-card[data-mode="phone"] button.primary {
   margin-top: 0;
@@ -306,11 +306,53 @@ button.black strong {
 .payout input:focus-visible {
   box-shadow: 0 1px var(--foreground);
 }
-.auth .skyline {
-  filter: saturate(0.76);
+.auth .skyline { background-size: cover; background-position: center 40%; }
+.dark .auth .skyline { filter: brightness(.48) saturate(.8); }
+.auth .login-card { padding: 20px 20px 10px; gap: 10px; min-width: 0; }
+.auth .login-card h1 { font-size: 1.23rem; margin-bottom: 8px; font-weight: 700; }
+.auth .login-card form { gap: 12px; }
+.auth .login-card :is(fieldset, form, label) { min-width: 0; }
+.auth .login-card form label { color: var(--foreground); }
+.auth .login-card input:not(.code-box input) { font-size: 1rem; min-height: 52px; padding-inline-start: 18px; }
+.auth .login-card .code-box input { box-shadow: none !important; }
+.auth .login-card button.text { min-height: 44px; }
+.auth .login-card .primary { min-height: 52px; font-weight: 700; font-size: .94rem; }
+.auth .login-card .primary:disabled { opacity: 1; }
+.auth .login-card:has(.ride-welcome) { margin-top: 95px; }
+.ride-welcome {
+  position: absolute; inset: auto 0 calc(100% - 16px); width: 158px; height: 116px;
+  margin-inline: auto; pointer-events: none;
 }
-.auth .login-card:has(.secondary-login) {
-  gap: 13px;
+.ride-welcome::before {
+  content: ""; position: absolute; inset: 0 24px 16px;
+  border-radius: 100px 100px 0 0; background: var(--accent);
+}
+.ride-welcome .fleet { position: relative; width: 142px; top: -15px; filter: drop-shadow(0 7px 5px #14220520); }
+.shell .privacy-link.button {
+  display: flex; margin: auto; padding: 8px 12px; color: var(--muted);
+  font-size: .78rem; font-weight: 500; min-height: 44px; background: transparent;
+}
+.login-card:has(.ride-welcome) .privacy-link { margin-top: -6px; }
+.shell :is(.auth-page,.body):has(dialog[open]) { overflow: hidden; }
+.ride-dialog:has(.sheet-heading) { max-height: min(86dvh, calc(100dvh - var(--top) - var(--inset))); }
+.tray:has(.sheet-heading) { padding: 0 20px 24px; gap: 0; text-align: start; }
+.sheet-heading {
+  position: sticky; top: 0; display: flex; align-items: center; gap: 8px; z-index: 1;
+  justify-content: space-between; padding-block: 14px; background: var(--surface);
+  border-bottom: 1px solid var(--separator);
+}
+.shell .sheet-heading .button { width: 44px; height: 44px; flex-shrink: 0; background: var(--surface-secondary); padding: 0; }
+.privacy-content { display: grid; gap: 10px; font-size: .875rem; line-height: 1.6; overflow-wrap: anywhere; }
+.privacy-content h3 { margin-top: 18px; font-weight: 700; }
+.privacy-content .privacy-note { font-size: .8rem; color: var(--muted); }
+.privacy-content .button { scroll-margin-block: 90px 16px; }
+@media (max-height: 630px) {
+  .auth .login-card:has(.ride-welcome) { margin-top: 0; }
+  .ride-welcome { display: none; }
+}
+@media (max-width: 360px) {
+  .auth .login-card { padding-inline: 14px; }
+  .auth .login-card:has(.leave) .brand { text-align: end; }
 }
 .ride-dialog.full-dialog .tray form.phone-flow {
   display: flex;
@@ -689,7 +731,8 @@ button.black {
   }
 }
 
-.shell .launch-film{width:100%;height:100%;object-fit:cover;background:#101011;animation:splash 2.45s both;z-index:30}
+.shell .launch-film{width:100%;height:100%;object-fit:cover;background:#101011;animation:splash 1.3s both;z-index:30;pointer-events:none}
+.shell:focus-within .launch-film { visibility: hidden !important; }
 @media(prefers-reduced-motion:reduce){.shell .launch-film{display:none}}
 .cash-row,.cash-row span{display:flex;gap:4px;justify-content:space-between;align-items:center}.cash-row span{flex-direction:column;align-items:start}.cash-row{padding-block:10px;border-top:1px solid var(--border)}.cash-row button{font-size:.76rem}.cash-custody{margin-block:14px;background:var(--surface-secondary)}
 

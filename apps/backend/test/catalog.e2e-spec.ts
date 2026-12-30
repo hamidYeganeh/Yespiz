@@ -6,7 +6,7 @@ import { PGlite } from '@electric-sql/pglite';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { resolve } from 'node:path';
-import { randomBytes } from 'node:crypto';
+import { randomBytes, randomInt } from 'node:crypto';
 import { AppModule } from '../src/app.module.js';
 import { configureApi } from '../src/bootstrap.js';
 import { Database } from '../src/database.js';
@@ -53,6 +53,7 @@ it('imports UI menu once and publishes only separately reviewed items', async ()
       app.use('/admin', express.static(panel, { redirect: false }));
       app.use('/assets', express.static(resolve(panel, 'assets')));
       app.use('/img/others', express.static(resolve(panel, 'img/others')));
+      app.use('/img/yespiz', express.static(resolve(panel, 'img/yespiz')));
       app
         .getHttpAdapter()
         .get('/admin', (_req: express.Request, res: express.Response) =>
@@ -69,6 +70,7 @@ it('imports UI menu once and publishes only separately reviewed items', async ()
         '/_next/static',
         express.static(resolve('../yesride/.next/static')),
       );
+      app.use(express.static(resolve('../yesride/public')));
       app.use(express.static(resolve('../application/out')));
     }
     await app.init();
@@ -186,7 +188,16 @@ it('imports UI menu once and publishes only separately reviewed items', async ()
         vi.stubEnv('RESEND_API_KEY', 'test');
         vi.stubEnv('RESEND_FROM', 'test@example.org');
         const { verifyBrowsing } = await import(resolve('browser-test/markets.mjs'));
-        await app.listen(0, '127.0.0.1');
+        // Some Windows ephemeral ranges include ports blocked by browsers (4045).
+        for (let attempt = 0; ; attempt++) {
+          try {
+            await app.listen(randomInt(49152, 65536), '127.0.0.1');
+            break;
+          } catch (error) {
+            if ((error as NodeJS.ErrnoException).code !== 'EADDRINUSE' || attempt >= 4)
+              throw error;
+          }
+        }
         await verifyBrowsing(await app.getUrl(), db, () => otp, display.items);
       }
     } finally {

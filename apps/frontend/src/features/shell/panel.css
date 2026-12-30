@@ -5,12 +5,92 @@
     color: var(--gray-500);
     background: var(--gray-100);
 }
-.yp-auth > div {
+.yp-login-layout {
+    display: grid;
+    align-items: center;
     min-height: 100dvh;
-    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    background: white;
+    padding: clamp(20px, 4vw, 48px);
 }
-.yp-auth > div > div:first-child {
+.yp-login {
     min-width: 0;
+    width: min(100%, 396px);
+    margin-inline: auto;
+    color: #414852;
+}
+.yp-wordmark {
+    width: 128px;
+    filter: brightness(0);
+}
+.yp-login-art { display: none; }
+@media (min-width: 960px) {
+    .yp-login-layout {
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        padding: 24px;
+    }
+    .yp-login-art {
+        align-self: stretch;
+        position: relative;
+        display: grid;
+        place-items: center;
+        border-radius: 36px;
+        overflow: hidden;
+        background: radial-gradient(circle at 52% 46%, #343a29, #161716 70%);
+    }
+    .yp-login-art::before, .yp-login-art::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+    }
+    .yp-login-art::before {
+        background: url('/img/yespiz/food-pattern.svg') center / 195px auto;
+        filter: invert(1);
+        opacity: .1;
+    }
+    .yp-login-art::after {
+        background: url('/img/yespiz/chili.webp') left 8% top 10% / 20% auto no-repeat,
+            url('/img/yespiz/leaf.webp') right -2% bottom 8% / 30% auto no-repeat;
+    }
+    .yp-login-art img {
+        position: absolute;
+        width: min(78%, 68vh);
+        transform: rotate(-9deg);
+        filter: drop-shadow(0 24px 20px #0006);
+    }
+    .yp-login-art {
+        background-image: radial-gradient(circle closest-side, #d2fb18 0 80%, transparent 80.4%),
+            radial-gradient(circle at 52% 46%, #343a29, #161716 70%);
+    }
+}
+.yp-login .input {
+    min-height: 50px;
+    border-radius: 16px;
+    font-size: 16px;
+    background: #f5f6f6;
+    border: 1px solid #dfe1e1;
+    box-shadow: none;
+}
+.yp-login .button[type='submit'] {
+    background: #d2fb18;
+    color: #191c11;
+    min-height: 50px;
+    font-weight: 700;
+    font-size: 16px;
+}
+.yp-login .button[type='submit']:hover { background: #c0e619; }
+.yp-login .button, .yp-shell .header-action button {
+    min-height: 44px;
+    min-width: 44px;
+}
+.yp-shell .header-action .header-action-item svg {
+    margin-inline: auto;
+    font-size: 21px;
+}
+.yp-login :is(button,input):focus-visible, .yp-shell .header-action button:focus-visible {
+    outline: 2px solid #496000;
+    outline-offset: 2px;
 }
 .yp-title {
     font-size: 1.75rem;
@@ -57,11 +137,6 @@
     color: white;
     font-size: 25px;
     clip-path: polygon(50% 0, 95% 24%, 95% 76%, 50% 100%, 5% 76%, 5% 24%);
-}
-.yp-login .yp-mark {
-    width: 52px;
-    height: 54px;
-    font-size: 34px;
 }
 .yp-shell fieldset,
 .yp-auth fieldset,
@@ -442,12 +517,6 @@
     .yp-work article article,
     .yp-card article {
         padding: 12px;
-    }
-    .yp-auth > div {
-        padding: 20px;
-    }
-    .yp-auth > div > div:first-child > div {
-        padding: 0;
     }
     .yp-work .yp-bar {
         gap: 8px;

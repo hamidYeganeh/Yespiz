@@ -60,12 +60,16 @@ async function candidates(sql: Sql, ref: string, only?: string) {
   const branches = (await openBranches(sql, String(m.zone_id), instant)).filter(
     (b) => !only || b.id === only,
   );
+  // As in quote validation, never compete with the checkout's own hold,
+  // even when its release timestamp still appears active.
+  const matchId = String(m.id);
   const stock = await availableStock(
     sql,
     branches.map((b) => String(b.id)),
     catalog.revision,
     checked.demand,
     instant,
+    { excludeMatch: matchId },
   );
   const options = [];
   for (const b of branches) {
@@ -88,6 +92,7 @@ async function candidates(sql: Sql, ref: string, only?: string) {
       eta,
       !!payload.scheduledAt,
       {
+        exclude: matchId,
         preview: !only,
         preferred: m.courier_shift_id as string | undefined,
       },

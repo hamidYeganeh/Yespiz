@@ -14,9 +14,14 @@ const narrow = process.env.QA_NARROW === '1';
 const liveMap = process.env.QA_MAP === '1';
 const group = process.argv[2] || 'auth';
 const site = express();
-site.use(
-  express.static(resolve(import.meta.dirname, '../../yesride/.next-native')),
-);
+const ride = resolve(import.meta.dirname, '../../yesride');
+if (process.env.QA_WEB === '1') {
+  site.use('/_next/static', express.static(resolve(ride, '.next/static')));
+  site.use(express.static(resolve(ride, 'public')));
+  site.get('/', (_req, res) => res.sendFile('index.html', { root: resolve(ride, '.next/server/app') }));
+} else {
+  site.use(express.static(resolve(ride, '.next-native')));
+}
 const http = site.listen(0, '127.0.0.1');
 await once(http, 'listening');
 const root = 'http://127.0.0.1:' + http.address().port;
@@ -87,6 +92,10 @@ const snap = async (n, ms = 260) => {
     return Math.max(0, details.getBoundingClientRect().bottom - action.getBoundingClientRect().top);
   });
   measurements.push({ n, ...m, overlap });
+  const labels = await page.locator('.ride-nav button:visible').evaluateAll(nodes =>
+    nodes.map(el => (el.querySelector('span') || el).getBoundingClientRect().toJSON()));
+  for (let i = 1; i < labels.length; i++)
+    assert.ok(labels[i].left >= labels[i - 1].right + 3, 'Navigation labels touch on screen ' + n);
   await page.screenshot({ path: out + '/screen-' + n + '.png' });
   if (overlap > 1) throw Error('Trip action covers details on screen ' + n);
   if (narrow && n === 103) await checkLargerFilters(n);
@@ -475,6 +484,18 @@ try {
     await snap(2, 255);
     await snap(3, 2450);
     await phone.fill('+43664');
+    const privacy = page.getByRole('button', { name: 'Privacy & account deletion' });
+    await privacy.click();
+    const notice = page.getByRole('dialog', { name: 'Privacy & account deletion' });
+    await notice.waitFor();
+    await snap('privacy');
+    await page.keyboard.press('Escape');
+    await notice.waitFor({state:'hidden'});
+    assert.ok(await privacy.evaluate(el => el === document.activeElement));
+    assert.equal(await phone.inputValue(), '+43664');
+    await privacy.click();
+    await notice.getByRole('button', { name: 'Close' }).click();
+    await notice.waitFor({state:'hidden'});
     await snap(4);
     await phone.blur();
     await snap(5);
@@ -1046,7 +1067,7 @@ try {
   assert.equal(
     measurements.length,
     {
-      auth: 23,
+      auth: 24,
       sensors: 4,
       profile: 16,
       help: 19,

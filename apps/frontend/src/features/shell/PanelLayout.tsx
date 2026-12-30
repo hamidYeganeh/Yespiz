@@ -20,7 +20,7 @@ import {
 } from 'react-icons/tb'
 import Header from '@/components/template/Header'
 import { Avatar, Drawer, Modal, Input } from '@heroui/react'
-import Side from '@/components/layouts/AuthLayout/Side'
+import { DecisionProvider } from '../shared/DecisionDialog'
 
 const monitoring = {
     title: 'Management tools',
@@ -98,12 +98,15 @@ function Brand({ compact = false }) {
 export function AuthScreen({ children }: { children: ReactNode }) {
     return (
         <main className="yp-auth">
-            <Side>
+            <div className="yp-login-layout">
                 <section className="yp-login">
-                    <Brand />
+                    <img className="yp-wordmark" src="/img/yespiz/yespiz-wordmark.png" alt="Yespiz" />
                     {children}
                 </section>
-            </Side>
+                <div className="yp-login-art" aria-hidden="true">
+                    <img src="/img/yespiz/pizza.webp" alt="" />
+                </div>
+            </div>
         </main>
     )
 }
@@ -308,7 +311,9 @@ export default function PanelLayout({
                         </>
                     }
                 />
-                <main className="yp-content">{children}</main>
+                <main className="yp-content">
+                    <DecisionProvider>{children}</DecisionProvider>
+                </main>
             </div>
             <Drawer.Backdrop
                 isOpen={mobile}

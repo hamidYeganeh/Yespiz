@@ -1,5 +1,6 @@
 import {Surface,Input as RideInput,Button as RideButton} from "@heroui/react";
-import { useState, useRef, useEffect, type ReactNode } from "react";
+import { useState, useRef, useLayoutEffect, type ReactNode } from "react";
+import { X } from "lucide-react";
 
 const symbols = [
   "scan",
@@ -103,15 +104,17 @@ export function Panel({
   close,
   art,
   full = false,
+  closeButton = false,
 }: {
   title: string;
   children: ReactNode;
   close: () => void;
   art?: SymbolName;
   full?: boolean;
+  closeButton?: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = ref.current!;
     el.showModal();
     return () => el.close();
@@ -131,7 +134,14 @@ export function Panel({
     >
       <Surface className="tray">
         {art && <Art name={art} />}
-        <h2>{title}</h2>
+        {closeButton ? (
+          <header className="sheet-heading">
+            <h2>{title}</h2>
+            <RideButton type="button" isIconOnly variant="ghost" aria-label="Close" onPress={close}>
+              <X size={20} aria-hidden />
+            </RideButton>
+          </header>
+        ) : <h2>{title}</h2>}
         {children}
       </Surface>
     </dialog>

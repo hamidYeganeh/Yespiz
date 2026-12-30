@@ -1,3 +1,4 @@
+import { useDecision } from '../shared/DecisionDialog'
 import { Button as UiButton } from "@heroui/react";
 import { useEffect, useState } from 'react'
 import { api } from '../../panel-api'
@@ -14,6 +15,7 @@ type Offer = {
     allergens?: string[]
 }
 export default function KitchenOffers({ token }: { token: string }) {
+    const decision = useDecision()
     const [offers, set] = useState<Offer[]>([])
     const [revision, reload] = useState(0)
     const [now, tick] = useState(Date.now())
@@ -53,11 +55,7 @@ export default function KitchenOffers({ token }: { token: string }) {
         if (working) return
         const reason =
             action === 'decline'
-                ? window
-                      .prompt(
-                          'Reason for declining this order (1-500 characters)',
-                      )
-                      ?.trim()
+                ? (await decision.input('Reason for declining this order', { value: '', min: 1, max: 500 }))?.trim()
                 : undefined
         if (action === 'decline' && (!reason || reason.length > 500)) {
             if (reason !== undefined)

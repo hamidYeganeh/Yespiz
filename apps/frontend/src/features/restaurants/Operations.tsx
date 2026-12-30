@@ -1,3 +1,4 @@
+import { useDecision } from '../shared/DecisionDialog'
 import { Choice } from '@/features/shared/Choice'
 import {
     Input as UiInput,
@@ -135,6 +136,7 @@ export default function Operations({
     admin: boolean
     markets: boolean
 }) {
+    const decision = useDecision()
     const [parentId, selectParent] = useState('')
     const [kind, setKind] = useState('countries'),
         [items, setItems] = useState<Row[]>([]),
@@ -196,7 +198,7 @@ export default function Operations({
                         ? 'Restore as a draft'
                         : action || 'Save as a draft'
                 if (
-                    !window.confirm(
+                    !(await decision.confirm('Apply change',
                         operation +
                             ' · ' +
                             impact.history[0].snapshot.name +
@@ -204,7 +206,7 @@ export default function Operations({
                             impact.branches +
                             '\nOpen orders at these branches: ' +
                             impact.openOrders,
-                    )
+                    ))
                 )
                     return
             }
