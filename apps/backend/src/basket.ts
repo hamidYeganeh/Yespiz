@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { published } from './catalog.js';
+import type { publishedRelease } from './catalog.js';
 import type { Demand } from './stock.js';
 
 const quantity = z.number().int().min(1).max(20);
@@ -38,7 +38,7 @@ type Rule = {
 };
 export function calculateBasket(
   basket: z.infer<typeof basketInput>,
-  catalog: Awaited<ReturnType<typeof published>>,
+  catalog: Awaited<ReturnType<typeof publishedRelease>>,
 ) {
   const demand: Demand[] = [];
   const lines: {
