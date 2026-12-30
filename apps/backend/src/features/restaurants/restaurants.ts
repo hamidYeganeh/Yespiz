@@ -163,9 +163,9 @@ export class Restaurants {
           ownerId = input.userId;
         } else if (action === 'submit') {
           validate(z.strictObject({ expectedVersion: version }), req.body);
-          if (!ownerId || !['DRAFT', 'REJECTED'].includes(String(old.status)))
+          if (typeof ownerId !== 'string' || !ownerId || !['DRAFT', 'REJECTED'].includes(String(old.status)))
             throw new ConflictException();
-          await business(sql, String(ownerId));
+          await business(sql, ownerId);
           state = 'PENDING';
         } else {
           validate(

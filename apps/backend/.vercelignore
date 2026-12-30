@@ -2,6 +2,5 @@
 .temp
 .tmp
 browser-test
-test
 coverage
 dist

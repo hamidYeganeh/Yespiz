@@ -89,6 +89,7 @@ export class AddressesController {
     return this.db.transaction(async (sql) => {
       const uid = await actor(sql, bearer(req), false);
       const id = req.params.addressId;
+      if (typeof id !== 'string' && id !== undefined) throw new NotFoundException();
       if (req.method !== 'POST' && !z.uuid().safeParse(id).success)
         throw new NotFoundException();
       await lockCheckout(sql);
@@ -113,7 +114,7 @@ export async function saveAddress(
   sql: Sql,
   uid: string,
   a: z.infer<typeof input>,
-  id?: unknown,
+  id?: string,
 ) {
   const values = [
     uid,
@@ -153,6 +154,6 @@ export async function saveAddress(
     id ? [...values, id] : values,
   );
   if (!rows.length) throw new NotFoundException();
-  if (id) await expireAddressHolds(sql, uid, String(id));
+  if (id) await expireAddressHolds(sql, uid, id);
   return rows[0].item;
 }

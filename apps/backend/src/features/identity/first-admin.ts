@@ -89,9 +89,9 @@ export class FirstAdmin {
         [data.email],
       );
       if (existing?.disabled_at) throw new UnauthorizedException();
-      const [salt, hash] = String(
-        existing?.password_hash ?? randomBytes(16).toString('hex'),
-      ).split(':');
+      const stored = existing?.password_hash;
+      if (stored != null && typeof stored !== 'string') throw new UnauthorizedException();
+      const [salt, hash] = (stored ?? randomBytes(16).toString('hex')).split(':');
       const actual = (await derive(data.password, salt, 64)) as Buffer;
       if (hash && !timingSafeEqual(actual, Buffer.from(hash, 'hex')))
         throw new UnauthorizedException();

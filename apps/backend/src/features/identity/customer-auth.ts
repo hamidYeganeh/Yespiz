@@ -301,9 +301,8 @@ export class CustomerAuth {
           )
         ).rows,
     );
-    const [salt, hash] = String(account?.password_hash ?? 'missing:').split(
-      ':',
-    );
+    const encoded = account?.password_hash;
+    const [salt, hash] = (typeof encoded === 'string' ? encoded : 'missing:').split(':');
     const actual = (await derive(data.password, salt, 64)) as Buffer;
     if (!account || !hash || !timingSafeEqual(actual, Buffer.from(hash, 'hex')))
       throw new UnauthorizedException();

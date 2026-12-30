@@ -67,13 +67,13 @@ export async function validateReservation(
     !match.current_hold ||
     !match.same_address ||
     !match.same_basket ||
-    !match.branch_id ||
+    typeof match.branch_id !== 'string' || !match.branch_id ||
     (basket.scheduledAt && instant.getTime() <= Date.now())
   )
     throw new ConflictException('REQUOTE_REQUIRED');
   const catalog = await published(sql, String(match.city_id));
   const checked = calculateBasket(basket, catalog);
-  const branch = String(match.branch_id);
+  const branch = match.branch_id;
   if (
     catalog.revision !== match.revision ||
     checked.unavailable.length ||
@@ -101,7 +101,7 @@ export async function validateReservation(
     throw new ConflictException('REQUOTE_REQUIRED');
 
   if (
-    !match.courier_shift_id ||
+    typeof match.courier_shift_id !== 'string' || !match.courier_shift_id ||
     !(await courierSlot(
       sql,
       branch,
@@ -109,7 +109,7 @@ export async function validateReservation(
       instant,
       new Date(String(match.promised_at)),
       !!basket.scheduledAt,
-      { exclude: matchRequestId, required: String(match.courier_shift_id) },
+      { exclude: matchRequestId, required: match.courier_shift_id },
     ))
   )
     throw new ConflictException('COURIER_UNAVAILABLE');

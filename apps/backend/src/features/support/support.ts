@@ -131,7 +131,7 @@ export class Support {
         await audit(sql, uid, thread, 'READ');
       }
       return rows.map(({ url, ...row }) =>
-        url ? { ...row, url: thread ? 'admin/' + url : url } : row,
+        typeof url === 'string' && url ? { ...row, url: thread ? 'admin/' + url : url } : row,
       );
     });
   }

@@ -466,7 +466,7 @@ async function exerciseDelivery(returnToBranch: boolean) {
         ).send({ ...gate, expectedVersion: 2, version: 2 }),
       ),
     );
-    expect(publishes.map((r) => r.status).sort()).toEqual([200, 409]);
+    expect(publishes.map((r) => r.status).sort((a, b) => a - b)).toEqual([200, 409]);
     const driver = await session('courier', 'RIDER', 'account');
     await db.query(
       "UPDATE accounts SET phone='+436641000000',phone_verified_at=now() WHERE id=$1",
@@ -1882,7 +1882,7 @@ async function exerciseDelivery(returnToBranch: boolean) {
             }),
           ),
         );
-        expect(responses.map((r) => r.status).sort()).toEqual([200, 409]);
+        expect(responses.map((r) => r.status).sort((a, b) => a - b)).toEqual([200, 409]);
         expect(await readDispatchAlerts()).toEqual([]);
         const loser = responses[0].status === 200 ? driver : peer;
         const winner = loser === driver ? peer : driver;

@@ -274,7 +274,8 @@ export class CourierController {
         [data.phone],
       );
       if (signingIn) {
-        const [salt, expected] = String(user?.secret || 'missing:').split(':');
+        const secret = user?.secret;
+        const [salt, expected] = (typeof secret === 'string' ? secret : 'missing:').split(':');
         const result = (await derive(data.password, salt, 64)) as Buffer;
         if (!expected || !timingSafeEqual(result, Buffer.from(expected, 'hex')))
           throw new UnauthorizedException();

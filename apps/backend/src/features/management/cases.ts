@@ -53,7 +53,7 @@ export class Cases {
             [data.reference],
           );
           if (!row) throw new ForbiddenException();
-          data.branchId = row.branch_id ? String(row.branch_id) : undefined;
+          data.branchId = typeof row.branch_id === 'string' ? row.branch_id : undefined;
           data.customer = String(row.user_id);
         } else if (!admin && data.customer) throw new ForbiddenException();
         if (

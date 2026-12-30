@@ -11,7 +11,7 @@
     "architecture:check": "node scripts/check-architecture.mjs",
     "mobile:check": "node scripts/mobile-check.mjs",
     "release:check": "node --env-file-if-exists=.env scripts/deploy.mjs --check",
-    "vercel-build": "npm run build && node scripts/deploy.mjs",
+    "vercel-build": "npm run build && node scripts/preview-checks.mjs && node scripts/deploy.mjs",
     "test:yesride": "npm run build && node scripts/test-yesride.mjs",
     "test:load": "npm run build && node --env-file=.env.local scripts/load.mjs",
     "test:pilot": "npm run build && node --env-file=.env.local scripts/pilot.mjs",

@@ -201,7 +201,7 @@ export class RolesController {
     const status = req.query.status;
     if (
       status !== undefined &&
-      !['PENDING', 'APPROVED', 'REJECTED'].includes(String(status))
+      (typeof status !== 'string' || !['PENDING', 'APPROVED', 'REJECTED'].includes(status))
     )
       throw new UnprocessableEntityException();
     return this.authorized(req, true, async (sql) =>

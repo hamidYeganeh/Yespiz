@@ -95,7 +95,8 @@ export class AccountBasket {
         [uid],
       );
       // A revision is scoped to the signed-in user, including an empty basket.
-      const version = (revision: unknown) => uid + ':' + (revision ?? 'empty');
+      const version = (revision: unknown) =>
+        uid + ':' + (typeof revision === 'string' ? revision : 'empty');
       const sync = req.query.sync === '1';
       const snapshot = (contents: unknown, revision?: unknown) =>
         sync
@@ -162,7 +163,7 @@ export class AccountBasket {
           basket: combined,
         });
         if (
-          !serviceability.cityId ||
+          typeof serviceability.cityId !== 'string' || !serviceability.cityId ||
           ['AREA_PAUSED', 'BASKET_UNAVAILABLE'].includes(
             serviceability.status,
           ) ||
@@ -172,7 +173,7 @@ export class AccountBasket {
         const basket = await store(
           sql,
           uid,
-          String(serviceability.cityId),
+          serviceability.cityId,
           combined,
         );
         const saved = (await saveAddress(sql, uid, address)) as { id: string };

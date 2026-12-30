@@ -61,7 +61,8 @@ export class PanelAuth {
     const user = await this.db.transaction((sql) =>
       lookup(sql, data.email, scope),
     );
-    const [salt, hash] = String(user.password_hash ?? 'missing:').split(':');
+    const encoded = typeof user.password_hash === 'string' ? user.password_hash : 'missing:';
+    const [salt, hash] = encoded.split(':');
     const actual = (await derive(data.password, salt, 64)) as Buffer;
     if (!hash || !timingSafeEqual(actual, Buffer.from(hash, 'hex')))
       throw new UnauthorizedException();
@@ -70,7 +71,7 @@ export class PanelAuth {
       data.email,
       'sign-in',
       undefined,
-      String(user.password_hash),
+      encoded,
     );
   }
   @Post('otp')

@@ -77,7 +77,7 @@ function view(row: Row) {
         ? 'delivered'
         : state === 'dispatched'
           ? 'onWay'
-          : scheduledAt && Date.parse(String(scheduledAt)) > Date.now()
+          : typeof scheduledAt === 'string' && Date.parse(scheduledAt) > Date.now()
             ? 'scheduled'
             : 'received',
     running:
@@ -373,8 +373,8 @@ export class Orders {
                 kind,
                 title,
                 branchId:
-                  kind === 'quality' && row.branch_id
-                    ? String(row.branch_id)
+                  kind === 'quality' && typeof row.branch_id === 'string'
+                    ? row.branch_id
                     : undefined,
                 hours: 24,
                 priority: 'normal',

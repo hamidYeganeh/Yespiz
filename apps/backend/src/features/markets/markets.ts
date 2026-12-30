@@ -194,8 +194,8 @@ export class Markets {
         if (!hit.active) throw new ConflictException('AREA_PAUSED');
         if (
           (address.city &&
-            String(address.city).toLowerCase() !==
-              String(hit.city).toLowerCase()) ||
+            (typeof address.city !== 'string' ||
+              address.city.toLowerCase() !== String(hit.city).toLowerCase())) ||
           (address.country &&
             ![hit.iso, hit.country].some(
               (c) =>
