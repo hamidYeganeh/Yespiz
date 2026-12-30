@@ -271,6 +271,7 @@
     "inviteAction": "Invite",
     "codeCopied": "Code copied!",
     "copyManually": "Select the code to copy it manually.",
+    "copyPhoneManually": "Select the phone number to copy it manually.",
     "copy": "Copy",
     "chooseContacts": "Choose phone contacts",
     "contactsUnavailable": "Contacts unavailable. Enter a phone number below.",

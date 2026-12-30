@@ -64,7 +64,7 @@ export function OrderTracking({ orderId, order }: { orderId: string; order?: Sto
   const [portraitOpen, setPortraitOpen] = useState(false);
   const [cancelOpen, setCancelOpen] = useState(false);
   const [copyResult, setCopyResult] = useState<"copied" | "manual">();
-  const manualCopy = useTranslations("Application.settings")("copyManually");
+  const manualCopy = useTranslations("Application.settings")("copyPhoneManually");
   useEffect(() => {
     if (copyResult !== "copied") return;
     const timer = window.setTimeout(() => setCopyResult(undefined), 2000);

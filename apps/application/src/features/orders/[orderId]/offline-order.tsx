@@ -79,7 +79,7 @@ export function OfflineOrder() {
     <dl className="receipt-facts">
       {!paused&&status==="active"&&order.promisedAt&&<div><dt>{de?"Voraussichtliche Lieferung":"Estimated arrival"}</dt><dd>{format.dateTime(new Date(order.promisedAt),{dateStyle:"medium",timeStyle:"short"})}</dd></div>}
       {Number.isFinite(date.getTime()) && <div>
-        <dt><CalendarDays size={19} aria-hidden />{t("checkout.paymentDate")}</dt>
+        <dt><CalendarDays size={19} aria-hidden />{de ? "Bestelldatum" : "Order date"}</dt>
         <dd><time dateTime={order.date}>{format.dateTime(date, { dateStyle: "medium", timeStyle: "short" })}</time></dd>
       </div>}
       {order.address && <div>
@@ -95,7 +95,7 @@ export function OfflineOrder() {
       <h2>{order.stage==="waiting"?(de?"Du bist auf der Warteliste":"You’re on the waitlist"):
         order.paymentStatus==="cash_due"?(de?"Bestellung erhalten":"Order received"):(de?"Zahlung erhalten":"Payment received")}</h2>
       <p>{order.stage==="waiting"?(de?"Alle Küchen sind derzeit ausgelastet. Wir benachrichtigen dich, sobald eine Küche deine Bestellung annimmt.":"All kitchens are busy. We’ll notify you as soon as a kitchen accepts your order."):(de?"Wir suchen eine freie Küche. Danach siehst du die Lieferzeit.":"We’re finding an available kitchen. Your delivery estimate will appear once your order is accepted.")}</p>
-      <Button variant="secondary" aria-haspopup="dialog" isDisabled={cancelling} onPress={()=>setCancelFor(reference)}>
+      <Button className="mt-3 min-h-11" variant="secondary" aria-haspopup="dialog" isDisabled={cancelling} onPress={()=>setCancelFor(reference)}>
         {order.paymentStatus==="cash_due" ? (de?"Bestellung stornieren":"Cancel order") :
           (de?"Stornieren und volle Rückerstattung erhalten":"Cancel for a full refund")}
       </Button>
@@ -105,13 +105,13 @@ export function OfflineOrder() {
           <p>#{orderNumber(reference)} · {order.paymentStatus==="cash_due"
             ? (de?"Es ist keine Barzahlung fällig.":"No cash payment will be due.")
             : (de?"Du erhältst den vollen Betrag zurück.":"You’ll receive a full refund.")}</p>
-          <Button fullWidth variant="secondary" onPress={close}>{de?"Bestellung behalten":"Keep order"}</Button>
-          <Button fullWidth variant="danger" isDisabled={cancelling} onPress={async()=>{
-        close();
-        setCancelling(true);setCancelIssue(false);
-        try{await api("orders/"+encodeURIComponent(reference)+"/cancel",{reason:"wait"},"POST","wait-"+reference)}
-        catch{setCancelIssue(true)}
-        finally{window.dispatchEvent(new Event("orders-updated"));setCancelling(false)}
+          <Button fullWidth className="min-h-12" variant="secondary" onPress={close}>{de?"Bestellung behalten":"Keep order"}</Button>
+          <Button fullWidth className="min-h-12" variant="danger" isDisabled={cancelling} onPress={async()=>{
+            close();
+            setCancelling(true);setCancelIssue(false);
+            try{await api("orders/"+encodeURIComponent(reference)+"/cancel",{reason:"wait"},"POST","wait-"+reference)}
+            catch{setCancelIssue(true)}
+            finally{window.dispatchEvent(new Event("orders-updated"));setCancelling(false)}
           }}>{de?"Bestellung stornieren":"Cancel order"}</Button>
         </div>}
       </BottomSheet>}
