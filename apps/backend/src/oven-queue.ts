@@ -17,6 +17,54 @@ export function peakUsage(usage: Usage[]) {
   }
   return peak;
 }
+function capacity(ovens: unknown, end: Date, usage: Usage[]) {
+  const total = ((ovens ?? []) as Oven[]).reduce(
+    (sum, oven) => sum + oven.capacity,
+    0,
+  );
+  const used = peakUsage(usage);
+  return { total, used, free: Math.max(0, total - used), end };
+}
+
+// For hours snapshots only. Reservations must still lock and reread the branch.
+export async function attachOvenCapacities(
+  sql: Sql,
+  branches: Record<string, unknown>[],
+  instant: Date,
+) {
+  const windows = branches
+    .filter((branch) => branch.prepMinutes)
+    .map((branch) => ({
+      branch,
+      end: new Date(instant.getTime() + Number(branch.prepMinutes) * 60000),
+    }));
+  if (!windows.length) return;
+  const { rows } = await sql.query(
+    `SELECT q.branch_id,q.starts_at,q.ends_at,q.units
+     FROM unnest($1::uuid[], $2::timestamptz[]) AS w(branch_id,until_at)
+     JOIN oven_queue q ON q.branch_id=w.branch_id
+     WHERE q.released_at IS NULL AND (q.expires_at IS NULL OR q.expires_at>now())
+       AND q.starts_at<w.until_at AND q.ends_at>$3`,
+    [
+      windows.map(({ branch }) => branch.id),
+      windows.map(({ end }) => end),
+      instant,
+    ],
+  );
+  const usage = new Map<string, Usage[]>();
+  for (const row of rows as (Usage & { branch_id: string })[]) {
+    const bucket = usage.get(row.branch_id);
+    if (bucket) bucket.push(row);
+    else usage.set(row.branch_id, [row]);
+  }
+  for (const { branch, end } of windows)
+    branch.capacity = capacity(
+      branch.ovens,
+      end,
+      usage.get(String(branch.id)) ?? [],
+    );
+}
+
 export async function ovenCapacity(
   sql: Sql,
   branchId: string,
@@ -32,17 +80,12 @@ export async function ovenCapacity(
   );
   if (!branch || !branch.prep_minutes)
     throw new ConflictException('Branch not configured');
-  const total = ((branch.ovens ?? []) as Oven[]).reduce(
-    (sum, oven) => sum + oven.capacity,
-    0,
-  );
   const end = new Date(instant.getTime() + Number(branch.prep_minutes) * 60000);
   const { rows } = await sql.query(
     `SELECT q.starts_at,q.ends_at,q.units FROM oven_queue q WHERE q.branch_id=$1 AND q.released_at IS NULL AND (q.expires_at IS NULL OR q.expires_at>now()) AND q.starts_at<$3 AND q.ends_at>$2`,
     [branch.id, instant, end],
   );
-  const used = peakUsage(rows as Usage[]);
-  return { total, used, free: Math.max(0, total - used), end };
+  return capacity(branch.ovens, end, rows as Usage[]);
 }
 export async function reserveOvens(
   sql: Sql,
