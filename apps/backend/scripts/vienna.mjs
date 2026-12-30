@@ -5,9 +5,17 @@ import { booleanPointInPolygon } from '@turf/boolean-point-in-polygon';
 import { createHash } from 'node:crypto';
 
 export async function boundary() {
-  const url = 'https://data.wien.gv.at/daten/geo?service=WFS&request=GetFeature&version=1.1.0&typeName=ogdwien:LANDESGRENZEOGD&outputFormat=json&srsName=EPSG:4326';
+  const url = 'https://data.wien.gv.at/daten/geo?service=WFS&request=GetFeature&version=1.0.0&typeName=ogdwien:LANDESGRENZEOGD&outputFormat=json&srsName=EPSG:4326';
   const res = await fetch(url, { signal: AbortSignal.timeout(45000) });
-  if (!res.ok) throw Error('Vienna WFS status ' + res.status);
+  if (!res.ok) {
+    if (process.env.VERCEL_ENV === 'preview') {
+      console.log('Vienna WFS response:', (await res.text()).replace(/<[^>]+>/g, ' ').trim().slice(0,350));
+      const caps = await fetch('https://data.wien.gv.at/daten/geo?service=WFS&request=GetCapabilities&version=1.1.0');
+      const xml = await caps.text();
+      console.log('Vienna WFS layers:', caps.status, xml.match(/ogdwien:[A-Z0-9_]*GRENZE[A-Z0-9_]*/gi)?.slice(0,20));
+    }
+    throw Error('Vienna WFS status ' + res.status);
+  }
   const data = await res.json();
   const shape = data.features?.[0]?.geometry;
   if (data.features?.length !== 1 || !['MultiPolygon', 'Polygon'].includes(shape?.type))
