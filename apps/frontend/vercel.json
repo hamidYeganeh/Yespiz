@@ -1,0 +1,28 @@
+{
+  "framework": "vite",
+  "outputDirectory": "build",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://yespiz-api.vercel.app/api/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "yespiz.vercel.app"
+        }
+      ]
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "https://yespiz-api-git-stabilization-vercel-rc-hamidyeganehs-projects.vercel.app/api/:path*"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/business/:path*",
+      "destination": "/index.html"
+    }
+  ]
+}
