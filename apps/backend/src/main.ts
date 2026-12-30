@@ -7,9 +7,14 @@ async function bootstrap() {
     rawBody: true,
     ...(observeEnabled ? { instrument: ObserveInstrument } : {}),
   });
-  await configureApi(app).listen(
+  configureApi(app);
+  if (process.env.VERCEL) {
+    await app.init();
+    return app.getHttpAdapter().getInstance();
+  }
+  await app.listen(
     process.env.PORT ?? 7030,
     process.env.HOST ?? '0.0.0.0',
   );
 }
-await bootstrap();
+export default await bootstrap();
