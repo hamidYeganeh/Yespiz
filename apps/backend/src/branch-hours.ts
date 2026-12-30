@@ -1,4 +1,4 @@
-import { ovenCapacity } from './oven-queue.js';
+import { attachOvenCapacities } from './oven-queue.js';
 import {
   Controller,
   Get,
@@ -36,9 +36,7 @@ async function hours(sql: Sql, restaurant: string, id?: string) {
  WHERE r.id=$1 AND ($2::uuid IS NULL OR b.id=$2) ORDER BY name,b.id`,
     [restaurant, id ?? null],
   );
-  for (const row of rows)
-    if (row.prepMinutes)
-      row.capacity = await ovenCapacity(sql, String(row.id), new Date());
+  await attachOvenCapacities(sql, rows, new Date());
   return rows;
 }
 @Controller()
