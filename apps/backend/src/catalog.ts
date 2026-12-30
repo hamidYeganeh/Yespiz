@@ -235,7 +235,7 @@ export class Catalog {
         if (save) {
           if (
             !(
-              await published(sql, (await catalogCity(sql, req)).id)
+              await publishedRelease(sql, (await catalogCity(sql, req)).id)
             ).items.some((item) => item.id === id && item.available && item.key)
           )
             throw new NotFoundException();
