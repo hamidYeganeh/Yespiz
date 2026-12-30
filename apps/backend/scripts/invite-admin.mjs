@@ -1,7 +1,7 @@
 import 'reflect-metadata';
 import { Database } from '../dist/database.js';
-import { OtpMail } from '../dist/otp-mail.js';
-import { inviteFirst } from '../dist/first-admin.js';
+import { OtpMail } from '../dist/features/identity/otp-mail.js';
+import { inviteFirst } from '../dist/features/identity/first-admin.js';
 
 const db = new Database();
 const mail = new OtpMail();

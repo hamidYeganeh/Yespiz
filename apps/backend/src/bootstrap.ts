@@ -1,6 +1,7 @@
 import type { INestApplication } from '@nestjs/common';
 import type { Request, Response } from 'express';
-import { map } from 'rxjs';
+import { map, mergeMap } from 'rxjs';
+import { RideEvents } from './features/courier/ride-events.js';
 
 export function configureApi(app: INestApplication) {
   app.setGlobalPrefix('api/v1');
@@ -20,7 +21,21 @@ export function configureApi(app: INestApplication) {
       const res = context.switchToHttp().getResponse<Response>();
       const cookieMode = req.get('X-Yespiz-Session') === 'cookie';
       res.setHeader('Cache-Control', 'no-store');
-      return next.handle().pipe(
+      const response = next.handle();
+      const push =
+        process.env.YESPIZ_EXTERNAL_WORKER !== '1' &&
+        process.env.VERCEL &&
+        (process.env.YESRIDE_FCM_KEY || process.env.YESRIDE_APNS_KEY) &&
+        ['POST', 'PUT', 'PATCH'].includes(req.method);
+      const stream = push
+        ? response.pipe(
+            mergeMap(async (result) => {
+              await app.get(RideEvents).drain();
+              return result;
+            }),
+          )
+        : response;
+      return stream.pipe(
         map((result: unknown) => {
           if (!cookieMode || !req.path.startsWith('/api/v1/account/auth/'))
             return result;

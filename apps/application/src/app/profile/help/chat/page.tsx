@@ -1,18 +1,19 @@
 "use client";
+import { Input as UiInput, Button as UiButton, Link as UiLink } from "@heroui/react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { VoiceNote } from "../../../components/voice-note";
+import { VoiceNote } from "../../../../features/shared-ui/voice-note";
 import { Button, Card, Input } from "@heroui/react";
 import { Icon } from "@/shared/icons/icon";
 import { useLocale, useTranslations } from "next-intl";
-import { ButtonLink } from "../../../components/button-link";
-import { ProfileHeader } from "../../back-button";
+import { ButtonLink } from "../../../../features/shared-ui/button-link";
+import { ProfileHeader } from "../../../../features/profile/back-button";
 import Image from "next/image";
-import { useGuest } from "../../../components/guest-session";
+import { useGuest } from "../../../../features/shared-ui/guest-session";
 import { signInHref } from "@/lib/sign-in-return";
-import { api, apiBase } from "../../../auth/actions";
+import { api, apiBase } from "../../../../features/auth/actions";
 import { ChevronDown } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-import {orderNumber, supportHref,orderHref} from "../../../orders/order-href";
+import {orderNumber, supportHref,orderHref} from "../../../../features/orders/order-href";
 import Link from "next/link";
 import { Suspense, useEffect, useRef, useState } from "react";
 
@@ -257,7 +258,7 @@ function Conversation({reference}:{reference:string}){
                     >
                       <Icon name="file-plus" />
                     </Button>
-                    <input
+                    <UiInput data-yp-control=""
                       ref={attachment}
                       hidden
                       type="file"
@@ -360,14 +361,14 @@ function Attachment({ item }: { item: Message }) {
   }
   if (!url)
     return (
-      <button
-        disabled={busy}
+      <UiButton data-yp-control=""
+        isDisabled={busy}
         type="button"
         className="underline"
-        onClick={() => void load()}
+        onPress={() => void load()}
       >
         {error ? (de ? "Erneut versuchen" : "Retry") : item.text}
-      </button>
+      </UiButton>
     );
   return item.kind === "audio" ? (
     <audio controls src={url} />
@@ -376,8 +377,8 @@ function Attachment({ item }: { item: Message }) {
   ) : item.kind === "video" ? (
     <video controls src={url} />
   ) : (
-    <a download="attachment.pdf" href={url}>
+    <UiLink data-yp-control="" download="attachment.pdf" href={url}>
       {item.text}
-    </a>
+    </UiLink>
   );
 }

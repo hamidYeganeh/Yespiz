@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { PageTransition } from "../components/page-transition";
+import { PageTransition } from "../../features/shared-ui/page-transition";
 import "./profile.css";
 import "./settings.css";
 

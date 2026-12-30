@@ -1,0 +1,81 @@
+{
+  "createdAt": "2026-12-29T08:13:38.145Z",
+  "payments": "simulation",
+  "requests": 371,
+  "steps": [
+    {
+      "step": "seed",
+      "restaurants": 3,
+      "branches": 3,
+      "couriers": 6,
+      "customers": 12
+    },
+    {
+      "step": "customer retry before receipt, after order commit and during payment response",
+      "orders": 1,
+      "captures": 1
+    },
+    {
+      "step": "already paid checkout reload uses receipt instead of another payment"
+    },
+    {
+      "step": "offline cancellation and API restart, read back and replay",
+      "n": 2,
+      "net": 0,
+      "clientAttempts": 17,
+      "forwarded": 15
+    },
+    {
+      "step": "rider pickup and delivery response loss",
+      "retried": 2,
+      "deliveries": 1
+    },
+    {
+      "step": "expired offers after restart, redispatch and concurrent kitchen acceptance",
+      "staleRejected": 3,
+      "newOffers": 3,
+      "winners": 1
+    },
+    {
+      "step": "twelve simultaneous checkouts",
+      "accepted": 6,
+      "noCourier": 6
+    },
+    {
+      "step": "parallel kitchen and rider wave 1",
+      "orders": 6,
+      "offers": 12,
+      "accepted": 6,
+      "couriers": 6
+    },
+    {
+      "step": "parallel kitchen and rider wave 2",
+      "orders": 6,
+      "offers": 12,
+      "accepted": 6,
+      "couriers": 6
+    },
+    {
+      "step": "reconciliation",
+      "delivered": 13,
+      "refunded": 1,
+      "orders": 14,
+      "attempts": 14,
+      "net": 22100,
+      "winners": 13,
+      "open": 0,
+      "pizzas": 13,
+      "cheese": 26,
+      "deliveries": 13,
+      "active": 0,
+      "notices": 13,
+      "byKitchen": [
+        5,
+        4,
+        4
+      ],
+      "apiRestarts": 4
+    }
+  ],
+  "postgres": "17.11"
+}

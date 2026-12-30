@@ -1,0 +1,20 @@
+npm notice run backend@0.0.1 release:check
+npm notice run node --env-file-if-exists=.env scripts/deploy.mjs --check
+file:///C:/Users/Asus/Documents/Projects/Yespiz/apps/backend/scripts/deploy.mjs:45
+    throw Error('Missing production variables: ' + missing.join(', '));
+          ^
+
+Error: Missing production variables: RESEND_API_KEY, RESEND_FROM, TWILIO_ACCOUNT_SID, TWILIO_API_KEY_SID, TWILIO_API_KEY_SECRET, GOOGLE_CLIENT_ID, APPLE_SERVICE_ID, YESRIDE_FCM_PROJECT, YESRIDE_FCM_EMAIL, YESRIDE_FCM_KEY, TWILIO_MESSAGING_SERVICE_SID or TWILIO_FROM
+    at file:///C:/Users/Asus/Documents/Projects/Yespiz/apps/backend/scripts/deploy.mjs:45:11
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:643:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.18.0
+npm error Lifecycle script `release:check` failed with error:
+npm error code 1
+npm error path C:\Users\Asus\Documents\Projects\Yespiz\apps\backend
+npm error workspace backend@0.0.1
+npm error location C:\Users\Asus\Documents\Projects\Yespiz\apps\backend
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c node --env-file-if-exists=.env scripts/deploy.mjs --check

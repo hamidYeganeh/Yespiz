@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from "@capacitor/cli";
 
 const config: CapacitorConfig = {
-  appId: "com.yespiz.application.demo",
-  appName: "Yespiz Demo",
+  appId: (process.argv.includes("ios") ? process.env.NEXT_PUBLIC_YESPIZ_IOS_ID : process.env.NEXT_PUBLIC_YESPIZ_ANDROID_ID) || "com.yespiz.application.demo",
+  appName: "Yespiz",
   webDir: "out",
   backgroundColor: "#000000",
   loggingBehavior: "none",

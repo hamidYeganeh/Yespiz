@@ -1,0 +1,19 @@
+npm notice run backend@0.0.1 test:yesride
+npm notice run npm run build && node scripts/test-yesride.mjs
+npm warn Unknown env config "global-ignore-file". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> backend@0.0.1 build
+> nest build
+
+Migrations applied 59
+PASS privileged dispatch, timed priority and idempotency
+PASS release before pickup, pair preserved, idempotent retry
+PASS accident blocks the complete batch until dispatcher resolution
+PASS payment dispute pauses only one stop, no duplicate debit
+PASS worker retention, position cleanup and dispatch heartbeat
+PASS cash due, tip separation, two-party settlement, analytics privacy and duplicate events
+PASS branch KPIs, private CRM, task transitions, stale version, survey follow-up and publishing
+PASS low ratings, duplicate suppression, case routing, repeat purchase and satisfaction
+PASS deposit approval/rejection, OTP-restricted password setup and login limits
+PASS route pairing, destination visibility, messages, separate PIN, pay exactly once per stop
+PASS transactions, authorization, duplicate withdrawal, rejection, tickets, notices, push registry

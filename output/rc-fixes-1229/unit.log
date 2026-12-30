@@ -1,0 +1,14 @@
+npm notice run backend@0.0.1 test
+npm notice run vitest run --maxWorkers=3
+
+ RUN  v5.1.2 C:/Users/Asus/Documents/Projects/Yespiz/apps/backend
+
+
+ Test Files  13 passed (13)
+      Tests  36 passed (36)
+   Start at  14:46:48
+   Duration  6.82s (import 66%, tests 27%, transform 5%, worker 2%)
+
+    Isolate  13 workers spawned · ~237ms startup each (spawn + environment, per file)
+             at least ~788ms faster with isolate: false — reuses workers across files instead of one per file
+

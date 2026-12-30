@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useSyncExternalStore } from "react";
-import { useLiveCatalog } from "@/app/menu/live-catalog";
+import { useLiveCatalog } from "@/features/menu/live-catalog";
 import { drinks, menu } from "./base-menu";
 
 const key = "yespiz.demo.menu-prices.v1";

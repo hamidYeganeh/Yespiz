@@ -1,5 +1,5 @@
-import { SmsSender } from '../src/courier.js';
-import { OtpMail } from '../src/otp-mail.js';
+import { SmsSender } from '../src/features/delivery/courier.js';
+import { OtpMail } from '../src/features/identity/otp-mail.js';
 import express from 'express';
 import { importCatalog } from '../scripts/import-catalog.js';
 import { PGlite } from '@electric-sql/pglite';
@@ -52,6 +52,7 @@ it('imports UI menu once and publishes only separately reviewed items', async ()
         );
       app.use('/admin', express.static(panel, { redirect: false }));
       app.use('/assets', express.static(resolve(panel, 'assets')));
+      app.use('/img/others', express.static(resolve(panel, 'img/others')));
       app
         .getHttpAdapter()
         .get('/admin', (_req: express.Request, res: express.Response) =>
@@ -103,7 +104,7 @@ it('imports UI menu once and publishes only separately reviewed items', async ()
       const {
         rows: [city],
       } = await db.query<{ id: string }>(
-        `INSERT INTO markets(kind,parent_id,data,status) VALUES('cities',$1,jsonb_build_object('name',$2::text),'ACTIVE') RETURNING id`,
+        `INSERT INTO markets(kind,parent_id,data,status) VALUES('cities',$1,jsonb_build_object('name',$2::text,'timezone','Europe/Vienna'),'ACTIVE') RETURNING id`,
         [country.id, name],
       );
       const x = name === 'AT' ? 16 : 12;
@@ -341,4 +342,4 @@ it('imports UI menu once and publishes only separately reviewed items', async ()
     await app.close();
     await db.close();
   }
-}, 120000);
+}, process.env.YESPIZ_LAYOUT_REVIEW === '1' ? 720000 : 240000);

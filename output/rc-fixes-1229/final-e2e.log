@@ -1,0 +1,124 @@
+npm notice run backend@0.0.1 test:browser
+npm notice run node scripts/test-browser.mjs
+npm notice run yesride@0.1.0 build
+npm notice run next build
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.ts took 194ms
+- Cache Components enabled
+- Partial Prefetching enabled
+- Experiments (use with caution):
+  ✓ agentFeedback
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 13.1s
+  Running TypeScript ...
+  Finished TypeScript in 9.4s ...
+  Collecting page data using 5 workers ...
+  Generating static pages using 5 workers (0/4) ...
+  Generating static pages using 5 workers (1/4) 
+  Generating static pages using 5 workers (2/4) 
+  Generating static pages using 5 workers (3/4) 
+✓ Generating static pages using 5 workers (4/4) in 620ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+└ ○ /_not-found
+
+
+○  (Static)  prerendered as static content
+
+npm warn config ignoring workspace config at C:\Users\Asus\Documents\Projects\Yespiz\apps\application/.npmrc
+npm notice run yespiz_application@0.1.0 build
+npm notice run next build
+▲ Next.js 16.4.6 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 180ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 3.6s
+  Running TypeScript ...
+  Finished TypeScript in 5.8s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/129) ...
+  Generating static pages using 7 workers (32/129) 
+  Generating static pages using 7 workers (64/129) 
+  Generating static pages using 7 workers (96/129) 
+✓ Generating static pages using 7 workers (129/129) in 2.6s
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /admin
+├ ○ /auth
+├ ○ /auth/forgot-password
+├ ○ /auth/methods
+├ ○ /auth/set-password
+├ ○ /auth/sign-in
+├ ○ /auth/sign-up
+├ ○ /basket
+├ ○ /delete-account
+├ ○ /delivery-preview
+├ ○ /dispatch-preview
+├ ○ /launch
+├ ○ /menu
+├   /menu/[id]
+│ ├ ● /menu/2
+│ ├ ● /menu/7
+│ ├ ● /menu/8
+│ └ ● [+24 more paths]
+├   /menu/[id]/reviews
+│ ├ ● /menu/2/reviews
+│ ├ ● /menu/7/reviews
+│ ├ ● /menu/8/reviews
+│ └ ● [+24 more paths]
+├ ○ /notifications
+├   /notifications/[notificationId]
+│ ├ ● /notifications/order-cancelled
+│ ├ ● /notifications/order-successful
+│ ├ ● /notifications/new-services
+│ └ ● [+2 more paths]
+├ ○ /orders
+├   /orders/[orderId]
+│ ├ ● /orders/1
+│ └ ● /orders/demo
+├   /orders/[orderId]/cancel
+│ ├ ● /orders/1/cancel
+│ └ ● /orders/demo/cancel
+├ ○ /orders/review
+├ ○ /pantry-preview
+├ ○ /payment
+├ ○ /payment/stripe
+├ ○ /privacy
+├ ○ /profile
+├   /profile/[section]
+│ ├ ● /profile/account
+│ ├ ● /profile/address
+│ ├ ● /profile/payment
+│ └ ● [+8 more paths]
+├ ○ /profile/help/chat
+├ ○ /profile/offers
+└   /profile/offers/[offerId]
+  ├ ● /profile/offers/basket-discount
+  ├ ● /profile/offers/2
+  ├ ● /profile/offers/7
+  └ ● [+25 more paths]
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+
+npm notice run yespiz_application@0.1.0 postbuild
+npm notice run node scripts/normalize-export.mjs
+npm notice run backend@0.0.1 test:e2e
+npm notice run vitest run --config ./vitest.config.e2e.ts
+
+ RUN  v5.1.2 C:/Users/Asus/Documents/Projects/Yespiz/apps/backend
+
+
+ Test Files  5 passed (5)
+      Tests  7 passed (7)
+   Start at  15:04:26
+   Duration  80.61s (tests 88%, import 11%, transform 1%)
+

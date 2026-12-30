@@ -1,1 +1,9 @@
 @import './assets/styles/app.css';
+
+@import "@heroui/styles";
+
+/* Keep the product theme while using HeroUI focus, press and validation behavior. */
+@layer components {
+  [data-yp-control][data-slot] { all: revert-layer; }
+}
+[data-yp-control][data-focus-visible] { outline: 2px solid currentColor; outline-offset: 3px; }

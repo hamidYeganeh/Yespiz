@@ -1,5 +1,5 @@
 "use client";
-import {useLiveCatalogState} from "@/app/menu/live-catalog";
+import {useLiveCatalogState} from "@/features/menu/live-catalog";
 
 
 export function useRecipes(){

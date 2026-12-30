@@ -1,0 +1,138 @@
+{
+  "createdAt": "2026-12-29T09:58:54.380Z",
+  "payments": "simulation",
+  "requests": 238,
+  "steps": [
+    {
+      "step": "seed",
+      "restaurants": 1,
+      "branches": 1,
+      "couriers": 2,
+      "customers": 6
+    },
+    {
+      "step": "simultaneous reservations",
+      "reserved": 2,
+      "noCourier": 4
+    },
+    {
+      "step": "two paid orders awaiting kitchen response protect both riders"
+    },
+    {
+      "step": "overdue dispatch with another live commitment",
+      "eligible": 1,
+      "conflict": 409
+    },
+    {
+      "step": "both riders busy, delivery and release",
+      "delivered": [
+        {
+          "customer": "buyer1",
+          "rider": "rider1",
+          "packages": 1,
+          "cents": 1700
+        },
+        {
+          "customer": "buyer5",
+          "rider": "rider2",
+          "packages": 1,
+          "cents": 1700
+        }
+      ]
+    },
+    {
+      "step": "three pizzas awaiting kitchen response protect oven capacity"
+    },
+    {
+      "step": "no answer, location cleared, support resumed and old QR rejected"
+    },
+    {
+      "step": "second wave and multi-package order",
+      "delivered": [
+        {
+          "customer": "buyer2",
+          "rider": "rider2",
+          "packages": 2,
+          "cents": 3600
+        },
+        {
+          "customer": "buyer3",
+          "rider": "rider1",
+          "packages": 1,
+          "cents": 1700
+        }
+      ]
+    },
+    {
+      "step": "declined payment and refunded cancellation",
+      "failed": 1,
+      "refunded": 1
+    },
+    {
+      "step": "two couriers competing for the same trip",
+      "races": 2,
+      "singleWinners": 2,
+      "delivered": [
+        {
+          "customer": "buyer4",
+          "rider": "rider1",
+          "packages": 1,
+          "cents": 1700
+        },
+        {
+          "customer": "buyer6",
+          "rider": "rider1",
+          "packages": 1,
+          "cents": 1700
+        }
+      ]
+    },
+    {
+      "step": "last pizza protected during kitchen response window and released on expiry",
+      "refunded": 1
+    },
+    {
+      "step": "last pizza",
+      "reserved": 1,
+      "blocked": 5,
+      "delivered": [
+        {
+          "customer": "buyer1",
+          "rider": "rider1",
+          "packages": 1,
+          "cents": 1700
+        }
+      ]
+    },
+    {
+      "step": "ledger and queue",
+      "states": [
+        {
+          "state": "cancelled",
+          "payment": "failed",
+          "count": 1
+        },
+        {
+          "state": "cancelled",
+          "payment": "refunded",
+          "count": 2
+        },
+        {
+          "state": "delivered",
+          "payment": "paid",
+          "count": 7
+        }
+      ],
+      "netCents": 13800,
+      "remaining": 0,
+      "remainingCheese": 0,
+      "pending": {
+        "offers": 0,
+        "ovens": 0,
+        "trips": 0,
+        "positions": 0
+      }
+    }
+  ],
+  "postgres": "17.11"
+}

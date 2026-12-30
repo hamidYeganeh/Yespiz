@@ -22,7 +22,7 @@ const LeadPerformance = ({ data }: LeadPerformanceProps) => {
                             categories: data.categories,
                             labels: {
                                 formatter: (val) => {
-                                    return `${data.categories.indexOf(val) + 1}`
+                                    return `${data.categories.indexOf(String(val)) + 1}`
                                 },
                             },
                         },

@@ -1,5 +1,11 @@
 // Preview builds must never migrate the production database.
-if (process.env.VERCEL_ENV === 'production') {
+const checkOnly = process.argv.includes('--check');
+if (process.env.VERCEL_ENV === 'production' || checkOnly) {
+  const ride = process.env.YESRIDE_NEON === '1';
+  if (ride) {
+    await import('../src/neon.ts');
+    process.env.MIGRATION_DATABASE_URL = process.env.DATABASE_URL;
+  }
   const required = [
     'DATABASE_URL',
     'MIGRATION_DATABASE_URL',
@@ -15,6 +21,10 @@ if (process.env.VERCEL_ENV === 'production') {
     'TWILIO_API_KEY_SECRET',
     'GOOGLE_CLIENT_ID',
     'APPLE_SERVICE_ID',
+    'YESRIDE_DELIVERY_CENTS',
+    'YESRIDE_FCM_PROJECT',
+    'YESRIDE_FCM_EMAIL',
+    'YESRIDE_FCM_KEY',
   ];
   const missing = required.filter((key) => !process.env[key]?.trim());
   if (process.env.AUTO_INVITE_FIRST_ADMIN === 'true') {
@@ -46,8 +56,9 @@ if (process.env.VERCEL_ENV === 'production') {
         'WEB_ORIGINS requires HTTPS origins without a trailing slash',
       );
   }
-  if (process.argv.includes('--check'))
-    console.log('Production variable checks passed');
+  if (!/^[1-9]\d{0,6}$/.test(process.env.YESRIDE_DELIVERY_CENTS))
+    throw Error('Delivery fee must be specified in positive euro cents');
+  if (checkOnly) console.log('Production variable checks passed');
   else {
     await import('./migrate.mjs');
     const { default: pg } = await import('pg');
@@ -63,7 +74,11 @@ if (process.env.VERCEL_ENV === 'production') {
         has_table_privilege('dispatch_worker','INSERT') AND has_table_privilege('dispatch_worker','UPDATE')
         AND has_table_privilege('kitchen_offers','INSERT') AND has_table_privilege('orders','UPDATE')
         AND has_table_privilege('trip_position','DELETE') AND has_table_privilege('stripe_intents','UPDATE')
-        AND has_table_privilege('accounts','SELECT') AS ready`);
+        AND has_table_privilege('ride_cash','INSERT') AND has_table_privilege('ride_cash','UPDATE')
+        AND has_table_privilege('ride_journeys','INSERT') AND has_table_privilege('ride_journeys','DELETE')
+        AND has_table_privilege('work_cases','INSERT') AND has_table_privilege('case_history','INSERT')
+        AND has_table_privilege('food_checks','INSERT') AND has_table_privilege('content_versions','INSERT')
+        AND has_table_privilege('app_satisfaction','INSERT') AND has_table_privilege('accounts','SELECT') AS ready`);
       if (!check.ready)
         throw Error(
           'Missing runtime database grants. Check the application role.',

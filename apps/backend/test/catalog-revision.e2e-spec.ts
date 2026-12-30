@@ -1,5 +1,5 @@
 import { PGlite } from '@electric-sql/pglite';
-import { bump } from '../src/catalog-city.js';
+import { bump } from '../src/features/commerce/catalog-city.js';
 
 it('advances the shared and selected city revisions in a single trip', async () => {
   const db = new PGlite();

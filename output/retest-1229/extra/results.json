@@ -1,0 +1,3038 @@
+{
+ "rows": [
+  {
+   "id": "de-menu",
+   "width": 320,
+   "lang": "de-AT",
+   "path": "/menu/",
+   "overflow": 0,
+   "text": "· Speisekarte Anmelden Worauf hast du Lust?  Alle Pizzen Scharf Vegetarisch Aktionen % Tipp des Abends Margherita Margherita Frisches Basilikum · Mozzarella · Tomatensauce Preis € 19 Beliebte Pizzen Speisekarte Margherita Frisches Basilikum · Mozzarella · Tomatensauce € 19,00 Speisekarte Getränke Klassisch & Gemüse Weiße Pizzen Huhn & Fleisch Meeresfrüchte Dessert Speisekarte für AT · AT AT · AT DE · DE Margherita Frisches Basilikum · Mozzarella · Tomatensauce € 19 0 Artikel",
+   "clips": [
+    [
+     "Scharf",
+     70,
+     75
+    ],
+    [
+     "Aktionen\n%",
+     70,
+     81
+    ]
+   ],
+   "controls": [
+    [
+     "Anmelden",
+     121,
+     44
+    ],
+    [
+     "Worauf hast du Lust?",
+     229,
+     39
+    ],
+    [
+     "Filter",
+     38,
+     38
+    ],
+    [
+     "Alle Pizzen",
+     70,
+     82
+    ],
+    [
+     "Scharf",
+     70,
+     82
+    ],
+    [
+     "Vegetarisch",
+     70,
+     82
+    ],
+    [
+     "Aktionen\n%",
+     70,
+     82
+    ],
+    [
+     "Getränke",
+     100,
+     42
+    ],
+    [
+     "Klassisch & Gemüse",
+     185,
+     42
+    ],
+    [
+     "Weiße Pizzen",
+     130,
+     42
+    ],
+    [
+     "Huhn & Fleisch",
+     142,
+     42
+    ],
+    [
+     "Meeresfrüchte",
+     142,
+     42
+    ],
+    [
+     "Dessert",
+     87,
+     42
+    ],
+    [
+     "Speisekarte für",
+     156,
+     44
+    ],
+    [
+     "Margherita · € 19",
+     144,
+     201
+    ],
+    [
+     "Margherita in den Warenkorb legen",
+     44,
+     44
+    ],
+    [
+     "Empfehlung speichern · Margherita",
+     44,
+     44
+    ],
+    [
+     "Gastmenü",
+     56,
+     56
+    ],
+    [
+     "Start",
+     56,
+     48
+    ],
+    [
+     "Speisekarte",
+     56,
+     48
+    ],
+    [
+     "Zum Warenkorb · 0 Artikel",
+     56,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "de-add",
+   "width": 320,
+   "lang": "de-AT",
+   "path": "/menu/",
+   "overflow": 0,
+   "text": "· Speisekarte Anmelden Worauf hast du Lust?  Alle Pizzen Scharf Vegetarisch Aktionen % Tipp des Abends Margherita Margherita Frisches Basilikum · Mozzarella · Tomatensauce Preis € 19 0 1 2 3 4 5 6 7 8 9 0 0 1 2 3 4 5 6 7 8 9 0 Beliebte Pizzen Speisekarte Margherita Frisches Basilikum · Mozzarella · Tomatensauce € 19,00 0 1 2 3 4 5 6 7 8 9 0 0 1 2 3 4 5 6 7 8 9 0 Speisekarte Getränke Klassisch & Gemüse Weiße Pizzen Huhn & Fleisch Meeresfrüchte Dessert Speisekarte für AT · AT AT · AT DE · DE Margherita Frisches Basilikum · Mozzarella · Tomatensauce € 19 0 1 2 3 4 5 6 7 8 9 0 0 1 2 3 4 5 6 7 8 9 0 1 Artikel 1",
+   "clips": [
+    [
+     "Scharf",
+     70,
+     75
+    ],
+    [
+     "Aktionen\n%",
+     70,
+     81
+    ]
+   ],
+   "controls": [
+    [
+     "Anmelden",
+     121,
+     44
+    ],
+    [
+     "Worauf hast du Lust?",
+     229,
+     39
+    ],
+    [
+     "Filter",
+     38,
+     38
+    ],
+    [
+     "Alle Pizzen",
+     70,
+     82
+    ],
+    [
+     "Scharf",
+     70,
+     82
+    ],
+    [
+     "Vegetarisch",
+     70,
+     82
+    ],
+    [
+     "Aktionen\n%",
+     70,
+     82
+    ],
+    [
+     "Getränke",
+     100,
+     42
+    ],
+    [
+     "Klassisch & Gemüse",
+     185,
+     42
+    ],
+    [
+     "Weiße Pizzen",
+     130,
+     42
+    ],
+    [
+     "Huhn & Fleisch",
+     142,
+     42
+    ],
+    [
+     "Meeresfrüchte",
+     142,
+     42
+    ],
+    [
+     "Dessert",
+     87,
+     42
+    ],
+    [
+     "Speisekarte für",
+     156,
+     44
+    ],
+    [
+     "Margherita · € 19",
+     144,
+     201
+    ],
+    [
+     "Menge verringern",
+     31,
+     44
+    ],
+    [
+     "Menge erhöhen",
+     31,
+     44
+    ],
+    [
+     "Empfehlung speichern · Margherita",
+     44,
+     44
+    ],
+    [
+     "Gastmenü",
+     56,
+     56
+    ],
+    [
+     "Start",
+     56,
+     48
+    ],
+    [
+     "Speisekarte",
+     56,
+     48
+    ],
+    [
+     "Zum Warenkorb · 1 Artikel",
+     56,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "de-settled",
+   "width": 320,
+   "lang": "de-AT",
+   "path": "/menu/",
+   "overflow": 0,
+   "text": "· Speisekarte Anmelden Worauf hast du Lust?  Alle Pizzen Scharf Vegetarisch Aktionen % Tipp des Abends Margherita Margherita Frisches Basilikum · Mozzarella · Tomatensauce Preis € 19 0 1 2 3 4 5 6 7 8 9 0 0 1 2 3 4 5 6 7 8 9 0 Beliebte Pizzen Speisekarte Margherita Frisches Basilikum · Mozzarella · Tomatensauce € 19,00 0 1 2 3 4 5 6 7 8 9 0 0 1 2 3 4 5 6 7 8 9 0 Speisekarte Getränke Klassisch & Gemüse Weiße Pizzen Huhn & Fleisch Meeresfrüchte Dessert Speisekarte für AT · AT AT · AT DE · DE Margherita Frisches Basilikum · Mozzarella · Tomatensauce € 19 0 1 2 3 4 5 6 7 8 9 0 0 1 2 3 4 5 6 7 8 9 0 2 Artikel 2",
+   "clips": [
+    [
+     "Scharf",
+     70,
+     75
+    ],
+    [
+     "Aktionen\n%",
+     70,
+     81
+    ]
+   ],
+   "controls": [
+    [
+     "Anmelden",
+     121,
+     44
+    ],
+    [
+     "Worauf hast du Lust?",
+     229,
+     39
+    ],
+    [
+     "Filter",
+     38,
+     38
+    ],
+    [
+     "Alle Pizzen",
+     70,
+     82
+    ],
+    [
+     "Scharf",
+     70,
+     82
+    ],
+    [
+     "Vegetarisch",
+     70,
+     82
+    ],
+    [
+     "Aktionen\n%",
+     70,
+     82
+    ],
+    [
+     "Getränke",
+     100,
+     42
+    ],
+    [
+     "Klassisch & Gemüse",
+     185,
+     42
+    ],
+    [
+     "Weiße Pizzen",
+     130,
+     42
+    ],
+    [
+     "Huhn & Fleisch",
+     142,
+     42
+    ],
+    [
+     "Meeresfrüchte",
+     142,
+     42
+    ],
+    [
+     "Dessert",
+     87,
+     42
+    ],
+    [
+     "Speisekarte für",
+     156,
+     44
+    ],
+    [
+     "Margherita · € 19",
+     144,
+     201
+    ],
+    [
+     "Menge verringern",
+     31,
+     44
+    ],
+    [
+     "Menge erhöhen",
+     31,
+     44
+    ],
+    [
+     "Empfehlung speichern · Margherita",
+     44,
+     44
+    ],
+    [
+     "Gastmenü",
+     56,
+     56
+    ],
+    [
+     "Start",
+     56,
+     48
+    ],
+    [
+     "Speisekarte",
+     56,
+     48
+    ],
+    [
+     "Zum Warenkorb · 2 Artikel",
+     56,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "de-checkout",
+   "width": 320,
+   "lang": "de-AT",
+   "path": "/payment/",
+   "overflow": 0,
+   "text": "Zur Kassa Deine Bestellung 2 Artikel · € 38,00 Warenkorb ändern Getränk hinzufügen Lieferung Lieferadresse Adresse hinzufügen Lieferzeit So bald wie möglich Zahlung € Zahlungsart Bar bei Lieferung Angebote Gesamtbetrag € 38,00 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 , 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 € 38,00 Adresse hinzufügen Bar bei Lieferung",
+   "clips": [
+    [
+     "Deine Bestellung\n2 Artikel · € 38,00\nWarenkorb änd",
+     296,
+     317
+    ]
+   ],
+   "controls": [
+    [
+     "Zurück",
+     48,
+     48
+    ],
+    [
+     "Deine Bestellung\n2 Artikel · € 38,00\nWar",
+     296,
+     105
+    ],
+    [
+     "Getränk hinzufügen",
+     193,
+     56
+    ],
+    [
+     "Lieferadresse\nAdresse hinzufügen",
+     276,
+     56
+    ],
+    [
+     "Lieferzeit\nSo bald wie möglich",
+     276,
+     56
+    ],
+    [
+     "€\nZahlungsart\nBar bei Lieferung",
+     276,
+     56
+    ],
+    [
+     "Angebote",
+     276,
+     56
+    ],
+    [
+     "Adresse hinzufügen",
+     288,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "de-basket",
+   "width": 320,
+   "lang": "de-AT",
+   "path": "/payment/",
+   "overflow": 0,
+   "text": "Zur Kassa Deine Bestellung 2 Artikel · € 38,00 Warenkorb ändern Getränk hinzufügen Lieferung Lieferadresse Adresse hinzufügen Lieferzeit So bald wie möglich Zahlung € Zahlungsart Bar bei Lieferung Angebote Gesamtbetrag € 38,00 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 , 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 € 38,00 Adresse hinzufügen Bar bei Lieferung",
+   "clips": [
+    [
+     "Deine Bestellung\n2 Artikel · € 38,00\nWarenkorb änd",
+     296,
+     317
+    ]
+   ],
+   "controls": [
+    [
+     "Zurück",
+     48,
+     48
+    ],
+    [
+     "Deine Bestellung\n2 Artikel · € 38,00\nWar",
+     296,
+     105
+    ],
+    [
+     "Getränk hinzufügen",
+     193,
+     56
+    ],
+    [
+     "Lieferadresse\nAdresse hinzufügen",
+     276,
+     56
+    ],
+    [
+     "Lieferzeit\nSo bald wie möglich",
+     276,
+     56
+    ],
+    [
+     "€\nZahlungsart\nBar bei Lieferung",
+     276,
+     56
+    ],
+    [
+     "Angebote",
+     276,
+     56
+    ],
+    [
+     "Adresse hinzufügen",
+     288,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "de-home",
+   "width": 320,
+   "lang": "de-AT",
+   "path": "/auth/",
+   "overflow": 0,
+   "text": "Say Yes to Pizza Ein Hauch von Mehl, ein Funke Glut, ein Stück Pizza tut so gut. Mit E-Mail fortfahren Als Gast fortfahren",
+   "clips": [],
+   "controls": [
+    [
+     "Mit E-Mail fortfahren",
+     283,
+     44
+    ],
+    [
+     "Als Gast fortfahren",
+     162,
+     44
+    ]
+   ]
+  },
+  {
+   "id": "de-item",
+   "width": 320,
+   "lang": "de-AT",
+   "path": "/menu/2/",
+   "overflow": 0,
+   "text": "4 1 Bewertung Margherita Frisches Basilikum · Mozzarella · Tomatensauce Anpassen Details Für dich Auf deiner Pizza Zurücksetzen Frisches Basilikum +€ 0,50 pro Extra Normal Mozzarella +€ 1,50 pro Extra Normal Tomatensauce +€ 0,60 pro Extra Normal Zusatzbelag Neapolitanische Salami +€ 2,00 pro Extra 0 Frische Champignons +€ 1,20 pro Extra 0 2 · € 38,00  0 1 2 3 4 5 6 7 8 9 0 0 1 2 3 4 5 6 7 8 9 0  In den Warenkorb € 19,00",
+   "clips": [],
+   "controls": [
+    [
+     "Zurück",
+     46,
+     46
+    ],
+    [
+     "4\n1 Bewertung",
+     171,
+     38
+    ],
+    [
+     "Gericht speichern",
+     48,
+     48
+    ],
+    [
+     "Frisches Basilikum · Mozzarella · Tomate",
+     292,
+     45
+    ],
+    [
+     "Zurücksetzen",
+     127,
+     44
+    ],
+    [
+     "Menge verringern · Frisches Basilikum",
+     36,
+     42
+    ],
+    [
+     "Menge erhöhen · Frisches Basilikum",
+     36,
+     42
+    ],
+    [
+     "Menge verringern · Mozzarella",
+     36,
+     42
+    ],
+    [
+     "Menge erhöhen · Mozzarella",
+     36,
+     42
+    ],
+    [
+     "Menge verringern · Tomatensauce",
+     36,
+     42
+    ],
+    [
+     "Menge erhöhen · Tomatensauce",
+     36,
+     42
+    ],
+    [
+     "Menge verringern · Neapolitanische Salami",
+     36,
+     42
+    ],
+    [
+     "Menge erhöhen · Neapolitanische Salami",
+     36,
+     42
+    ],
+    [
+     "Menge verringern · Frische Champignons",
+     36,
+     42
+    ],
+    [
+     "Menge erhöhen · Frische Champignons",
+     36,
+     42
+    ],
+    [
+     "Zum Warenkorb",
+     119,
+     40
+    ],
+    [
+     "Menge verringern",
+     36,
+     42
+    ],
+    [
+     "Menge erhöhen",
+     36,
+     42
+    ],
+    [
+     "In den Warenkorb\n€ 19,00",
+     192,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "de-reviews",
+   "width": 320,
+   "lang": "de-AT",
+   "path": "/menu/2/reviews/",
+   "overflow": 0,
+   "text": "Bewertungen und Rezensionen 4 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 ( 1 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 Bewertung) 5 4 3 2 1 Guest Good Heute",
+   "clips": [],
+   "controls": [
+    [
+     "Margherita",
+     40,
+     48
+    ],
+    [
+     "Add a reaction",
+     36,
+     36
+    ]
+   ]
+  },
+  {
+   "id": "de-missing",
+   "width": 980,
+   "lang": "en",
+   "path": "/menu/3/",
+   "overflow": 0,
+   "text": "Cannot GET /menu/3/",
+   "clips": [],
+   "controls": []
+  },
+  {
+   "id": "de-orders",
+   "width": 320,
+   "lang": "de-AT",
+   "path": "/orders/",
+   "overflow": 0,
+   "text": "· Start Anmelden Worauf hast du Lust? Alle Pizzen Scharf Vegetarisch Aktionen % Tipp des Abends Margherita Margherita Frisches Basilikum · Mozzarella · Tomatensauce Preis € 19 0 1 2 3 4 5 6 7 8 9 0 0 1 2 3 4 5 6 7 8 9 0 Beliebte Pizzen Speisekarte Margherita Frisches Basilikum · Mozzarella · Tomatensauce € 19,00 0 1 2 3 4 5 6 7 8 9 0 0 1 2 3 4 5 6 7 8 9 0 Speisekarte Getränke Klassisch & Gemüse Weiße Pizzen Huhn & Fleisch Meeresfrüchte Dessert Speisekarte für AT · AT AT · AT DE · DE Margherita Frisches Basilikum · Mozzarella · Tomatensauce € 19 0 1 2 3 4 5 6 7 8 9 0 0 1 2 3 4 5 6 7 8 9 0 2 Artikel 2 Bestellungen Warenkorb Bestellungen Aktiv Erledigt Storniert Keine aktive",
+   "clips": [
+    [
+     "Scharf",
+     70,
+     75
+    ],
+    [
+     "Aktionen\n%",
+     70,
+     81
+    ]
+   ],
+   "controls": [
+    [
+     "Weiter stöbern",
+     320,
+     620
+    ],
+    [
+     "Schließen",
+     56,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "de-profile",
+   "width": 320,
+   "lang": "de-AT",
+   "path": "/profile/",
+   "overflow": 0,
+   "text": "Gastmenü  Willkommen bei Yespiz Melde dich an, um deine Lieferdaten zu speichern. Anmelden Favoriten Angebote und Aktionen Einstellungen und Hilfe Sprache EN DE Hilfe 2 Artikel 2",
+   "clips": [],
+   "controls": [
+    [
+     "Darstellung wechseln",
+     44,
+     44
+    ],
+    [
+     "Anmelden",
+     153,
+     46
+    ],
+    [
+     "Favoriten",
+     139,
+     100
+    ],
+    [
+     "Angebote und Aktionen",
+     139,
+     100
+    ],
+    [
+     "English",
+     46,
+     38
+    ],
+    [
+     "Deutsch",
+     46,
+     38
+    ],
+    [
+     "Hilfe",
+     288,
+     48
+    ],
+    [
+     "Gastmenü",
+     56,
+     56
+    ],
+    [
+     "Start",
+     56,
+     48
+    ],
+    [
+     "Speisekarte",
+     56,
+     48
+    ],
+    [
+     "Zum Warenkorb · 2 Artikel",
+     56,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "de-help",
+   "width": 320,
+   "lang": "de-AT",
+   "path": "/profile/help/",
+   "overflow": 0,
+   "text": "Hilfe Start Finde Antworten oder kontaktiere den Kundenservice. Häufige Fragen Kontakt Häufige Fragen Was ist Yespiz? Entdecke Pizzen, lies Bewertungen und verfolge deine Bestellung. Wie verwalte ich meine Zahlungsarten? Wie storniere ich eine Bestellung? Wie lösche ich mein Konto? Wie beende ich die App? Animiertes Symbol von Lordicon.com",
+   "clips": [],
+   "controls": [
+    [
+     "Zurück",
+     48,
+     48
+    ],
+    [
+     "Start",
+     31,
+     28
+    ],
+    [
+     "Was ist Yespiz?",
+     256,
+     52
+    ],
+    [
+     "Wie verwalte ich meine Zahlungsarten?",
+     256,
+     72
+    ],
+    [
+     "Wie storniere ich eine Bestellung?",
+     256,
+     72
+    ],
+    [
+     "Wie lösche ich mein Konto?",
+     256,
+     52
+    ],
+    [
+     "Wie beende ich die App?",
+     256,
+     52
+    ],
+    [
+     "Animiertes Symbol von Lordicon.com",
+     280,
+     16
+    ]
+   ]
+  },
+  {
+   "id": "de-chat",
+   "width": 320,
+   "lang": "de-AT",
+   "path": "/profile/help/chat/",
+   "overflow": 0,
+   "text": "Kundenservice Start Hilfe Wie können wir helfen? Nachrichten werden in deinem Yespiz-Konto gespeichert. Fotos, Audio, Videos und PDFs bis 8 MB sind möglich. Wie storniere ich eine Bestellung? Wie verwalte ich meine Zahlungsarten? Zum Chat anmelden",
+   "clips": [],
+   "controls": [
+    [
+     "Zurück",
+     48,
+     48
+    ],
+    [
+     "Start",
+     31,
+     28
+    ],
+    [
+     "Hilfe",
+     28,
+     28
+    ],
+    [
+     "Zum Chat anmelden",
+     169,
+     36
+    ]
+   ]
+  },
+  {
+   "id": "de-offers",
+   "width": 320,
+   "lang": "de-AT",
+   "path": "/profile/offers/",
+   "overflow": 0,
+   "text": "Angebote und Aktionen Start Derzeit gibt es keine Angebote.",
+   "clips": [],
+   "controls": [
+    [
+     "Zurück",
+     48,
+     48
+    ],
+    [
+     "Start",
+     32,
+     28
+    ]
+   ]
+  },
+  {
+   "id": "de-favorites",
+   "width": 320,
+   "lang": "de-AT",
+   "path": "/profile/favorites/",
+   "overflow": 0,
+   "text": "Favoriten Start Deine Favoriten als Gast bleiben bis zum Schließen dieses Tabs erhalten. Noch keine Lieblingsgerichte. Zur Speisekarte",
+   "clips": [],
+   "controls": [
+    [
+     "Zurück",
+     48,
+     48
+    ],
+    [
+     "Start",
+     31,
+     28
+    ],
+    [
+     "Zur Speisekarte",
+     151,
+     44
+    ]
+   ]
+  },
+  {
+   "id": "de-auth",
+   "width": 320,
+   "lang": "de-AT",
+   "path": "/auth/",
+   "overflow": 0,
+   "text": "Say Yes to Pizza Ein Hauch von Mehl, ein Funke Glut, ein Stück Pizza tut so gut. Mit E-Mail fortfahren Als Gast fortfahren",
+   "clips": [],
+   "controls": [
+    [
+     "Mit E-Mail fortfahren",
+     283,
+     44
+    ],
+    [
+     "Als Gast fortfahren",
+     162,
+     44
+    ]
+   ]
+  },
+  {
+   "id": "de-methods",
+   "width": 320,
+   "lang": "de-AT",
+   "path": "/auth/methods/",
+   "overflow": 0,
+   "text": "Say Yes to Pizza Ein Hauch von Mehl, ein Funke Glut, ein Stück Pizza tut so gut. Mit E-Mail fortfahren Als Gast fortfahren",
+   "clips": [],
+   "controls": [
+    [
+     "Mit E-Mail fortfahren",
+     283,
+     44
+    ],
+    [
+     "Als Gast fortfahren",
+     162,
+     44
+    ]
+   ]
+  },
+  {
+   "id": "de-forgot",
+   "width": 320,
+   "lang": "de-AT",
+   "path": "/auth/forgot-password/",
+   "overflow": 0,
+   "text": "Say Yes to Pizza Ein Hauch von Mehl, ein Funke Glut, ein Stück Pizza tut so gut. Mit E-Mail fortfahren Als Gast fortfahren Passwort vergessen Gib deine E-Mail-Adresse ein, um einen Code anzufordern. E-Mail-Adresse Code senden",
+   "clips": [],
+   "controls": [
+    [
+     "Mit E-Mail fortfahren",
+     283,
+     44
+    ],
+    [
+     "Als Gast fortfahren",
+     162,
+     44
+    ],
+    [
+     "Zurück",
+     44,
+     44
+    ],
+    [
+     "Schließen",
+     44,
+     44
+    ],
+    [
+     "",
+     288,
+     48
+    ],
+    [
+     "Code senden",
+     288,
+     48
+    ]
+   ]
+  },
+  {
+   "id": "offline",
+   "width": 390,
+   "lang": "en",
+   "path": "/menu/",
+   "overflow": 0,
+   "text": "· Menu Sign in What are you craving?  All pizzas Spicy Vegetarian Promos % Popular picks See menu Menu Beverages Classics & vegetables White pizzas Chicken & meat Seafood Dessert Menu for Choose city AT · AT DE · DE Could not refresh the menu. Try again 0 items",
+   "clips": [
+    [
+     "Spicy",
+     86,
+     91
+    ],
+    [
+     "Promos\n%",
+     86,
+     98
+    ]
+   ],
+   "controls": [
+    [
+     "Sign in",
+     96,
+     44
+    ],
+    [
+     "What are you craving?",
+     299,
+     39
+    ],
+    [
+     "Filter",
+     38,
+     38
+    ],
+    [
+     "All pizzas",
+     86,
+     82
+    ],
+    [
+     "Spicy",
+     86,
+     82
+    ],
+    [
+     "Vegetarian",
+     86,
+     82
+    ],
+    [
+     "Promos\n%",
+     86,
+     82
+    ],
+    [
+     "Beverages",
+     110,
+     42
+    ],
+    [
+     "Classics & vegetables",
+     198,
+     42
+    ],
+    [
+     "White pizzas",
+     125,
+     42
+    ],
+    [
+     "Chicken & meat",
+     152,
+     42
+    ],
+    [
+     "Seafood",
+     91,
+     42
+    ],
+    [
+     "Dessert",
+     87,
+     42
+    ],
+    [
+     "Menu for",
+     269,
+     44
+    ],
+    [
+     "Try again",
+     97,
+     40
+    ],
+    [
+     "Guest menu",
+     56,
+     56
+    ],
+    [
+     "Home",
+     56,
+     48
+    ],
+    [
+     "Menu",
+     56,
+     48
+    ],
+    [
+     "View basket · 0 items",
+     56,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "retry",
+   "width": 390,
+   "lang": "en",
+   "path": "/menu/",
+   "overflow": 0,
+   "text": "· Menu Sign in What are you craving?  All pizzas Spicy Vegetarian Promos % Tonight’s pick Margherita Margherita Fresh basil · Mozzarella · Tomato sauce Price €19 Popular picks See menu Margherita Fresh basil · Mozzarella · Tomato sauce €19.00 Menu Beverages Classics & vegetables White pizzas Chicken & meat Seafood Dessert Menu for AT · AT AT · AT DE · DE Margherita Fresh basil · Mozzarella · Tomato sauce €19 0 items",
+   "clips": [
+    [
+     "Spicy",
+     86,
+     91
+    ],
+    [
+     "Promos\n%",
+     86,
+     98
+    ]
+   ],
+   "controls": [
+    [
+     "Sign in",
+     96,
+     44
+    ],
+    [
+     "What are you craving?",
+     299,
+     39
+    ],
+    [
+     "Filter",
+     38,
+     38
+    ],
+    [
+     "All pizzas",
+     86,
+     82
+    ],
+    [
+     "Spicy",
+     86,
+     82
+    ],
+    [
+     "Vegetarian",
+     86,
+     82
+    ],
+    [
+     "Promos\n%",
+     86,
+     82
+    ],
+    [
+     "Beverages",
+     110,
+     42
+    ],
+    [
+     "Classics & vegetables",
+     198,
+     42
+    ],
+    [
+     "White pizzas",
+     125,
+     42
+    ],
+    [
+     "Chicken & meat",
+     152,
+     42
+    ],
+    [
+     "Seafood",
+     91,
+     42
+    ],
+    [
+     "Dessert",
+     87,
+     42
+    ],
+    [
+     "Menu for",
+     269,
+     44
+    ],
+    [
+     "Margherita · €19",
+     179,
+     249
+    ],
+    [
+     "Add Margherita to basket",
+     44,
+     44
+    ],
+    [
+     "Save recommendation · Margherita",
+     44,
+     44
+    ],
+    [
+     "Guest menu",
+     56,
+     56
+    ],
+    [
+     "Home",
+     56,
+     48
+    ],
+    [
+     "Menu",
+     56,
+     48
+    ],
+    [
+     "View basket · 0 items",
+     56,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "menu",
+   "width": 390,
+   "lang": "en",
+   "path": "/menu/",
+   "overflow": 0,
+   "text": "· Menu Sign in What are you craving?  All pizzas Spicy Vegetarian Promos % Tonight’s pick Margherita Margherita Fresh basil · Mozzarella · Tomato sauce Price €19 Popular picks See menu Margherita Fresh basil · Mozzarella · Tomato sauce €19.00 Menu Beverages Classics & vegetables White pizzas Chicken & meat Seafood Dessert Menu for AT · AT AT · AT DE · DE Margherita Fresh basil · Mozzarella · Tomato sauce €19 0 items",
+   "clips": [
+    [
+     "Spicy",
+     86,
+     91
+    ],
+    [
+     "Promos\n%",
+     86,
+     98
+    ]
+   ],
+   "controls": [
+    [
+     "Sign in",
+     96,
+     44
+    ],
+    [
+     "What are you craving?",
+     299,
+     39
+    ],
+    [
+     "Filter",
+     38,
+     38
+    ],
+    [
+     "All pizzas",
+     86,
+     82
+    ],
+    [
+     "Spicy",
+     86,
+     82
+    ],
+    [
+     "Vegetarian",
+     86,
+     82
+    ],
+    [
+     "Promos\n%",
+     86,
+     82
+    ],
+    [
+     "Beverages",
+     110,
+     42
+    ],
+    [
+     "Classics & vegetables",
+     198,
+     42
+    ],
+    [
+     "White pizzas",
+     125,
+     42
+    ],
+    [
+     "Chicken & meat",
+     152,
+     42
+    ],
+    [
+     "Seafood",
+     91,
+     42
+    ],
+    [
+     "Dessert",
+     87,
+     42
+    ],
+    [
+     "Menu for",
+     269,
+     44
+    ],
+    [
+     "Margherita · €19",
+     179,
+     249
+    ],
+    [
+     "Add Margherita to basket",
+     44,
+     44
+    ],
+    [
+     "Save recommendation · Margherita",
+     44,
+     44
+    ],
+    [
+     "Guest menu",
+     56,
+     56
+    ],
+    [
+     "Home",
+     56,
+     48
+    ],
+    [
+     "Menu",
+     56,
+     48
+    ],
+    [
+     "View basket · 0 items",
+     56,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "added",
+   "width": 390,
+   "lang": "en",
+   "path": "/menu/",
+   "overflow": 0,
+   "text": "· Menu Sign in What are you craving?  All pizzas Spicy Vegetarian Promos % Tonight’s pick Margherita Margherita Fresh basil · Mozzarella · Tomato sauce Price €19 0 1 2 3 4 5 6 7 8 9 0 0 1 2 3 4 5 6 7 8 9 0 Popular picks See menu Margherita Fresh basil · Mozzarella · Tomato sauce €19.00 0 1 2 3 4 5 6 7 8 9 0 0 1 2 3 4 5 6 7 8 9 0 Menu Beverages Classics & vegetables White pizzas Chicken & meat Seafood Dessert Menu for AT · AT AT · AT DE · DE Margherita Fresh basil · Mozzarella · Tomato sauce €19 0 1 2 3 4 5 6 7 8 9 0 0 1 2 3 4 5 6 7 8 9 0 1 item 1 Basket 1",
+   "clips": [
+    [
+     "Spicy",
+     86,
+     91
+    ],
+    [
+     "Promos\n%",
+     86,
+     98
+    ]
+   ],
+   "controls": [
+    [
+     "Sign in",
+     96,
+     44
+    ],
+    [
+     "What are you craving?",
+     299,
+     39
+    ],
+    [
+     "Filter",
+     38,
+     38
+    ],
+    [
+     "All pizzas",
+     86,
+     82
+    ],
+    [
+     "Spicy",
+     86,
+     82
+    ],
+    [
+     "Vegetarian",
+     86,
+     82
+    ],
+    [
+     "Promos\n%",
+     86,
+     82
+    ],
+    [
+     "Beverages",
+     110,
+     42
+    ],
+    [
+     "Classics & vegetables",
+     198,
+     42
+    ],
+    [
+     "White pizzas",
+     125,
+     42
+    ],
+    [
+     "Chicken & meat",
+     152,
+     42
+    ],
+    [
+     "Seafood",
+     91,
+     42
+    ],
+    [
+     "Dessert",
+     87,
+     42
+    ],
+    [
+     "Menu for",
+     269,
+     44
+    ],
+    [
+     "Margherita · €19",
+     179,
+     249
+    ],
+    [
+     "Decrease quantity",
+     34,
+     44
+    ],
+    [
+     "Increase quantity",
+     34,
+     44
+    ],
+    [
+     "Save recommendation · Margherita",
+     44,
+     44
+    ],
+    [
+     "Guest menu",
+     56,
+     56
+    ],
+    [
+     "Home",
+     56,
+     48
+    ],
+    [
+     "Menu",
+     56,
+     48
+    ],
+    [
+     "View basket · 1 item",
+     56,
+     56
+    ],
+    [
+     "View basket · 1 item",
+     390,
+     90
+    ]
+   ]
+  },
+  {
+   "id": "switch",
+   "width": 390,
+   "lang": "en",
+   "path": "/menu/",
+   "overflow": 0,
+   "text": "· Menu Sign in What are you craving?  All pizzas Spicy Vegetarian Promos % Tonight’s pick Margherita Margherita Fresh basil · Mozzarella · Tomato sauce Price €19 0 1 2 3 4 5 6 7 8 9 0 0 1 2 3 4 5 6 7 8 9 0 Popular picks See menu Margherita Fresh basil · Mozzarella · Tomato sauce €19.00 0 1 2 3 4 5 6 7 8 9 0 0 1 2 3 4 5 6 7 8 9 0 Menu Beverages Classics & vegetables White pizzas Chicken & meat Seafood Dessert Menu for AT · AT AT · AT DE · DE Margherita Fresh basil · Mozzarella · Tomato sauce €19 0 1 2 3 4 5 6 7 8 9 0 0 1 2 3 4 5 6 7 8 9 0 1 item 1 AT · AT DE · DE",
+   "clips": [
+    [
+     "Spicy",
+     86,
+     91
+    ],
+    [
+     "Promos\n%",
+     86,
+     98
+    ]
+   ],
+   "controls": []
+  },
+  {
+   "id": "switched",
+   "width": 390,
+   "lang": "en",
+   "path": "/menu/",
+   "overflow": 0,
+   "text": "· Menu Sign in What are you craving?  All pizzas Spicy Vegetarian Promos % Tonight’s pick Margherita Margherita Fresh basil · Mozzarella · Tomato sauce Price €22 0 1 2 3 4 5 6 7 8 9 0 0 1 2 3 4 5 6 7 8 9 0 Popular picks See menu Margherita Fresh basil · Mozzarella · Tomato sauce €22.00 0 1 2 3 4 5 6 7 8 9 0 0 1 2 3 4 5 6 7 8 9 0 Menu Beverages Classics & vegetables White pizzas Chicken & meat Seafood Dessert Menu for DE · DE AT · AT DE · DE Prices vary by city. Your basket changed from €19.00 to €22.00. Margherita Fresh basil · Mozzarella · Tomato sauce €22 0 1 2 3 4 5 6 7 8 9 0 0 1 2 3 4 5 6 7 8 9 0 1 item 1",
+   "clips": [
+    [
+     "Spicy",
+     86,
+     91
+    ],
+    [
+     "Promos\n%",
+     86,
+     98
+    ]
+   ],
+   "controls": [
+    [
+     "Sign in",
+     96,
+     44
+    ],
+    [
+     "What are you craving?",
+     299,
+     39
+    ],
+    [
+     "Filter",
+     38,
+     38
+    ],
+    [
+     "All pizzas",
+     86,
+     82
+    ],
+    [
+     "Spicy",
+     86,
+     82
+    ],
+    [
+     "Vegetarian",
+     86,
+     82
+    ],
+    [
+     "Promos\n%",
+     86,
+     82
+    ],
+    [
+     "Beverages",
+     110,
+     42
+    ],
+    [
+     "Classics & vegetables",
+     198,
+     42
+    ],
+    [
+     "White pizzas",
+     125,
+     42
+    ],
+    [
+     "Chicken & meat",
+     152,
+     42
+    ],
+    [
+     "Seafood",
+     91,
+     42
+    ],
+    [
+     "Dessert",
+     87,
+     42
+    ],
+    [
+     "Menu for",
+     269,
+     44
+    ],
+    [
+     "Margherita · €22",
+     179,
+     249
+    ],
+    [
+     "Decrease quantity",
+     34,
+     44
+    ],
+    [
+     "Increase quantity",
+     34,
+     44
+    ],
+    [
+     "Save recommendation · Margherita",
+     44,
+     44
+    ],
+    [
+     "Guest menu",
+     56,
+     56
+    ],
+    [
+     "Home",
+     56,
+     48
+    ],
+    [
+     "Menu",
+     56,
+     48
+    ],
+    [
+     "View basket · 1 item",
+     56,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "new-price",
+   "width": 390,
+   "lang": "en",
+   "path": "/payment/",
+   "overflow": 0,
+   "text": "Checkout Your order 1 item · €22.00 Edit basket Add a drink Delivery Delivery address Add New Address Delivery time As soon as possible Payment € Payment method Cash on delivery Offers Total Amount € 22.00 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 . 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 €22.00 Add New Address Pay the courier on delivery",
+   "clips": [
+    [
+     "Your order\n1 item · €22.00\nEdit basket",
+     366,
+     392
+    ]
+   ],
+   "controls": [
+    [
+     "Back",
+     48,
+     48
+    ],
+    [
+     "Your order\n1 item · €22.00\nEdit basket",
+     366,
+     141
+    ],
+    [
+     "Add a drink",
+     127,
+     56
+    ],
+    [
+     "Delivery address\nAdd New Address",
+     338,
+     69
+    ],
+    [
+     "Delivery time\nAs soon as possible",
+     338,
+     70
+    ],
+    [
+     "€\nPayment method\nCash on delivery",
+     338,
+     69
+    ],
+    [
+     "Offers",
+     338,
+     69
+    ],
+    [
+     "Add New Address",
+     358,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "no-storage",
+   "width": 360,
+   "lang": "en",
+   "path": "/menu/",
+   "overflow": 0,
+   "text": "· Menu Sign in What are you craving?  All pizzas Spicy Vegetarian Promos % Popular picks See menu Menu Beverages Classics & vegetables White pizzas Chicken & meat Seafood Dessert Storage is blocked. Your guest basket lasts until you reload. Allow site storage to sign in. Choose a city to see local dishes and prices. Menu for Choose city AT · AT DE · DE 0 items",
+   "clips": [
+    [
+     "Spicy",
+     79,
+     84
+    ],
+    [
+     "Promos\n%",
+     79,
+     90
+    ]
+   ],
+   "controls": [
+    [
+     "Sign in",
+     96,
+     44
+    ],
+    [
+     "What are you craving?",
+     269,
+     39
+    ],
+    [
+     "Filter",
+     38,
+     38
+    ],
+    [
+     "All pizzas",
+     79,
+     82
+    ],
+    [
+     "Spicy",
+     79,
+     82
+    ],
+    [
+     "Vegetarian",
+     79,
+     82
+    ],
+    [
+     "Promos\n%",
+     79,
+     82
+    ],
+    [
+     "Beverages",
+     110,
+     42
+    ],
+    [
+     "Classics & vegetables",
+     198,
+     42
+    ],
+    [
+     "White pizzas",
+     125,
+     42
+    ],
+    [
+     "Chicken & meat",
+     152,
+     42
+    ],
+    [
+     "Seafood",
+     91,
+     42
+    ],
+    [
+     "Dessert",
+     87,
+     42
+    ],
+    [
+     "Menu for",
+     239,
+     44
+    ],
+    [
+     "Guest menu",
+     56,
+     56
+    ],
+    [
+     "Home",
+     56,
+     48
+    ],
+    [
+     "Menu",
+     56,
+     48
+    ],
+    [
+     "View basket · 0 items",
+     56,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "temporary",
+   "width": 360,
+   "lang": "en",
+   "path": "/menu/",
+   "overflow": 0,
+   "text": "· Menu Sign in What are you craving?  All pizzas Spicy Vegetarian Promos % Tonight’s pick Margherita Margherita Fresh basil · Mozzarella · Tomato sauce Price €19 0 1 2 3 4 5 6 7 8 9 0 0 1 2 3 4 5 6 7 8 9 0 Popular picks See menu Margherita Fresh basil · Mozzarella · Tomato sauce €19.00 0 1 2 3 4 5 6 7 8 9 0 0 1 2 3 4 5 6 7 8 9 0 Menu Beverages Classics & vegetables White pizzas Chicken & meat Seafood Dessert Storage is blocked. Your guest basket lasts until you reload. Allow site storage to sign in. Menu for AT · AT AT · AT DE · DE Margherita Fresh basil · Mozzarella · Tomato sauce €19 0 1 2 3 4 5 6 7 8 9 0 0 1 2 3 4 5 6 7 8 9 0 1 item 1",
+   "clips": [
+    [
+     "Spicy",
+     79,
+     84
+    ],
+    [
+     "Promos\n%",
+     79,
+     90
+    ]
+   ],
+   "controls": [
+    [
+     "Sign in",
+     96,
+     44
+    ],
+    [
+     "What are you craving?",
+     269,
+     39
+    ],
+    [
+     "Filter",
+     38,
+     38
+    ],
+    [
+     "All pizzas",
+     79,
+     82
+    ],
+    [
+     "Spicy",
+     79,
+     82
+    ],
+    [
+     "Vegetarian",
+     79,
+     82
+    ],
+    [
+     "Promos\n%",
+     79,
+     82
+    ],
+    [
+     "Beverages",
+     110,
+     42
+    ],
+    [
+     "Classics & vegetables",
+     198,
+     42
+    ],
+    [
+     "White pizzas",
+     125,
+     42
+    ],
+    [
+     "Chicken & meat",
+     152,
+     42
+    ],
+    [
+     "Seafood",
+     91,
+     42
+    ],
+    [
+     "Dessert",
+     87,
+     42
+    ],
+    [
+     "Menu for",
+     239,
+     44
+    ],
+    [
+     "Margherita · €19",
+     164,
+     228
+    ],
+    [
+     "Decrease quantity",
+     31,
+     44
+    ],
+    [
+     "Increase quantity",
+     31,
+     44
+    ],
+    [
+     "Save recommendation · Margherita",
+     44,
+     44
+    ],
+    [
+     "Guest menu",
+     56,
+     56
+    ],
+    [
+     "Home",
+     56,
+     48
+    ],
+    [
+     "Menu",
+     56,
+     48
+    ],
+    [
+     "View basket · 1 item",
+     56,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "reloaded",
+   "width": 360,
+   "lang": "en",
+   "path": "/menu/",
+   "overflow": 0,
+   "text": "· Menu Sign in What are you craving?  All pizzas Spicy Vegetarian Promos % Popular picks See menu Menu Beverages Classics & vegetables White pizzas Chicken & meat Seafood Dessert Storage is blocked. Your guest basket lasts until you reload. Allow site storage to sign in. Choose a city to see local dishes and prices. Menu for Choose city AT · AT DE · DE 0 items",
+   "clips": [
+    [
+     "Spicy",
+     79,
+     84
+    ],
+    [
+     "Promos\n%",
+     79,
+     90
+    ]
+   ],
+   "controls": [
+    [
+     "Sign in",
+     96,
+     44
+    ],
+    [
+     "What are you craving?",
+     269,
+     39
+    ],
+    [
+     "Filter",
+     38,
+     38
+    ],
+    [
+     "All pizzas",
+     79,
+     82
+    ],
+    [
+     "Spicy",
+     79,
+     82
+    ],
+    [
+     "Vegetarian",
+     79,
+     82
+    ],
+    [
+     "Promos\n%",
+     79,
+     82
+    ],
+    [
+     "Beverages",
+     110,
+     42
+    ],
+    [
+     "Classics & vegetables",
+     198,
+     42
+    ],
+    [
+     "White pizzas",
+     125,
+     42
+    ],
+    [
+     "Chicken & meat",
+     152,
+     42
+    ],
+    [
+     "Seafood",
+     91,
+     42
+    ],
+    [
+     "Dessert",
+     87,
+     42
+    ],
+    [
+     "Menu for",
+     239,
+     44
+    ],
+    [
+     "Guest menu",
+     56,
+     56
+    ],
+    [
+     "Home",
+     56,
+     48
+    ],
+    [
+     "Menu",
+     56,
+     48
+    ],
+    [
+     "View basket · 0 items",
+     56,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "blocked-login",
+   "width": 360,
+   "lang": "en",
+   "path": "/auth/sign-up/",
+   "overflow": 0,
+   "text": "Say Yes to Pizza A little fire, a little flour, a slice of joy at any hour. Continue with email Continue as guest Continue with email Email address Allow site storage to sign in, or continue as a guest. Continue",
+   "clips": [],
+   "controls": [
+    [
+     "Continue with email",
+     318,
+     49
+    ],
+    [
+     "Continue as guest",
+     160,
+     44
+    ],
+    [
+     "Close",
+     44,
+     44
+    ],
+    [
+     "",
+     324,
+     52
+    ],
+    [
+     "Continue",
+     324,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "first-menu",
+   "width": 375,
+   "lang": "en",
+   "path": "/menu/",
+   "overflow": 0,
+   "text": "· Menu Sign in What are you craving?  All pizzas Spicy Vegetarian Promos % Popular picks See menu Menu Beverages Classics & vegetables White pizzas Chicken & meat Seafood Dessert Choose a city to see local dishes and prices. Menu for Choose city AT · AT DE · DE 0 items",
+   "clips": [
+    [
+     "Spicy",
+     83,
+     88
+    ],
+    [
+     "Promos\n%",
+     83,
+     94
+    ]
+   ],
+   "controls": [
+    [
+     "Sign in",
+     96,
+     44
+    ],
+    [
+     "What are you craving?",
+     284,
+     39
+    ],
+    [
+     "Filter",
+     38,
+     38
+    ],
+    [
+     "All pizzas",
+     83,
+     82
+    ],
+    [
+     "Spicy",
+     83,
+     82
+    ],
+    [
+     "Vegetarian",
+     83,
+     82
+    ],
+    [
+     "Promos\n%",
+     83,
+     82
+    ],
+    [
+     "Beverages",
+     110,
+     42
+    ],
+    [
+     "Classics & vegetables",
+     198,
+     42
+    ],
+    [
+     "White pizzas",
+     125,
+     42
+    ],
+    [
+     "Chicken & meat",
+     152,
+     42
+    ],
+    [
+     "Seafood",
+     91,
+     42
+    ],
+    [
+     "Dessert",
+     87,
+     42
+    ],
+    [
+     "Menu for",
+     254,
+     44
+    ],
+    [
+     "Guest menu",
+     56,
+     56
+    ],
+    [
+     "Home",
+     56,
+     48
+    ],
+    [
+     "Menu",
+     56,
+     48
+    ],
+    [
+     "View basket · 0 items",
+     56,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "search-empty",
+   "width": 375,
+   "lang": "en",
+   "path": "/menu/",
+   "overflow": 0,
+   "text": "Search results glutenfrei  All pizzas Spicy Vegetarian Promos % Beverages Classics & vegetables White pizzas Chicken & meat Seafood Dessert Menu for AT · AT AT · AT DE · DE No results for “glutenfrei” No verified match for this request. Check ingredients and allergens with the restaurant before ordering. View all pizzas",
+   "clips": [
+    [
+     "Spicy",
+     83,
+     88
+    ],
+    [
+     "Promos\n%",
+     83,
+     94
+    ]
+   ],
+   "controls": [
+    [
+     "Back",
+     48,
+     48
+    ],
+    [
+     "glutenfrei",
+     239,
+     48
+    ],
+    [
+     "Filter",
+     48,
+     48
+    ],
+    [
+     "All pizzas",
+     83,
+     82
+    ],
+    [
+     "Spicy",
+     83,
+     82
+    ],
+    [
+     "Vegetarian",
+     83,
+     82
+    ],
+    [
+     "Promos\n%",
+     83,
+     82
+    ],
+    [
+     "Beverages",
+     110,
+     42
+    ],
+    [
+     "Classics & vegetables",
+     198,
+     42
+    ],
+    [
+     "White pizzas",
+     125,
+     42
+    ],
+    [
+     "Chicken & meat",
+     152,
+     42
+    ],
+    [
+     "Seafood",
+     91,
+     42
+    ],
+    [
+     "Dessert",
+     87,
+     42
+    ],
+    [
+     "Menu for",
+     254,
+     44
+    ],
+    [
+     "View all pizzas",
+     134,
+     44
+    ]
+   ]
+  },
+  {
+   "id": "long-address",
+   "width": 375,
+   "lang": "en",
+   "path": "/auth/sign-up/",
+   "overflow": 0,
+   "text": "Say Yes to Pizza A little fire, a little flour, a slice of joy at any hour. Continue with email Continue as guest Where should we deliver? Mark your entrance on the map. AT · Currently closed Map view Choose a city Choose a city AT · AT DE · DE Innere Stadt Leopoldstadt Schwedenplatz Stephansdom + − © OpenStreetMap contributors No street map for this area. Check the coordinates. Coordinates · 48.50000, 16.50000 Your name Street and house number Phone number (optional) Invitation code (optional) Create account",
+   "clips": [],
+   "controls": [
+    [
+     "Continue with email",
+     331,
+     54
+    ],
+    [
+     "Continue as guest",
+     160,
+     44
+    ],
+    [
+     "Go back",
+     44,
+     44
+    ],
+    [
+     "Close",
+     44,
+     44
+    ],
+    [
+     "Map view",
+     338,
+     44
+    ],
+    [
+     "Zoom in",
+     30,
+     30
+    ],
+    [
+     "Zoom out",
+     30,
+     30
+    ],
+    [
+     "",
+     338,
+     52
+    ],
+    [
+     "Tandelmarktgasse 1",
+     338,
+     52
+    ],
+    [
+     "+43 660 1234567",
+     338,
+     52
+    ],
+    [
+     "",
+     338,
+     52
+    ],
+    [
+     "Create account",
+     338,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "registered",
+   "width": 375,
+   "lang": "en",
+   "path": "/",
+   "overflow": 0,
+   "text": "· Home Kaiser-Franz-Joseph-Straße 128, Haus B, Tür 17 What are you craving? All pizzas Spicy Vegetarian Promos % Add extra security to your account Set a password Tonight’s pick Margherita Margherita Fresh basil · Mozzarella · Tomato sauce Price €19 Popular picks See menu Margherita Fresh basil · Mozzarella · Tomato sauce €19.00 Menu Beverages Classics & vegetables White pizzas Chicken & meat Seafood Dessert Menu for AT · AT AT · AT DE · DE Use delivery address Margherita Fresh basil · Mozzarella · Tomato sauce €19 0 items",
+   "clips": [
+    [
+     "Kaiser-Franz-Joseph-Straße 128, Haus B, Tür 17",
+     195,
+     270
+    ],
+    [
+     "Spicy",
+     83,
+     88
+    ],
+    [
+     "Promos\n%",
+     83,
+     94
+    ]
+   ],
+   "controls": [
+    [
+     "Kaiser-Franz-Joseph-Straße 128, Haus B, ",
+     237,
+     42
+    ],
+    [
+     "What are you craving?",
+     278,
+     48
+    ],
+    [
+     "Voice search",
+     44,
+     44
+    ],
+    [
+     "All pizzas",
+     83,
+     82
+    ],
+    [
+     "Spicy",
+     83,
+     82
+    ],
+    [
+     "Vegetarian",
+     83,
+     82
+    ],
+    [
+     "Promos\n%",
+     83,
+     82
+    ],
+    [
+     "Add extra security to your account\nSet a",
+     239,
+     38
+    ],
+    [
+     "Not now",
+     44,
+     44
+    ],
+    [
+     "Next featured pizza",
+     44,
+     44
+    ],
+    [
+     "Margherita",
+     329,
+     236
+    ],
+    [
+     "Save dish · Margherita",
+     44,
+     44
+    ],
+    [
+     "Add Margherita to basket",
+     46,
+     46
+    ],
+    [
+     "See menu",
+     83,
+     44
+    ],
+    [
+     "Margherita\n\nFresh basil · Mozzarella · T",
+     351,
+     176
+    ],
+    [
+     "Add Margherita to basket",
+     46,
+     46
+    ],
+    [
+     "Profile menu",
+     56,
+     56
+    ],
+    [
+     "Home",
+     56,
+     48
+    ],
+    [
+     "Menu",
+     56,
+     48
+    ],
+    [
+     "View basket · 0 items",
+     56,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "address-book",
+   "width": 375,
+   "lang": "en",
+   "path": "/profile/address/",
+   "overflow": 0,
+   "text": "Delivery addresses Home Profile Home Kaiser-Franz-Joseph-Straße 128, Haus B, Tür 17 Add New Address",
+   "clips": [],
+   "controls": [
+    [
+     "Go back",
+     48,
+     48
+    ],
+    [
+     "Home",
+     38,
+     28
+    ],
+    [
+     "Profile",
+     40,
+     28
+    ],
+    [
+     "Home\nKaiser-Franz-Joseph-Straße 128, Hau",
+     351,
+     96
+    ],
+    [
+     "Add New Address",
+     351,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "member",
+   "width": 375,
+   "lang": "en",
+   "path": "/profile/",
+   "overflow": 0,
+   "text": "Profile Notifications New L Léonie Müller-García leonie+qa@example.org Favorites Special offers Ordering Delivery addresses Payment methods Preferences & support Settings Help center Improve Yespiz Share app usage this session Optional. Admins see page names, actions and errors with your account ID for 30 days. Ordering Ordering Payment Delivery Speed Other Send feedback 0 items",
+   "clips": [],
+   "controls": [
+    [
+     "Notifications\nNew",
+     44,
+     44
+    ],
+    [
+     "L\nLéonie Müller-García\n\nleonie+qa@exampl",
+     343,
+     78
+    ],
+    [
+     "Favorites",
+     167,
+     95
+    ],
+    [
+     "Special offers",
+     167,
+     95
+    ],
+    [
+     "Delivery addresses",
+     343,
+     60
+    ],
+    [
+     "Payment methods",
+     343,
+     60
+    ],
+    [
+     "Settings",
+     343,
+     60
+    ],
+    [
+     "Help center",
+     343,
+     60
+    ],
+    [
+     "",
+     13,
+     13
+    ],
+    [
+     "1 / 5",
+     40,
+     40
+    ],
+    [
+     "2 / 5",
+     40,
+     40
+    ],
+    [
+     "3 / 5",
+     40,
+     40
+    ],
+    [
+     "4 / 5",
+     40,
+     40
+    ],
+    [
+     "5 / 5",
+     40,
+     40
+    ],
+    [
+     "Topic",
+     279,
+     47
+    ],
+    [
+     "Send feedback",
+     147,
+     40
+    ],
+    [
+     "Profile menu",
+     56,
+     56
+    ],
+    [
+     "Home",
+     56,
+     48
+    ],
+    [
+     "Menu",
+     56,
+     48
+    ],
+    [
+     "View basket · 0 items",
+     56,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "account-dark",
+   "width": 375,
+   "lang": "en",
+   "path": "/profile/account/",
+   "overflow": 0,
+   "text": "Account Home Profile L  Name Date of birth mm / dd / yyyy Gender Prefer not to say Email Mobile number for YesRide Send SMS Update",
+   "clips": [],
+   "controls": [
+    [
+     "Go back",
+     48,
+     48
+    ],
+    [
+     "Home",
+     38,
+     28
+    ],
+    [
+     "Profile",
+     40,
+     28
+    ],
+    [
+     "Change profile photo",
+     48,
+     48
+    ],
+    [
+     "",
+     351,
+     48
+    ],
+    [
+     "Date of birth",
+     351,
+     48
+    ],
+    [
+     "Gender, Prefer not to say",
+     351,
+     48
+    ],
+    [
+     "",
+     351,
+     48
+    ],
+    [
+     "+43…",
+     351,
+     48
+    ],
+    [
+     "Send SMS",
+     100,
+     40
+    ],
+    [
+     "Update",
+     351,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "account-light",
+   "width": 375,
+   "lang": "en",
+   "path": "/profile/account/",
+   "overflow": 0,
+   "text": "Account Home Profile L  Name Date of birth mm / dd / yyyy Gender Prefer not to say Email Mobile number for YesRide Send SMS Update",
+   "clips": [],
+   "controls": [
+    [
+     "Go back",
+     48,
+     48
+    ],
+    [
+     "Home",
+     38,
+     28
+    ],
+    [
+     "Profile",
+     40,
+     28
+    ],
+    [
+     "Change profile photo",
+     48,
+     48
+    ],
+    [
+     "",
+     351,
+     48
+    ],
+    [
+     "Date of birth",
+     351,
+     48
+    ],
+    [
+     "Gender, Prefer not to say",
+     351,
+     48
+    ],
+    [
+     "",
+     351,
+     48
+    ],
+    [
+     "+43…",
+     351,
+     48
+    ],
+    [
+     "Send SMS",
+     100,
+     40
+    ],
+    [
+     "Update",
+     351,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "admin",
+   "width": 320,
+   "lang": "en",
+   "path": "/admin",
+   "overflow": 0,
+   "text": "Yespiz Welcome back! Sign in to your Yespiz administration account. Email Password Continue Forgot password?",
+   "clips": [],
+   "controls": [
+    [
+     "Email",
+     280,
+     40
+    ],
+    [
+     "Password",
+     280,
+     40
+    ],
+    [
+     "Show password",
+     36,
+     36
+    ],
+    [
+     "Continue",
+     280,
+     40
+    ],
+    [
+     "Forgot password?",
+     280,
+     21
+    ]
+   ]
+  },
+  {
+   "id": "admin-invalid",
+   "width": 320,
+   "lang": "en",
+   "path": "/admin",
+   "overflow": 0,
+   "text": "Yespiz Welcome back! Sign in to your Yespiz administration account. Email Enter a valid email address, for example name@example.com. Password Continue Forgot password?",
+   "clips": [],
+   "controls": [
+    [
+     "Email",
+     280,
+     40
+    ],
+    [
+     "Password",
+     280,
+     40
+    ],
+    [
+     "Show password",
+     36,
+     36
+    ],
+    [
+     "Continue",
+     280,
+     40
+    ],
+    [
+     "Forgot password?",
+     280,
+     21
+    ]
+   ]
+  },
+  {
+   "id": "business",
+   "width": 320,
+   "lang": "en",
+   "path": "/business",
+   "overflow": 0,
+   "text": "Yespiz Welcome back! Sign in to your Yespiz business account. Email Password Leave the password empty if you haven’t set one yet. Continue Forgot password?",
+   "clips": [],
+   "controls": [
+    [
+     "Email",
+     280,
+     40
+    ],
+    [
+     "Password",
+     280,
+     40
+    ],
+    [
+     "Show password",
+     36,
+     36
+    ],
+    [
+     "Continue",
+     280,
+     40
+    ],
+    [
+     "Forgot password?",
+     280,
+     21
+    ]
+   ]
+  },
+  {
+   "id": "business-invalid",
+   "width": 320,
+   "lang": "en",
+   "path": "/business",
+   "overflow": 0,
+   "text": "Yespiz Welcome back! Sign in to your Yespiz business account. Email Enter a valid email address, for example name@example.com. Password Leave the password empty if you haven’t set one yet. Continue Forgot password?",
+   "clips": [],
+   "controls": [
+    [
+     "Email",
+     280,
+     40
+    ],
+    [
+     "Password",
+     280,
+     40
+    ],
+    [
+     "Show password",
+     36,
+     36
+    ],
+    [
+     "Continue",
+     280,
+     40
+    ],
+    [
+     "Forgot password?",
+     280,
+     21
+    ]
+   ]
+  },
+  {
+   "id": "ride",
+   "width": 320,
+   "lang": "en",
+   "path": "/yesride",
+   "overflow": 0,
+   "text": "yesride Sign in to YesRide Enter your mobile number Use a password Send SMS code",
+   "clips": [],
+   "controls": [
+    [
+     "+43 664 1234567",
+     256,
+     48
+    ],
+    [
+     "Use a password",
+     94,
+     28
+    ],
+    [
+     "Send SMS code",
+     256,
+     48
+    ]
+   ]
+  },
+  {
+   "id": "ride-invalid",
+   "width": 320,
+   "lang": "en",
+   "path": "/yesride",
+   "overflow": 0,
+   "text": "yesride Sign in to YesRide Enter your mobile number This number is too short. Enter the full mobile number. Use a password Send SMS code",
+   "clips": [],
+   "controls": [
+    [
+     "+43 664 1234567",
+     256,
+     48
+    ],
+    [
+     "Use a password",
+     94,
+     28
+    ],
+    [
+     "Send SMS code",
+     256,
+     48
+    ]
+   ]
+  },
+  {
+   "id": "desktop",
+   "width": 1366,
+   "lang": "en",
+   "path": "/menu/",
+   "overflow": -15,
+   "text": "· Menu Sign in  What are you craving? All pizzas Spicy Vegetarian Promos % Popular picks See menu Loading… 0 items",
+   "clips": [
+    [
+     "Spicy",
+     122,
+     129
+    ],
+    [
+     "Promos\n%",
+     122,
+     137
+    ]
+   ],
+   "controls": [
+    [
+     "Sign in",
+     96,
+     44
+    ],
+    [
+     "Guest menu",
+     56,
+     56
+    ],
+    [
+     "Home",
+     56,
+     48
+    ],
+    [
+     "Menu",
+     56,
+     48
+    ],
+    [
+     "View basket · 0 items",
+     56,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "desktop-auth",
+   "width": 1366,
+   "lang": "en",
+   "path": "/auth/",
+   "overflow": 0,
+   "text": "Say Yes to Pizza A little fire, a little flour, a slice of joy at any hour. Continue with email Continue as guest",
+   "clips": [],
+   "controls": [
+    [
+     "Continue with email",
+     480,
+     51
+    ],
+    [
+     "Continue as guest",
+     160,
+     44
+    ]
+   ]
+  }
+ ],
+ "errors": []
+}

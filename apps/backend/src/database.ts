@@ -1,3 +1,4 @@
+import './neon.js';
 import { Injectable, ServiceUnavailableException } from '@nestjs/common';
 import { Pool } from 'pg';
 

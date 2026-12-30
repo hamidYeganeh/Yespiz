@@ -32,6 +32,8 @@
 .settings-action .button {flex:1;min-height:calc(14 * var(--spacing));border-radius:999px}
 .settings-form {flex:1;display:flex;flex-direction:column;gap:calc(4 * var(--spacing))}
 .settings-form label {display:grid;gap:var(--spacing);font-weight:600;font-size:.875rem}
+.dark .settings-form label:not(:has([aria-invalid="true"])) { color: #c0c0c0; }
+:is(.light, .default) .settings-form label:not(:has([aria-invalid="true"])) { color: #565656; }
 .address-book { grid-template-columns: minmax(0, 1fr); gap: 0; }
 .address-book li + li { border-top: 1px solid var(--separator); }
 .address-book .settings-card { padding: 1rem .5rem; overflow-wrap: anywhere; }

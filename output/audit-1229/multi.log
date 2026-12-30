@@ -1,0 +1,17 @@
+seed { restaurants: 3, branches: 3, couriers: 6, customers: 12 }
+(node:19656) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19656) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Asus/Documents/Projects/Yespiz/apps/application/src/features/auth/actions.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\Asus\Documents\Projects\Yespiz\apps\application\package.json.
+C:\Users\Asus\Documents\Projects\Yespiz\apps\application\src\features\auth\actions.ts:29
+      if(event)window.dispatchEvent(new CustomEvent("yespiz:experience",{detail:event}));
+               ^
+
+ReferenceError: window is not defined
+    at receive (C:\Users\Asus\Documents\Projects\Yespiz\apps\application\src\features\auth\actions.ts:29:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async interruptions (file:///C:/Users/Asus/Documents/Projects/Yespiz/apps/backend/scripts/multi-pilot.mjs:100:17)
+    at async file:///C:/Users/Asus/Documents/Projects/Yespiz/apps/backend/scripts/qa1229-pilot.mjs:724:3
+
+Node.js v24.18.0

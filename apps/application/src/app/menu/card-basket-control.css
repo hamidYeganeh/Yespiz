@@ -33,3 +33,6 @@
     from { opacity: .55; transform: scaleX(.86); }
   }
 }
+.card-basket-control, .card-basket-control button {
+  scroll-margin-bottom: calc(6rem + env(safe-area-inset-bottom));
+}

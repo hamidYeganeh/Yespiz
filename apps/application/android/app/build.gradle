@@ -10,7 +10,7 @@ android {
     namespace = "com.yespiz.application"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.yespiz.application.demo"
+        applicationId (System.getenv('NEXT_PUBLIC_YESPIZ_ANDROID_ID') ?: "com.yespiz.application.demo")
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode releaseVersionCode.toInteger()
@@ -45,6 +45,12 @@ tasks.matching { it.name == 'preReleaseBuild' }.configureEach {
         def missing = ['ANDROID_KEYSTORE_PATH', 'ANDROID_KEYSTORE_PASSWORD', 'ANDROID_KEY_ALIAS', 'ANDROID_KEY_PASSWORD'].findAll { !System.getenv(it) }
         if (missing) throw new GradleException("Missing release signing variables: ${missing.join(', ')}")
         if (!android.signingConfigs.release.storeFile.isFile()) throw new GradleException('ANDROID_KEYSTORE_PATH must point to a keystore file.')
+        def appId = System.getenv('NEXT_PUBLIC_YESPIZ_ANDROID_ID')
+        if (!appId || appId.endsWith('.demo')) throw new GradleException('Set NEXT_PUBLIC_YESPIZ_ANDROID_ID for release.')
+        def endpoint = System.getenv('NEXT_PUBLIC_YESPIZ_API_URL')
+        if (!(endpoint ==~ /https:\/\/[a-zA-Z0-9.-]+(:[0-9]+)?\/api\/v1/)) throw new GradleException('Release requires an HTTPS NEXT_PUBLIC_YESPIZ_API_URL ending in /api/v1.')
+        if (!fileTree('src/main/assets/public/_next/static').matching { include '**/*.js' }.any { it.getText('UTF-8').contains(endpoint) })
+            throw new GradleException('Rebuild and sync the customer app with the configured release API.')
     }
 }
 

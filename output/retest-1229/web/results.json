@@ -1,0 +1,2553 @@
+{
+ "rows": [
+  {
+   "id": "home1440",
+   "width": 1440,
+   "lang": "en",
+   "path": "/",
+   "overflow": -15,
+   "text": "Home Menu Special offers Help center Get the app Sign in Basket What are you craving? All pizzas Spicy Vegetarian Promos % Tonight’s pick Margherita Margherita Fresh basil · Mozzarella · Tomato sauce €19 Add to basket Popular picks See menu Margherita Fresh basil · Mozzarella · Tomato sauce €19.00 Menu Categories Beverages Classics & vegetables White pizzas Chicken & meat Seafood Dessert Menu for AT · AT AT · AT DE · DE Margherita Fresh basil · Mozzarella · Tomato sauce €19 Menu Special offers Help center Download for Android · Demo 1.9.6 (APK)",
+   "clips": [
+    [
+     "All pizzas",
+     212,
+     224
+    ],
+    [
+     "Spicy",
+     212,
+     216
+    ],
+    [
+     "Vegetarian",
+     212,
+     239
+    ],
+    [
+     "Promos\n%",
+     212,
+     234
+    ]
+   ],
+   "controls": [
+    [
+     "Yespiz",
+     108,
+     42
+    ],
+    [
+     "Home",
+     45,
+     42
+    ],
+    [
+     "Menu",
+     42,
+     42
+    ],
+    [
+     "Special offers",
+     102,
+     42
+    ],
+    [
+     "Help center",
+     86,
+     42
+    ],
+    [
+     "Download for Android (demo APK)",
+     108,
+     42
+    ],
+    [
+     "Favorites",
+     42,
+     42
+    ],
+    [
+     "Sign in",
+     84,
+     42
+    ],
+    [
+     "Guest menu",
+     42,
+     42
+    ],
+    [
+     "Basket",
+     112,
+     42
+    ],
+    [
+     "What are you craving?",
+     371,
+     52
+    ],
+    [
+     "Voice search",
+     44,
+     44
+    ],
+    [
+     "All pizzas",
+     212,
+     60
+    ],
+    [
+     "Spicy",
+     212,
+     60
+    ],
+    [
+     "Vegetarian",
+     212,
+     60
+    ],
+    [
+     "Promos\n%",
+     212,
+     60
+    ],
+    [
+     "Next featured pizza",
+     48,
+     48
+    ],
+    [
+     "Margherita",
+     1356,
+     416
+    ],
+    [
+     "Save dish · Margherita",
+     44,
+     44
+    ],
+    [
+     "Add Margherita to basket",
+     168,
+     50
+    ],
+    [
+     "See menu",
+     102,
+     44
+    ],
+    [
+     "Margherita\n\nFresh basil · Mozzarella · T",
+     437,
+     246
+    ],
+    [
+     "Add Margherita to basket",
+     46,
+     46
+    ],
+    [
+     "Yespiz",
+     82,
+     42
+    ],
+    [
+     "Menu",
+     39,
+     42
+    ],
+    [
+     "Special offers",
+     93,
+     42
+    ],
+    [
+     "Help center",
+     79,
+     42
+    ],
+    [
+     "Download for Android · Demo 1.9.6 (APK)",
+     302,
+     42
+    ]
+   ]
+  },
+  {
+   "id": "menu1440",
+   "width": 1440,
+   "lang": "en",
+   "path": "/menu/",
+   "overflow": -15,
+   "text": "Home Menu Special offers Help center Get the app Sign in Basket What are you craving?  All pizzas Spicy Vegetarian Promos % Tonight’s pick Margherita Margherita Fresh basil · Mozzarella · Tomato sauce €19 Add to basket Popular picks See menu Margherita Fresh basil · Mozzarella · Tomato sauce €19.00 Menu Categories Beverages Classics & vegetables White pizzas Chicken & meat Seafood Dessert Menu for AT · AT AT · AT DE · DE Margherita Fresh basil · Mozzarella · Tomato sauce €19 Menu Special offers Help center Download for Android · Demo 1.9.6 (APK)",
+   "clips": [
+    [
+     "All pizzas",
+     212,
+     224
+    ],
+    [
+     "Spicy",
+     212,
+     216
+    ],
+    [
+     "Vegetarian",
+     212,
+     239
+    ],
+    [
+     "Promos\n%",
+     212,
+     234
+    ]
+   ],
+   "controls": [
+    [
+     "Yespiz",
+     108,
+     42
+    ],
+    [
+     "Home",
+     45,
+     42
+    ],
+    [
+     "Menu",
+     42,
+     42
+    ],
+    [
+     "Special offers",
+     102,
+     42
+    ],
+    [
+     "Help center",
+     86,
+     42
+    ],
+    [
+     "Download for Android (demo APK)",
+     108,
+     42
+    ],
+    [
+     "Favorites",
+     42,
+     42
+    ],
+    [
+     "Sign in",
+     84,
+     42
+    ],
+    [
+     "Guest menu",
+     42,
+     42
+    ],
+    [
+     "Basket",
+     112,
+     42
+    ],
+    [
+     "What are you craving?",
+     377,
+     39
+    ],
+    [
+     "Filter",
+     38,
+     38
+    ],
+    [
+     "All pizzas",
+     212,
+     60
+    ],
+    [
+     "Spicy",
+     212,
+     60
+    ],
+    [
+     "Vegetarian",
+     212,
+     60
+    ],
+    [
+     "Promos\n%",
+     212,
+     60
+    ],
+    [
+     "Beverages",
+     221,
+     48
+    ],
+    [
+     "Classics & vegetables",
+     221,
+     48
+    ],
+    [
+     "White pizzas",
+     221,
+     48
+    ],
+    [
+     "Chicken & meat",
+     221,
+     48
+    ],
+    [
+     "Seafood",
+     221,
+     48
+    ],
+    [
+     "Dessert",
+     221,
+     48
+    ],
+    [
+     "Menu for",
+     996,
+     44
+    ],
+    [
+     "Margherita · €19",
+     254,
+     285
+    ],
+    [
+     "Add Margherita to basket",
+     44,
+     44
+    ],
+    [
+     "Save recommendation · Margherita",
+     44,
+     44
+    ],
+    [
+     "Yespiz",
+     82,
+     42
+    ],
+    [
+     "Menu",
+     39,
+     42
+    ],
+    [
+     "Special offers",
+     93,
+     42
+    ],
+    [
+     "Help center",
+     79,
+     42
+    ],
+    [
+     "Download for Android · Demo 1.9.6 (APK)",
+     302,
+     42
+    ]
+   ],
+   "labels": [
+    [
+     "All pizzas",
+     true
+    ],
+    [
+     "Spicy",
+     true
+    ],
+    [
+     "Vegetarian",
+     true
+    ],
+    [
+     "Promos",
+     true
+    ]
+   ]
+  },
+  {
+   "id": "dish1440",
+   "width": 1440,
+   "lang": "en",
+   "path": "/menu/2/",
+   "overflow": -15,
+   "text": "Home Menu Special offers Help center Get the app Sign in Basket 4 1 review Margherita Fresh basil · Mozzarella · Tomato sauce Customize Details For you On your pizza Reset Fresh basil +€0.50 per extra Regular Mozzarella +€1.50 per extra Regular Tomato sauce +€0.60 per extra Regular Extra toppings Neapolitan salami +€2.00 per extra 0 Fresh mushrooms +€1.20 per extra 0  0 1 2 3 4 5 6 7 8 9 0 0 1 2 3 4 5 6 7 8 9 0  Add to basket €19.00 Menu Special offers Help center Download for Android · Demo 1.9.6 (APK)",
+   "clips": [],
+   "controls": [
+    [
+     "Yespiz",
+     108,
+     42
+    ],
+    [
+     "Home",
+     45,
+     42
+    ],
+    [
+     "Menu",
+     42,
+     42
+    ],
+    [
+     "Special offers",
+     102,
+     42
+    ],
+    [
+     "Help center",
+     86,
+     42
+    ],
+    [
+     "Download for Android (demo APK)",
+     108,
+     42
+    ],
+    [
+     "Favorites",
+     42,
+     42
+    ],
+    [
+     "Sign in",
+     84,
+     42
+    ],
+    [
+     "Guest menu",
+     42,
+     42
+    ],
+    [
+     "Basket",
+     112,
+     42
+    ],
+    [
+     "Go back",
+     46,
+     46
+    ],
+    [
+     "4\n1 review",
+     130,
+     38
+    ],
+    [
+     "Save dish",
+     48,
+     48
+    ],
+    [
+     "Fresh basil · Mozzarella · Tomato sauce",
+     318,
+     24
+    ],
+    [
+     "Reset",
+     60,
+     44
+    ],
+    [
+     "Decrease quantity · Fresh basil",
+     42,
+     42
+    ],
+    [
+     "Increase quantity · Fresh basil",
+     42,
+     42
+    ],
+    [
+     "Decrease quantity · Mozzarella",
+     42,
+     42
+    ],
+    [
+     "Increase quantity · Mozzarella",
+     42,
+     42
+    ],
+    [
+     "Decrease quantity · Tomato sauce",
+     42,
+     42
+    ],
+    [
+     "Increase quantity · Tomato sauce",
+     42,
+     42
+    ],
+    [
+     "Decrease quantity · Neapolitan salami",
+     42,
+     42
+    ],
+    [
+     "Increase quantity · Neapolitan salami",
+     42,
+     42
+    ],
+    [
+     "Decrease quantity · Fresh mushrooms",
+     42,
+     42
+    ],
+    [
+     "Increase quantity · Fresh mushrooms",
+     42,
+     42
+    ],
+    [
+     "Decrease quantity",
+     44,
+     42
+    ],
+    [
+     "Increase quantity",
+     44,
+     42
+    ],
+    [
+     "Add to basket\n€19.00",
+     451,
+     56
+    ],
+    [
+     "Yespiz",
+     82,
+     42
+    ],
+    [
+     "Menu",
+     39,
+     42
+    ],
+    [
+     "Special offers",
+     93,
+     42
+    ],
+    [
+     "Help center",
+     79,
+     42
+    ],
+    [
+     "Download for Android · Demo 1.9.6 (APK)",
+     302,
+     42
+    ]
+   ]
+  },
+  {
+   "id": "profile1440",
+   "width": 1440,
+   "lang": "en",
+   "path": "/profile/",
+   "overflow": -15,
+   "text": "Home Menu Special offers Help center Get the app Sign in Basket Guest menu  Welcome to Yespiz Sign in to save your delivery details for next time. Sign in Favorites Special offers Preferences & support Language EN DE Help center Menu Special offers Help center Download for Android · Demo 1.9.6 (APK)",
+   "clips": [],
+   "controls": [
+    [
+     "Yespiz",
+     108,
+     42
+    ],
+    [
+     "Home",
+     45,
+     42
+    ],
+    [
+     "Menu",
+     42,
+     42
+    ],
+    [
+     "Special offers",
+     102,
+     42
+    ],
+    [
+     "Help center",
+     86,
+     42
+    ],
+    [
+     "Download for Android (demo APK)",
+     108,
+     42
+    ],
+    [
+     "Favorites",
+     42,
+     42
+    ],
+    [
+     "Sign in",
+     84,
+     42
+    ],
+    [
+     "Guest menu",
+     42,
+     42
+    ],
+    [
+     "Basket",
+     112,
+     42
+    ],
+    [
+     "Switch theme",
+     44,
+     44
+    ],
+    [
+     "Sign in",
+     124,
+     46
+    ],
+    [
+     "Favorites",
+     325,
+     234
+    ],
+    [
+     "Special offers",
+     325,
+     234
+    ],
+    [
+     "English",
+     46,
+     38
+    ],
+    [
+     "Deutsch",
+     46,
+     38
+    ],
+    [
+     "Help center",
+     1310,
+     60
+    ],
+    [
+     "Yespiz",
+     82,
+     42
+    ],
+    [
+     "Menu",
+     39,
+     42
+    ],
+    [
+     "Special offers",
+     93,
+     42
+    ],
+    [
+     "Help center",
+     79,
+     42
+    ],
+    [
+     "Download for Android · Demo 1.9.6 (APK)",
+     302,
+     42
+    ]
+   ]
+  },
+  {
+   "id": "help1440",
+   "width": 1440,
+   "lang": "en",
+   "path": "/profile/help/",
+   "overflow": -15,
+   "text": "Home Menu Special offers Help center Get the app Sign in Basket Guest menu Favorites Special offers Help center Help center Home Find an answer or contact customer service. FAQ Contact us FAQ What is Yespiz? Explore the pizza menu, read reviews and follow your order. How can I manage payment methods? How do I cancel an order? How do I delete my account? How do I exit the app? Animated icon by Lordicon.com Menu Special offers Help center Download for Android · Demo 1.9.6 (APK)",
+   "clips": [],
+   "controls": [
+    [
+     "Yespiz",
+     108,
+     42
+    ],
+    [
+     "Home",
+     45,
+     42
+    ],
+    [
+     "Menu",
+     42,
+     42
+    ],
+    [
+     "Special offers",
+     102,
+     42
+    ],
+    [
+     "Help center",
+     86,
+     42
+    ],
+    [
+     "Download for Android (demo APK)",
+     108,
+     42
+    ],
+    [
+     "Favorites",
+     42,
+     42
+    ],
+    [
+     "Sign in",
+     84,
+     42
+    ],
+    [
+     "Guest menu",
+     42,
+     42
+    ],
+    [
+     "Basket",
+     112,
+     42
+    ],
+    [
+     "Guest menu",
+     249,
+     60
+    ],
+    [
+     "Favorites",
+     249,
+     52
+    ],
+    [
+     "Special offers",
+     249,
+     52
+    ],
+    [
+     "Help center",
+     249,
+     52
+    ],
+    [
+     "Go back",
+     48,
+     48
+    ],
+    [
+     "Home",
+     38,
+     28
+    ],
+    [
+     "What is Yespiz?",
+     970,
+     52
+    ],
+    [
+     "How can I manage payment methods?",
+     970,
+     52
+    ],
+    [
+     "How do I cancel an order?",
+     970,
+     52
+    ],
+    [
+     "How do I delete my account?",
+     970,
+     52
+    ],
+    [
+     "How do I exit the app?",
+     970,
+     52
+    ],
+    [
+     "Animated icon by Lordicon.com",
+     994,
+     16
+    ],
+    [
+     "Yespiz",
+     82,
+     42
+    ],
+    [
+     "Menu",
+     39,
+     42
+    ],
+    [
+     "Special offers",
+     93,
+     42
+    ],
+    [
+     "Help center",
+     79,
+     42
+    ],
+    [
+     "Download for Android · Demo 1.9.6 (APK)",
+     302,
+     42
+    ]
+   ]
+  },
+  {
+   "id": "login1440",
+   "width": 1440,
+   "lang": "en",
+   "path": "/auth/",
+   "overflow": -15,
+   "text": "Home Menu Special offers Help center Get the app Basket Say Yes to Pizza A little fire, a little flour, a slice of joy at any hour. Welcome Sign in or create an account. Continue with email Continue as guest",
+   "clips": [],
+   "controls": [
+    [
+     "Yespiz",
+     108,
+     42
+    ],
+    [
+     "Home",
+     45,
+     42
+    ],
+    [
+     "Menu",
+     42,
+     42
+    ],
+    [
+     "Special offers",
+     102,
+     42
+    ],
+    [
+     "Help center",
+     86,
+     42
+    ],
+    [
+     "Download for Android (demo APK)",
+     108,
+     42
+    ],
+    [
+     "Favorites",
+     42,
+     42
+    ],
+    [
+     "Guest menu",
+     42,
+     42
+    ],
+    [
+     "Basket",
+     112,
+     42
+    ],
+    [
+     "Continue with email",
+     408,
+     58
+    ],
+    [
+     "Continue as guest",
+     195,
+     44
+    ]
+   ]
+  },
+  {
+   "id": "home768",
+   "width": 768,
+   "lang": "de-AT",
+   "path": "/",
+   "overflow": -15,
+   "text": "Start Speisekarte Angebote und Aktionen Hilfe Anmelden Warenkorb Worauf hast du Lust? Alle Pizzen Scharf Vegetarisch Aktionen % Tipp des Abends Margherita Margherita Frisches Basilikum · Mozzarella · Tomatensauce Preis € 19 Beliebte Pizzen Speisekarte Margherita Frisches Basilikum · Mozzarella · Tomatensauce € 19,00 Speisekarte Getränke Klassisch & Gemüse Weiße Pizzen Huhn & Fleisch Meeresfrüchte Dessert Speisekarte für AT · AT AT · AT DE · DE Margherita Frisches Basilikum · Mozzarella · Tomatensauce € 19 Speisekarte Angebote und Aktionen Hilfe Android-App laden · Demo 1.9.6 (APK)",
+   "clips": [
+    [
+     "Scharf",
+     169,
+     176
+    ],
+    [
+     "Aktionen\n%",
+     169,
+     184
+    ]
+   ],
+   "controls": [
+    [
+     "Yespiz",
+     90,
+     42
+    ],
+    [
+     "Start",
+     36,
+     42
+    ],
+    [
+     "Speisekarte",
+     87,
+     42
+    ],
+    [
+     "Angebote und Aktionen",
+     173,
+     42
+    ],
+    [
+     "Hilfe",
+     32,
+     42
+    ],
+    [
+     "Android-App laden (Demo APK)",
+     40,
+     42
+    ],
+    [
+     "Favoriten",
+     42,
+     42
+    ],
+    [
+     "Anmelden",
+     107,
+     42
+    ],
+    [
+     "Gastmenü",
+     42,
+     42
+    ],
+    [
+     "Warenkorb",
+     137,
+     42
+    ],
+    [
+     "Worauf hast du Lust?",
+     634,
+     48
+    ],
+    [
+     "Sprachsuche",
+     44,
+     44
+    ],
+    [
+     "Alle Pizzen",
+     169,
+     102
+    ],
+    [
+     "Scharf",
+     169,
+     102
+    ],
+    [
+     "Vegetarisch",
+     169,
+     102
+    ],
+    [
+     "Aktionen\n%",
+     169,
+     102
+    ],
+    [
+     "Nächste Pizza-Empfehlung",
+     44,
+     44
+    ],
+    [
+     "Margherita",
+     685,
+     338
+    ],
+    [
+     "Gericht speichern · Margherita",
+     44,
+     44
+    ],
+    [
+     "Margherita in den Warenkorb legen",
+     46,
+     46
+    ],
+    [
+     "Speisekarte",
+     95,
+     44
+    ],
+    [
+     "Margherita\n\nFrisches Basilikum · Mozzare",
+     346,
+     208
+    ],
+    [
+     "Margherita in den Warenkorb legen",
+     46,
+     46
+    ],
+    [
+     "Yespiz",
+     82,
+     42
+    ],
+    [
+     "Speisekarte",
+     82,
+     42
+    ],
+    [
+     "Angebote und Aktionen",
+     163,
+     42
+    ],
+    [
+     "Hilfe",
+     30,
+     42
+    ],
+    [
+     "Android-App laden · Demo 1.9.6 (APK)",
+     286,
+     42
+    ]
+   ]
+  },
+  {
+   "id": "menu768",
+   "width": 768,
+   "lang": "de-AT",
+   "path": "/menu/",
+   "overflow": -15,
+   "text": "Start Speisekarte Angebote und Aktionen Hilfe Anmelden Warenkorb Worauf hast du Lust?  Alle Pizzen Scharf Vegetarisch Aktionen % Tipp des Abends Margherita Margherita Frisches Basilikum · Mozzarella · Tomatensauce Preis € 19 Beliebte Pizzen Speisekarte Margherita Frisches Basilikum · Mozzarella · Tomatensauce € 19,00 Speisekarte Getränke Klassisch & Gemüse Weiße Pizzen Huhn & Fleisch Meeresfrüchte Dessert Speisekarte für AT · AT AT · AT DE · DE Margherita Frisches Basilikum · Mozzarella · Tomatensauce € 19 Speisekarte Angebote und Aktionen Hilfe Android-App laden · Demo 1.9.6 (APK)",
+   "clips": [
+    [
+     "Scharf",
+     169,
+     176
+    ],
+    [
+     "Aktionen\n%",
+     169,
+     184
+    ]
+   ],
+   "controls": [
+    [
+     "Yespiz",
+     90,
+     42
+    ],
+    [
+     "Start",
+     36,
+     42
+    ],
+    [
+     "Speisekarte",
+     87,
+     42
+    ],
+    [
+     "Angebote und Aktionen",
+     173,
+     42
+    ],
+    [
+     "Hilfe",
+     32,
+     42
+    ],
+    [
+     "Android-App laden (Demo APK)",
+     40,
+     42
+    ],
+    [
+     "Favoriten",
+     42,
+     42
+    ],
+    [
+     "Anmelden",
+     107,
+     42
+    ],
+    [
+     "Gastmenü",
+     42,
+     42
+    ],
+    [
+     "Warenkorb",
+     137,
+     42
+    ],
+    [
+     "Worauf hast du Lust?",
+     640,
+     39
+    ],
+    [
+     "Filter",
+     38,
+     38
+    ],
+    [
+     "Alle Pizzen",
+     169,
+     102
+    ],
+    [
+     "Scharf",
+     169,
+     102
+    ],
+    [
+     "Vegetarisch",
+     169,
+     102
+    ],
+    [
+     "Aktionen\n%",
+     169,
+     102
+    ],
+    [
+     "Getränke",
+     100,
+     42
+    ],
+    [
+     "Klassisch & Gemüse",
+     185,
+     42
+    ],
+    [
+     "Weiße Pizzen",
+     130,
+     42
+    ],
+    [
+     "Huhn & Fleisch",
+     142,
+     42
+    ],
+    [
+     "Meeresfrüchte",
+     142,
+     42
+    ],
+    [
+     "Dessert",
+     87,
+     42
+    ],
+    [
+     "Speisekarte für",
+     567,
+     44
+    ],
+    [
+     "Margherita · € 19",
+     225,
+     301
+    ],
+    [
+     "Margherita in den Warenkorb legen",
+     44,
+     44
+    ],
+    [
+     "Empfehlung speichern · Margherita",
+     44,
+     44
+    ],
+    [
+     "Yespiz",
+     82,
+     42
+    ],
+    [
+     "Speisekarte",
+     82,
+     42
+    ],
+    [
+     "Angebote und Aktionen",
+     163,
+     42
+    ],
+    [
+     "Hilfe",
+     30,
+     42
+    ],
+    [
+     "Android-App laden · Demo 1.9.6 (APK)",
+     286,
+     42
+    ]
+   ],
+   "labels": [
+    [
+     "Alle Pizzen",
+     true
+    ],
+    [
+     "Scharf",
+     true
+    ],
+    [
+     "Vegetarisch",
+     true
+    ],
+    [
+     "Aktionen",
+     true
+    ]
+   ]
+  },
+  {
+   "id": "dish768",
+   "width": 768,
+   "lang": "de-AT",
+   "path": "/menu/2/",
+   "overflow": -15,
+   "text": "Start Speisekarte Angebote und Aktionen Hilfe Anmelden Warenkorb 4 1 Bewertung Margherita Frisches Basilikum · Mozzarella · Tomatensauce Anpassen Details Für dich Auf deiner Pizza Zurücksetzen Frisches Basilikum +€ 0,50 pro Extra Normal Mozzarella +€ 1,50 pro Extra Normal Tomatensauce +€ 0,60 pro Extra Normal Zusatzbelag Neapolitanische Salami +€ 2,00 pro Extra 0 Frische Champignons +€ 1,20 pro Extra 0  0 1 2 3 4 5 6 7 8 9 0 0 1 2 3 4 5 6 7 8 9 0  In den Warenkorb € 19,00 Speisekarte Angebote und Aktionen Hilfe Android-App laden · Demo 1.9.6 (APK)",
+   "clips": [],
+   "controls": [
+    [
+     "Yespiz",
+     90,
+     42
+    ],
+    [
+     "Start",
+     36,
+     42
+    ],
+    [
+     "Speisekarte",
+     87,
+     42
+    ],
+    [
+     "Angebote und Aktionen",
+     173,
+     42
+    ],
+    [
+     "Hilfe",
+     32,
+     42
+    ],
+    [
+     "Android-App laden (Demo APK)",
+     40,
+     42
+    ],
+    [
+     "Favoriten",
+     42,
+     42
+    ],
+    [
+     "Anmelden",
+     107,
+     42
+    ],
+    [
+     "Gastmenü",
+     42,
+     42
+    ],
+    [
+     "Warenkorb",
+     137,
+     42
+    ],
+    [
+     "Zurück",
+     46,
+     46
+    ],
+    [
+     "4\n1 Bewertung",
+     163,
+     38
+    ],
+    [
+     "Gericht speichern",
+     48,
+     48
+    ],
+    [
+     "Frisches Basilikum · Mozzarella · Tomate",
+     388,
+     24
+    ],
+    [
+     "Zurücksetzen",
+     123,
+     44
+    ],
+    [
+     "Menge verringern · Frisches Basilikum",
+     42,
+     42
+    ],
+    [
+     "Menge erhöhen · Frisches Basilikum",
+     42,
+     42
+    ],
+    [
+     "Menge verringern · Mozzarella",
+     42,
+     42
+    ],
+    [
+     "Menge erhöhen · Mozzarella",
+     42,
+     42
+    ],
+    [
+     "Menge verringern · Tomatensauce",
+     42,
+     42
+    ],
+    [
+     "Menge erhöhen · Tomatensauce",
+     42,
+     42
+    ],
+    [
+     "Menge verringern · Neapolitanische Salami",
+     42,
+     42
+    ],
+    [
+     "Menge erhöhen · Neapolitanische Salami",
+     42,
+     42
+    ],
+    [
+     "Menge verringern · Frische Champignons",
+     42,
+     42
+    ],
+    [
+     "Menge erhöhen · Frische Champignons",
+     42,
+     42
+    ],
+    [
+     "Menge verringern",
+     44,
+     42
+    ],
+    [
+     "Menge erhöhen",
+     44,
+     42
+    ],
+    [
+     "In den Warenkorb\n€ 19,00",
+     550,
+     56
+    ],
+    [
+     "Yespiz",
+     82,
+     42
+    ],
+    [
+     "Speisekarte",
+     82,
+     42
+    ],
+    [
+     "Angebote und Aktionen",
+     163,
+     42
+    ],
+    [
+     "Hilfe",
+     30,
+     42
+    ],
+    [
+     "Android-App laden · Demo 1.9.6 (APK)",
+     286,
+     42
+    ]
+   ]
+  },
+  {
+   "id": "profile768",
+   "width": 768,
+   "lang": "de-AT",
+   "path": "/profile/",
+   "overflow": -15,
+   "text": "Start Speisekarte Angebote und Aktionen Hilfe Anmelden Warenkorb Gastmenü  Willkommen bei Yespiz Melde dich an, um deine Lieferdaten zu speichern. Anmelden Favoriten Angebote und Aktionen Einstellungen und Hilfe Sprache EN DE Hilfe Speisekarte Angebote und Aktionen Hilfe Android-App laden · Demo 1.9.6 (APK)",
+   "clips": [],
+   "controls": [
+    [
+     "Yespiz",
+     90,
+     42
+    ],
+    [
+     "Start",
+     36,
+     42
+    ],
+    [
+     "Speisekarte",
+     87,
+     42
+    ],
+    [
+     "Angebote und Aktionen",
+     173,
+     42
+    ],
+    [
+     "Hilfe",
+     32,
+     42
+    ],
+    [
+     "Android-App laden (Demo APK)",
+     40,
+     42
+    ],
+    [
+     "Favoriten",
+     42,
+     42
+    ],
+    [
+     "Anmelden",
+     107,
+     42
+    ],
+    [
+     "Gastmenü",
+     42,
+     42
+    ],
+    [
+     "Warenkorb",
+     137,
+     42
+    ],
+    [
+     "Darstellung wechseln",
+     44,
+     44
+    ],
+    [
+     "Anmelden",
+     153,
+     46
+    ],
+    [
+     "Favoriten",
+     347,
+     95
+    ],
+    [
+     "Angebote und Aktionen",
+     347,
+     95
+    ],
+    [
+     "English",
+     46,
+     38
+    ],
+    [
+     "Deutsch",
+     46,
+     38
+    ],
+    [
+     "Hilfe",
+     704,
+     60
+    ],
+    [
+     "Yespiz",
+     82,
+     42
+    ],
+    [
+     "Speisekarte",
+     82,
+     42
+    ],
+    [
+     "Angebote und Aktionen",
+     163,
+     42
+    ],
+    [
+     "Hilfe",
+     30,
+     42
+    ],
+    [
+     "Android-App laden · Demo 1.9.6 (APK)",
+     286,
+     42
+    ]
+   ]
+  },
+  {
+   "id": "help768",
+   "width": 768,
+   "lang": "de-AT",
+   "path": "/profile/help/",
+   "overflow": -15,
+   "text": "Start Speisekarte Angebote und Aktionen Hilfe Anmelden Warenkorb Hilfe Start Finde Antworten oder kontaktiere den Kundenservice. Häufige Fragen Kontakt Häufige Fragen Was ist Yespiz? Entdecke Pizzen, lies Bewertungen und verfolge deine Bestellung. Wie verwalte ich meine Zahlungsarten? Wie storniere ich eine Bestellung? Wie lösche ich mein Konto? Wie beende ich die App? Animiertes Symbol von Lordicon.com Speisekarte Angebote und Aktionen Hilfe Android-App laden · Demo 1.9.6 (APK)",
+   "clips": [],
+   "controls": [
+    [
+     "Yespiz",
+     90,
+     42
+    ],
+    [
+     "Start",
+     36,
+     42
+    ],
+    [
+     "Speisekarte",
+     87,
+     42
+    ],
+    [
+     "Angebote und Aktionen",
+     173,
+     42
+    ],
+    [
+     "Hilfe",
+     32,
+     42
+    ],
+    [
+     "Android-App laden (Demo APK)",
+     40,
+     42
+    ],
+    [
+     "Favoriten",
+     42,
+     42
+    ],
+    [
+     "Anmelden",
+     107,
+     42
+    ],
+    [
+     "Gastmenü",
+     42,
+     42
+    ],
+    [
+     "Warenkorb",
+     137,
+     42
+    ],
+    [
+     "Zurück",
+     48,
+     48
+    ],
+    [
+     "Start",
+     31,
+     28
+    ],
+    [
+     "Was ist Yespiz?",
+     648,
+     52
+    ],
+    [
+     "Wie verwalte ich meine Zahlungsarten?",
+     648,
+     52
+    ],
+    [
+     "Wie storniere ich eine Bestellung?",
+     648,
+     52
+    ],
+    [
+     "Wie lösche ich mein Konto?",
+     648,
+     52
+    ],
+    [
+     "Wie beende ich die App?",
+     648,
+     52
+    ],
+    [
+     "Animiertes Symbol von Lordicon.com",
+     672,
+     16
+    ],
+    [
+     "Yespiz",
+     82,
+     42
+    ],
+    [
+     "Speisekarte",
+     82,
+     42
+    ],
+    [
+     "Angebote und Aktionen",
+     163,
+     42
+    ],
+    [
+     "Hilfe",
+     30,
+     42
+    ],
+    [
+     "Android-App laden · Demo 1.9.6 (APK)",
+     286,
+     42
+    ]
+   ]
+  },
+  {
+   "id": "login768",
+   "width": 768,
+   "lang": "de-AT",
+   "path": "/auth/",
+   "overflow": -15,
+   "text": "Start Speisekarte Angebote und Aktionen Hilfe Warenkorb Say Yes to Pizza Ein Hauch von Mehl, ein Funke Glut, ein Stück Pizza tut so gut. Willkommen Melde dich an oder erstelle ein Konto. Mit E-Mail fortfahren Als Gast fortfahren",
+   "clips": [],
+   "controls": [
+    [
+     "Yespiz",
+     90,
+     42
+    ],
+    [
+     "Start",
+     36,
+     42
+    ],
+    [
+     "Speisekarte",
+     87,
+     42
+    ],
+    [
+     "Angebote und Aktionen",
+     173,
+     42
+    ],
+    [
+     "Hilfe",
+     32,
+     42
+    ],
+    [
+     "Android-App laden (Demo APK)",
+     40,
+     42
+    ],
+    [
+     "Favoriten",
+     42,
+     42
+    ],
+    [
+     "Gastmenü",
+     42,
+     42
+    ],
+    [
+     "Warenkorb",
+     137,
+     42
+    ],
+    [
+     "Mit E-Mail fortfahren",
+     277,
+     58
+    ],
+    [
+     "Als Gast fortfahren",
+     199,
+     44
+    ]
+   ]
+  },
+  {
+   "id": "home360",
+   "width": 360,
+   "lang": "de-AT",
+   "path": "/",
+   "overflow": 0,
+   "text": "Start Speisekarte Angebote und Aktionen Hilfe Anmelden Worauf hast du Lust? Alle Pizzen Scharf Vegetarisch Aktionen % Tipp des Abends Margherita Margherita Frisches Basilikum · Mozzarella · Tomatensauce Preis € 19 Beliebte Pizzen Speisekarte Margherita Frisches Basilikum · Mozzarella · Tomatensauce € 19,00 Speisekarte Getränke Klassisch & Gemüse Weiße Pizzen Huhn & Fleisch Meeresfrüchte Dessert Speisekarte für AT · AT AT · AT DE · DE Margherita Frisches Basilikum · Mozzarella · Tomatensauce € 19 Speisekarte Angebote und Aktionen Hilfe Android-App laden · Demo 1.9.6 (APK)",
+   "clips": [
+    [
+     "Scharf",
+     79,
+     84
+    ],
+    [
+     "Aktionen\n%",
+     79,
+     90
+    ]
+   ],
+   "controls": [
+    [
+     "Yespiz",
+     74,
+     42
+    ],
+    [
+     "Start",
+     28,
+     42
+    ],
+    [
+     "Speisekarte",
+     69,
+     42
+    ],
+    [
+     "Angebote und Aktionen",
+     138,
+     42
+    ],
+    [
+     "Hilfe",
+     26,
+     42
+    ],
+    [
+     "Android-App laden (Demo APK)",
+     40,
+     42
+    ],
+    [
+     "Anmelden",
+     88,
+     42
+    ],
+    [
+     "Gastmenü",
+     42,
+     42
+    ],
+    [
+     "Warenkorb",
+     36,
+     42
+    ],
+    [
+     "Worauf hast du Lust?",
+     263,
+     48
+    ],
+    [
+     "Sprachsuche",
+     44,
+     44
+    ],
+    [
+     "Alle Pizzen",
+     79,
+     82
+    ],
+    [
+     "Scharf",
+     79,
+     82
+    ],
+    [
+     "Vegetarisch",
+     79,
+     82
+    ],
+    [
+     "Aktionen\n%",
+     79,
+     82
+    ],
+    [
+     "Nächste Pizza-Empfehlung",
+     44,
+     44
+    ],
+    [
+     "Margherita",
+     314,
+     227
+    ],
+    [
+     "Gericht speichern · Margherita",
+     44,
+     44
+    ],
+    [
+     "Margherita in den Warenkorb legen",
+     46,
+     46
+    ],
+    [
+     "Speisekarte",
+     95,
+     44
+    ],
+    [
+     "Margherita\n\nFrisches Basilikum · Mozzare",
+     336,
+     172
+    ],
+    [
+     "Margherita in den Warenkorb legen",
+     46,
+     46
+    ],
+    [
+     "Yespiz",
+     82,
+     42
+    ],
+    [
+     "Speisekarte",
+     82,
+     42
+    ],
+    [
+     "Angebote und Aktionen",
+     163,
+     42
+    ],
+    [
+     "Hilfe",
+     30,
+     42
+    ],
+    [
+     "Android-App laden · Demo 1.9.6 (APK)",
+     286,
+     42
+    ]
+   ]
+  },
+  {
+   "id": "menu360",
+   "width": 360,
+   "lang": "de-AT",
+   "path": "/menu/",
+   "overflow": 0,
+   "text": "Start Speisekarte Angebote und Aktionen Hilfe Anmelden Worauf hast du Lust?  Alle Pizzen Scharf Vegetarisch Aktionen % Tipp des Abends Margherita Margherita Frisches Basilikum · Mozzarella · Tomatensauce Preis € 19 Beliebte Pizzen Speisekarte Margherita Frisches Basilikum · Mozzarella · Tomatensauce € 19,00 Speisekarte Getränke Klassisch & Gemüse Weiße Pizzen Huhn & Fleisch Meeresfrüchte Dessert Speisekarte für AT · AT AT · AT DE · DE Margherita Frisches Basilikum · Mozzarella · Tomatensauce € 19 Speisekarte Angebote und Aktionen Hilfe Android-App laden · Demo 1.9.6 (APK)",
+   "clips": [
+    [
+     "Scharf",
+     79,
+     84
+    ],
+    [
+     "Aktionen\n%",
+     79,
+     90
+    ]
+   ],
+   "controls": [
+    [
+     "Yespiz",
+     74,
+     42
+    ],
+    [
+     "Start",
+     28,
+     42
+    ],
+    [
+     "Speisekarte",
+     69,
+     42
+    ],
+    [
+     "Angebote und Aktionen",
+     138,
+     42
+    ],
+    [
+     "Hilfe",
+     26,
+     42
+    ],
+    [
+     "Android-App laden (Demo APK)",
+     40,
+     42
+    ],
+    [
+     "Anmelden",
+     88,
+     42
+    ],
+    [
+     "Gastmenü",
+     42,
+     42
+    ],
+    [
+     "Warenkorb",
+     36,
+     42
+    ],
+    [
+     "Worauf hast du Lust?",
+     269,
+     39
+    ],
+    [
+     "Filter",
+     38,
+     38
+    ],
+    [
+     "Alle Pizzen",
+     79,
+     82
+    ],
+    [
+     "Scharf",
+     79,
+     82
+    ],
+    [
+     "Vegetarisch",
+     79,
+     82
+    ],
+    [
+     "Aktionen\n%",
+     79,
+     82
+    ],
+    [
+     "Getränke",
+     100,
+     42
+    ],
+    [
+     "Klassisch & Gemüse",
+     185,
+     42
+    ],
+    [
+     "Weiße Pizzen",
+     130,
+     42
+    ],
+    [
+     "Huhn & Fleisch",
+     142,
+     42
+    ],
+    [
+     "Meeresfrüchte",
+     142,
+     42
+    ],
+    [
+     "Dessert",
+     87,
+     42
+    ],
+    [
+     "Speisekarte für",
+     196,
+     44
+    ],
+    [
+     "Margherita · € 19",
+     164,
+     225
+    ],
+    [
+     "Margherita in den Warenkorb legen",
+     44,
+     44
+    ],
+    [
+     "Empfehlung speichern · Margherita",
+     44,
+     44
+    ],
+    [
+     "Yespiz",
+     82,
+     42
+    ],
+    [
+     "Speisekarte",
+     82,
+     42
+    ],
+    [
+     "Angebote und Aktionen",
+     163,
+     42
+    ],
+    [
+     "Hilfe",
+     30,
+     42
+    ],
+    [
+     "Android-App laden · Demo 1.9.6 (APK)",
+     286,
+     42
+    ]
+   ],
+   "labels": [
+    [
+     "Alle Pizzen",
+     true
+    ],
+    [
+     "Scharf",
+     true
+    ],
+    [
+     "Vegetarisch",
+     true
+    ],
+    [
+     "Aktionen",
+     true
+    ]
+   ]
+  },
+  {
+   "id": "dish360",
+   "width": 360,
+   "lang": "de-AT",
+   "path": "/menu/2/",
+   "overflow": 0,
+   "text": "Start Speisekarte Angebote und Aktionen Hilfe Anmelden 4 1 Bewertung Margherita Frisches Basilikum · Mozzarella · Tomatensauce Anpassen Details Für dich Auf deiner Pizza Zurücksetzen Frisches Basilikum +€ 0,50 pro Extra Normal Mozzarella +€ 1,50 pro Extra Normal Tomatensauce +€ 0,60 pro Extra Normal Zusatzbelag Neapolitanische Salami +€ 2,00 pro Extra 0 Frische Champignons +€ 1,20 pro Extra 0  0 1 2 3 4 5 6 7 8 9 0 0 1 2 3 4 5 6 7 8 9 0  In den Warenkorb € 19,00 Speisekarte Angebote und Aktionen Hilfe Android-App laden · Demo 1.9.6 (APK)",
+   "clips": [],
+   "controls": [
+    [
+     "Yespiz",
+     74,
+     42
+    ],
+    [
+     "Start",
+     28,
+     42
+    ],
+    [
+     "Speisekarte",
+     69,
+     42
+    ],
+    [
+     "Angebote und Aktionen",
+     138,
+     42
+    ],
+    [
+     "Hilfe",
+     26,
+     42
+    ],
+    [
+     "Android-App laden (Demo APK)",
+     40,
+     42
+    ],
+    [
+     "Anmelden",
+     88,
+     42
+    ],
+    [
+     "Gastmenü",
+     42,
+     42
+    ],
+    [
+     "Warenkorb",
+     36,
+     42
+    ],
+    [
+     "Zurück",
+     46,
+     46
+    ],
+    [
+     "4\n1 Bewertung",
+     171,
+     38
+    ],
+    [
+     "Gericht speichern",
+     48,
+     48
+    ],
+    [
+     "Frisches Basilikum · Mozzarella · Tomate",
+     312,
+     45
+    ],
+    [
+     "Zurücksetzen",
+     127,
+     44
+    ],
+    [
+     "Menge verringern · Frisches Basilikum",
+     36,
+     42
+    ],
+    [
+     "Menge erhöhen · Frisches Basilikum",
+     36,
+     42
+    ],
+    [
+     "Menge verringern · Mozzarella",
+     36,
+     42
+    ],
+    [
+     "Menge erhöhen · Mozzarella",
+     36,
+     42
+    ],
+    [
+     "Menge verringern · Tomatensauce",
+     36,
+     42
+    ],
+    [
+     "Menge erhöhen · Tomatensauce",
+     36,
+     42
+    ],
+    [
+     "Menge verringern · Neapolitanische Salami",
+     36,
+     42
+    ],
+    [
+     "Menge erhöhen · Neapolitanische Salami",
+     36,
+     42
+    ],
+    [
+     "Menge verringern · Frische Champignons",
+     36,
+     42
+    ],
+    [
+     "Menge erhöhen · Frische Champignons",
+     36,
+     42
+    ],
+    [
+     "Menge verringern",
+     38,
+     42
+    ],
+    [
+     "Menge erhöhen",
+     38,
+     42
+    ],
+    [
+     "In den Warenkorb\n€ 19,00",
+     227,
+     56
+    ],
+    [
+     "Yespiz",
+     82,
+     42
+    ],
+    [
+     "Speisekarte",
+     82,
+     42
+    ],
+    [
+     "Angebote und Aktionen",
+     163,
+     42
+    ],
+    [
+     "Hilfe",
+     30,
+     42
+    ],
+    [
+     "Android-App laden · Demo 1.9.6 (APK)",
+     286,
+     42
+    ]
+   ]
+  },
+  {
+   "id": "profile360",
+   "width": 360,
+   "lang": "de-AT",
+   "path": "/profile/",
+   "overflow": 0,
+   "text": "Start Speisekarte Angebote und Aktionen Hilfe Anmelden Gastmenü  Willkommen bei Yespiz Melde dich an, um deine Lieferdaten zu speichern. Anmelden Favoriten Angebote und Aktionen Einstellungen und Hilfe Sprache EN DE Hilfe Speisekarte Angebote und Aktionen Hilfe Android-App laden · Demo 1.9.6 (APK)",
+   "clips": [],
+   "controls": [
+    [
+     "Yespiz",
+     74,
+     42
+    ],
+    [
+     "Start",
+     28,
+     42
+    ],
+    [
+     "Speisekarte",
+     69,
+     42
+    ],
+    [
+     "Angebote und Aktionen",
+     138,
+     42
+    ],
+    [
+     "Hilfe",
+     26,
+     42
+    ],
+    [
+     "Android-App laden (Demo APK)",
+     40,
+     42
+    ],
+    [
+     "Anmelden",
+     88,
+     42
+    ],
+    [
+     "Gastmenü",
+     42,
+     42
+    ],
+    [
+     "Warenkorb",
+     36,
+     42
+    ],
+    [
+     "Darstellung wechseln",
+     44,
+     44
+    ],
+    [
+     "Anmelden",
+     153,
+     46
+    ],
+    [
+     "Favoriten",
+     159,
+     100
+    ],
+    [
+     "Angebote und Aktionen",
+     159,
+     100
+    ],
+    [
+     "English",
+     46,
+     38
+    ],
+    [
+     "Deutsch",
+     46,
+     38
+    ],
+    [
+     "Hilfe",
+     328,
+     60
+    ],
+    [
+     "Yespiz",
+     82,
+     42
+    ],
+    [
+     "Speisekarte",
+     82,
+     42
+    ],
+    [
+     "Angebote und Aktionen",
+     163,
+     42
+    ],
+    [
+     "Hilfe",
+     30,
+     42
+    ],
+    [
+     "Android-App laden · Demo 1.9.6 (APK)",
+     286,
+     42
+    ]
+   ]
+  },
+  {
+   "id": "help360",
+   "width": 360,
+   "lang": "de-AT",
+   "path": "/profile/help/",
+   "overflow": 0,
+   "text": "Start Speisekarte Angebote und Aktionen Hilfe Anmelden Hilfe Start Finde Antworten oder kontaktiere den Kundenservice. Häufige Fragen Kontakt Häufige Fragen Was ist Yespiz? Entdecke Pizzen, lies Bewertungen und verfolge deine Bestellung. Wie verwalte ich meine Zahlungsarten? Wie storniere ich eine Bestellung? Wie lösche ich mein Konto? Wie beende ich die App? Animiertes Symbol von Lordicon.com Speisekarte Angebote und Aktionen Hilfe Android-App laden · Demo 1.9.6 (APK)",
+   "clips": [],
+   "controls": [
+    [
+     "Yespiz",
+     74,
+     42
+    ],
+    [
+     "Start",
+     28,
+     42
+    ],
+    [
+     "Speisekarte",
+     69,
+     42
+    ],
+    [
+     "Angebote und Aktionen",
+     138,
+     42
+    ],
+    [
+     "Hilfe",
+     26,
+     42
+    ],
+    [
+     "Android-App laden (Demo APK)",
+     40,
+     42
+    ],
+    [
+     "Anmelden",
+     88,
+     42
+    ],
+    [
+     "Gastmenü",
+     42,
+     42
+    ],
+    [
+     "Warenkorb",
+     36,
+     42
+    ],
+    [
+     "Zurück",
+     48,
+     48
+    ],
+    [
+     "Start",
+     31,
+     28
+    ],
+    [
+     "Was ist Yespiz?",
+     296,
+     52
+    ],
+    [
+     "Wie verwalte ich meine Zahlungsarten?",
+     296,
+     72
+    ],
+    [
+     "Wie storniere ich eine Bestellung?",
+     296,
+     52
+    ],
+    [
+     "Wie lösche ich mein Konto?",
+     296,
+     52
+    ],
+    [
+     "Wie beende ich die App?",
+     296,
+     52
+    ],
+    [
+     "Animiertes Symbol von Lordicon.com",
+     320,
+     16
+    ],
+    [
+     "Yespiz",
+     82,
+     42
+    ],
+    [
+     "Speisekarte",
+     82,
+     42
+    ],
+    [
+     "Angebote und Aktionen",
+     163,
+     42
+    ],
+    [
+     "Hilfe",
+     30,
+     42
+    ],
+    [
+     "Android-App laden · Demo 1.9.6 (APK)",
+     286,
+     42
+    ]
+   ]
+  },
+  {
+   "id": "login360",
+   "width": 360,
+   "lang": "de-AT",
+   "path": "/auth/",
+   "overflow": 0,
+   "text": "Start Speisekarte Angebote und Aktionen Hilfe Say Yes to Pizza Ein Hauch von Mehl, ein Funke Glut, ein Stück Pizza tut so gut. Mit E-Mail fortfahren Als Gast fortfahren",
+   "clips": [],
+   "controls": [
+    [
+     "Yespiz",
+     74,
+     42
+    ],
+    [
+     "Start",
+     28,
+     42
+    ],
+    [
+     "Speisekarte",
+     69,
+     42
+    ],
+    [
+     "Angebote und Aktionen",
+     138,
+     42
+    ],
+    [
+     "Hilfe",
+     26,
+     42
+    ],
+    [
+     "Android-App laden (Demo APK)",
+     40,
+     42
+    ],
+    [
+     "Gastmenü",
+     42,
+     42
+    ],
+    [
+     "Warenkorb",
+     36,
+     42
+    ],
+    [
+     "Mit E-Mail fortfahren",
+     318,
+     51
+    ],
+    [
+     "Als Gast fortfahren",
+     162,
+     44
+    ]
+   ]
+  }
+ ],
+ "errors": []
+}

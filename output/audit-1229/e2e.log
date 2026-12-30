@@ -1,0 +1,184 @@
+npm notice run backend@0.0.1 test:e2e
+npm notice run vitest run --config ./vitest.config.e2e.ts
+
+ RUN  v5.1.2 C:/Users/Asus/Documents/Projects/Yespiz/apps/backend
+
+stderr | test/catalog.e2e-spec.ts > imports UI menu once and publishes only separately reviewed items
+503 http://127.0.0.1:12239/api/v1/admin/finance?day=2026-12-29
+ ❯ test/catalog.e2e-spec.ts (1 test | 1 failed) 159045ms
+   × imports UI menu once and publishes only separately reviewed items 159041ms
+
+stderr | test/catalog.e2e-spec.ts > imports UI menu once and publishes only separately reviewed items
+http://127.0.0.1:12239/admin Yespiz
+DASHBOARD
+Overview
+User journeys
+Announcements
+MANAGEMENT TOOLS
+Performance
+Cases & tasks
+Courier accounts
+MANAGEMENT
+Access
+Markets
+Restaurants
+Menu
+ORDERS
+Operations
+Delivery
+Support
+BILLING
+Payments
+Finance
+A
+Market settings
+Countries
+Cities
+Zones
+Refresh
+ACTIVE · v1
+AT
+Impact and versions
+
+15682132-8b71-48f9-9795-22700c3760bb
+
+Reason
+pause
+ACTIVE · v1
+DE
+Impact and versions
+
+11017de5-dc5f-4cb4-8908-7b4e29ff588e
+
+Reason
+pause
+New countr
+
+stderr | test/catalog.e2e-spec.ts > imports UI menu once and publishes only separately reviewed items
+http://127.0.0.1:12239/menu/ · Menu
+Sign in
+What are you craving?
+
+All pizzas
+Spicy
+Vegetarian
+Promos
+%
+Popular picks
+See menu
+Menu
+Beverages
+Classics & vegetables
+White pizzas
+Chicken & meat
+Seafood
+Dessert
+Menu for
+Choose city
+ 
+AT · AT
+DE · DE
+0 items
+AT · AT
+DE · DE
+
+stderr | test/catalog.e2e-spec.ts > imports UI menu once and publishes only separately reviewed items
+http://127.0.0.1:12239/yesride Pickup
+© OpenStreetMap
+Map unavailable · Retry
+Directions
+39:23
+Time left
+Deliver to customer
+Demo · #8094E09A · Due 12:07 PM
+Refresh trips
+Kitchen West
+Street 10
+Private test address
+Ring once
+Customer PIN
+Confirm delivery
+Arrived at destination
+
+Share your approximate position with this customer only while delivering. Updates expire after 45 seconds.
+
+Share position
+Sharing paused while the app is hidden.
+Report delivery issue
+Trip details
+
+stderr | test/catalog.e2e-spec.ts > imports UI menu once and publishes only separately reviewed items
+http://127.0.0.1:12239/business Yespiz
+MANAGEMENT TOOLS
+Performance
+Cases & tasks
+Courier accounts
+BUSINESS
+Kitchen queue
+Restaurants
+Finance
+A
+My restaurants
+Orders awaiting acceptance
+
+No open offers
+
+Kitchen queue · 0
+All kitchens
+ 
+All kitchens
+Kitchen West
+Refresh queue
+
+New tickets · Kitchen West #8094E09A Dismiss
+
+No open tickets.
+
+Restaurant list · 1
+Refresh
+
+Saved · Test Kitchen · a923ae44-b937-4fdf-91d8-30cd848da4f1
+
+PENDING · v2
+Test Kitchen
+
+2 ovens · 4 + 6 = 10
+
+St
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/catalog.e2e-spec.ts > imports UI menu once and publishes only separately reviewed items
+TimeoutError: locator.click: Timeout 8000ms exceeded.
+Call log:
+  - waiting for locator('[role=option][data-option="28ab0431-a89c-4b07-b163-7a24beb28dd2"]')
+    - locator resolved to <div data-rac="" role="option" tabindex="-1" aria-selected="false" data-slot="list-box-item" data-selection-mode="single" data-react-aria-pressable="true" class="list-box-item list-box-item--default" data-collection="react-aria2358055112-_r_17_" data-key="28ab0431-a89c-4b07-b163-7a24beb28dd2" data-option="28ab0431-a89c-4b07-b163-7a24beb28dd2" id="react-aria2358055112-_r_t_-option-28ab0431-a89c-4b07-b163-7a24beb28dd2">…</div>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+ ❯ choose browser-test/markets.mjs:10:75
+      8|   const trigger = scope.locator('[data-choice="' + label + '"]');
+      9|   await trigger.click({timeout:8000});
+     10|   await trigger.page().locator('[role=option][data-option="' + id + '"…
+       |                                                                           ^
+     11| }
+     12|
+ ❯ verifyMarkets browser-test/markets.mjs:458:9
+ ❯ test/catalog.e2e-spec.ts:331:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 5 passed (6)
+   Start at  11:25:40
+   Duration  166.19s (tests 90%, import 9%, transform 1%)
+
+npm error Lifecycle script `test:e2e` failed with error:
+npm error code 1
+npm error path C:\Users\Asus\Documents\Projects\Yespiz\apps\backend
+npm error workspace backend@0.0.1
+npm error location C:\Users\Asus\Documents\Projects\Yespiz\apps\backend
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c vitest run --config ./vitest.config.e2e.ts

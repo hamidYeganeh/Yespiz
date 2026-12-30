@@ -1,0 +1,81 @@
+npm warn config ignoring workspace config at C:\Users\Asus\Documents\Projects\Yespiz\apps\application/.npmrc
+npm notice run yespiz_application@0.1.0 build:web
+npm notice run node scripts/website.mjs build
+▲ Next.js 16.4.6 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 207ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 9.2min
+  Running TypeScript ...
+  Finished TypeScript in 19.1s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/127) ...
+  Generating static pages using 7 workers (31/127) 
+  Generating static pages using 7 workers (63/127) 
+  Generating static pages using 7 workers (95/127) 
+✓ Generating static pages using 7 workers (127/127) in 10.3s
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /admin
+├ ○ /auth
+├ ○ /auth/forgot-password
+├ ○ /auth/methods
+├ ○ /auth/set-password
+├ ○ /auth/sign-in
+├ ○ /auth/sign-up
+├ ○ /basket
+├ ○ /delivery-preview
+├ ○ /dispatch-preview
+├ ○ /launch
+├ ○ /menu
+├   /menu/[id]
+│ ├ ● /menu/2
+│ ├ ● /menu/7
+│ ├ ● /menu/8
+│ └ ● [+24 more paths]
+├   /menu/[id]/reviews
+│ ├ ● /menu/2/reviews
+│ ├ ● /menu/7/reviews
+│ ├ ● /menu/8/reviews
+│ └ ● [+24 more paths]
+├ ○ /notifications
+├   /notifications/[notificationId]
+│ ├ ● /notifications/order-cancelled
+│ ├ ● /notifications/order-successful
+│ ├ ● /notifications/new-services
+│ └ ● [+2 more paths]
+├ ○ /orders
+├   /orders/[orderId]
+│ ├ ● /orders/1
+│ └ ● /orders/demo
+├   /orders/[orderId]/cancel
+│ ├ ● /orders/1/cancel
+│ └ ● /orders/demo/cancel
+├ ○ /orders/review
+├ ○ /pantry-preview
+├ ○ /payment
+├ ○ /payment/stripe
+├ ○ /profile
+├   /profile/[section]
+│ ├ ● /profile/account
+│ ├ ● /profile/address
+│ ├ ● /profile/payment
+│ └ ● [+8 more paths]
+├ ○ /profile/help/chat
+├ ○ /profile/offers
+└   /profile/offers/[offerId]
+  ├ ● /profile/offers/basket-discount
+  ├ ● /profile/offers/2
+  ├ ● /profile/offers/7
+  └ ● [+25 more paths]
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+
+npm notice run yespiz_application@0.1.0 postbuild:web
+npm notice run node scripts/normalize-export.mjs out-web

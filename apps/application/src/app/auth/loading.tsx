@@ -1,1 +1,1 @@
-export { LaunchArtwork as default } from "../launch/launch-artwork";
+export { LaunchArtwork as default } from "../../features/launch/launch-artwork";

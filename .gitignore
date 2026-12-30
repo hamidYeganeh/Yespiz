@@ -43,3 +43,14 @@ yarn-error.log*
 /docs/Yespiz-Vercel.zip
 /apps/backend/.agents/
 /apps/backend/.claude/
+
+# Local browser evidence, Gradle cache and mobile signing material
+/tmp/yesride-qa/
+*.p12
+*.jks
+*.keystore
+*.dpapi
+*.apk
+*.aab
+/apps/yesride/android/app/google-services.json
+/apps/yesride/ios/App/App/GoogleService-Info.plist

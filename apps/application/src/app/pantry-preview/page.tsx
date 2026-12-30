@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { DishDetail } from "../menu/[id]/dish-detail";
+import { DishDetail } from "../../features/menu/[id]/dish-detail";
 import { menu } from "@/shared/base-menu";
 
 export const metadata = { title: "Yespiz · Pantry", robots: { index: false } };

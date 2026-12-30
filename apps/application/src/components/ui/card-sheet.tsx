@@ -1,5 +1,6 @@
 "use client";
 
+import { Form as UiForm } from "@heroui/react";
 import { Button, Input } from "@heroui/react";
 import { useTranslations } from "next-intl";
 import { BottomSheet } from "./xevrion-stacked-drawer";
@@ -14,7 +15,7 @@ export function CardSheet({ open, close, save }: {
   if (!open) return null;
 
   return <BottomSheet fitContent title={t("addCard")} closeLabel={checkout("close")} onClose={close}>
-    {dismiss => <form className="settings-form" onSubmit={event => {
+    {dismiss => <UiForm data-yp-control="" className="settings-form" onSubmit={event => {
       event.preventDefault();
       const fields = new FormData(event.currentTarget);
       const [month, year] = String(fields.get("expiry")).split("/").map(Number);
@@ -49,6 +50,6 @@ export function CardSheet({ open, close, save }: {
       <footer className="settings-action pb-0">
         <Button fullWidth type="submit">{t("save")}</Button>
       </footer>
-    </form>}
+    </UiForm>}
   </BottomSheet>;
 }

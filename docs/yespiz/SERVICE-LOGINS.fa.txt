@@ -1,0 +1,76 @@
+پنل‌ها و دسترسی‌های موردنیاز Yespiz و YesRide
+
+سلام، وقت بخیر
+برای تکمیل تنظیمات و آماده‌سازی نسخهٔ نهایی اپ مشتری و پیک، لطفاً حساب‌های زیر رو بررسی کنید. اگر حسابی از قبل به نام کسب‌وکار دارید، همون حساب رو استفاده کنید. در صورت امکان، تیم فنی رو با ایمیل کاری و دسترسی متناسب با کارش دعوت کنید. لطفاً رمز عبور، کد ورود و کلید خصوصی رو در پیام نفرستید.
+
+ورود کاربران و ارسال کد تأیید
+
+۱. Twilio Console — ارسال کد ورود پیامکی
+https://www.twilio.com/login
+حساب Twilio و شمارهٔ فرستنده یا Messaging Service
+
+۲. Resend — ارسال ایمیل تأیید و دعوت‌نامه
+https://resend.com/login
+دامنهٔ تأییدشده و آدرس ایمیل فرستنده
+
+۳. Google Auth Platform — ورود با حساب گوگل
+https://console.cloud.google.com/auth/clients
+پروژهٔ Google Cloud و تنظیم OAuth Client ID
+
+۴. Apple Developer — ورود با حساب اپل
+https://developer.apple.com/account/resources
+تنظیم Sign in with Apple، شناسهٔ اپ، Services ID و آدرس بازگشت
+
+پرداخت آنلاین
+
+۵. Stripe Dashboard — پرداخت و بازپرداخت
+https://dashboard.stripe.com/login
+حساب کسب‌وکار، دسترسی محیط تست و تنظیم وب‌هوک
+
+۶. Stripe Payment Methods — فعال‌سازی Klarna، Apple Pay و Google Pay
+https://dashboard.stripe.com/settings/payment_methods
+ثبت دامنهٔ پرداخت
+https://dashboard.stripe.com/settings/payment_method_domains
+در نسخهٔ فعلی هر سه روش از طریق Stripe پردازش می‌شن. لطفاً وضعیت فعال‌سازی و پشتیبانی از هر روش رو برای حساب کسب‌وکار بررسی کنید.
+
+۷. Klarna Merchant Portal — فقط در صورت داشتن قرارداد مستقیم با Klarna
+https://portal.klarna.com/
+برای اتصال فعلی از طریق Stripe نیازی به ساخت حساب مستقل Klarna در این مرحله نیست.
+
+اعلان‌ها و انتشار اپ‌ها
+
+۸. Firebase Console — اعلان‌های اندروید پیک
+https://console.firebase.google.com/
+پروژهٔ Firebase و تنظیم Firebase Cloud Messaging برای YesRide
+
+۹. Apple Developer — اعلان‌های iOS و امضای اپ‌ها
+https://developer.apple.com/account/resources
+با همان حساب اپل، دسترسی به بخش شناسه‌ها، گواهی‌های امضا و تنظیمات APNs
+
+۱۰. Google Play Console — انتشار نسخه‌های اندروید
+https://play.google.com/console/
+دسترسی انتشار آزمایشی برای هر دو اپ
+
+۱۱. App Store Connect — انتشار iOS و تست با TestFlight
+https://appstoreconnect.apple.com/
+دسترسی به هر دو اپ و نسخه‌های آزمایشی
+
+زیرساخت و نقشه، در صورت استفاده
+
+۱۲. Mapbox — نقشه و مسیریابی
+https://account.mapbox.com/auth/signin/
+
+۱۳. Vercel — میزبانی وب، پنل و API
+https://vercel.com/login
+
+۱۴. Neon — پایگاه دادهٔ PostgreSQL
+https://console.neon.tech/
+
+۱۵. پنل مدیریت دامنه و DNS
+لطفاً نام شرکت ثبت‌کننده و لینک پنل دامنه رو اعلام کنید تا تأیید ایمیل، اتصال دامنه و تنظیمات ورود و پرداخت هماهنگ بشه.
+
+لطفاً در کنار وضعیت این حساب‌ها، نام رسمی کسب‌وکار، کشور و نشانی ثبتی، دامنهٔ اصلی، ایمیل پشتیبانی و حریم خصوصی و شناسه‌های ثبت‌شدهٔ هر دو اپ رو هم در صورت موجود بودن اعلام کنید.
+
+فعلاً هدف، آماده‌سازی و تست محلیه. برای خرید اشتراک، فعال‌سازی پرداخت واقعی یا انتشار عمومی جداگانه هماهنگ می‌کنیم.
+
+ممنون

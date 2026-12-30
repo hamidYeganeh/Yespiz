@@ -1,5 +1,5 @@
-import { PageTransition } from "../components/page-transition";
-import { Header, NotificationList } from "./notifications";
+import { PageTransition } from "../../features/shared-ui/page-transition";
+import { Header, NotificationList } from "../../features/notifications/notifications";
 
 export default function NotificationsPage() {
   return <PageTransition effect="slide" pageKey="notifications">

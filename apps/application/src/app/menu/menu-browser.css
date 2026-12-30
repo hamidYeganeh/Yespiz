@@ -23,6 +23,18 @@
 .browse-tools .button { height: 2.25rem; background: var(--accent); color: var(--accent-foreground); }
 .browse-tools .button[aria-pressed=true] { background: var(--surface); color: var(--foreground); }
 .browse-list { display: grid; gap: var(--card-gap); margin-top: .5rem; }
+.menu-guidance {
+  margin: .75rem 0 .25rem;
+  padding: .875rem 1rem;
+  border-radius: 1rem;
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface-secondary));
+}
+.catalog-results .menu-guidance + .yp-choice [data-choice] {
+  outline: 2px solid var(--focus);
+}
 .browse-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .browse-list > :is(.browse-result-count, .search-alternatives) { grid-column: 1 / -1; }
 .browse .browse-item { padding: .75rem; border-radius: var(--card-radius); background: var(--surface); box-shadow: var(--browse-shadow); }

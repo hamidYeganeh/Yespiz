@@ -1,4 +1,4 @@
-import {api,storeProfile,type Session} from "../app/auth/actions";
+import {api,ApiFailure,storeProfile,type Session} from "../features/auth/actions";
 export const website = process.env.NEXT_PUBLIC_YESPIZ_TARGET === "website";
 
 const entryKey = "yespiz-app-entered";
@@ -16,6 +16,7 @@ export function rememberAppEntry(mode: "member" | "guest") {
     else localStorage.removeItem(memberKey);
   } catch { /* Session-only mode when persistent storage is unavailable. */ }
   try {
+    if(mode==="guest"){sessionStorage.removeItem("yespiz.experience.enabled");sessionStorage.removeItem("experience.session");sessionStorage.removeItem("experience.seq")}
     sessionStorage.setItem(entryKey, entry);
     fallbackEntry = null;
   } catch { fallbackEntry = entry; }
@@ -34,7 +35,12 @@ export async function resumeMember() {
     };
     if(navigator.locks) await navigator.locks.request("yespiz-refresh",renew);
     else await renew();
-  } catch { rememberAppEntry("guest"); return false; }
+  } catch (error) {
+    // A network outage in this tab must not sign every other tab out.
+    if (error instanceof ApiFailure && (error.status === 401 || error.status === 403))
+      rememberAppEntry("guest");
+    return false;
+  }
   rememberAppEntry("member");
   return true;
 }
@@ -47,12 +53,48 @@ export function isGuest() {
   try { return localStorage.getItem(memberKey) !== "1"; } catch { return true; }
 }
 
-// Keep browsing, basket and delivery data in the guest tab, separate from the demo account.
+function memberPrefix() {
+  if (isGuest()) return "";
+  try {
+    const email = JSON.parse(localStorage.getItem("yespiz.profile.account") || "null")?.email;
+    return email ? "yespiz.user." + encodeURIComponent(email) + ":" : "";
+  } catch { return ""; }
+}
+
+// Native storage events carry the full key, local notifications use the short one.
+export function shoppingEvent(event: StorageEvent, ...names: string[]) {
+  if (!event.key || names.includes(event.key)) return true;
+  const prefix = memberPrefix();
+  return !!prefix && names.some(name => event.key === prefix + name);
+}
+
+// Keep guest choices in this document only when the browser denies storage.
+// Do not mask quota errors on an existing basket or fall back for a member.
+const temporary = new Map<string,string>();
+const memory = {
+  getItem: (key:string) => temporary.get(key) ?? null,
+  setItem: (key:string,value:string) => { temporary.set(key,value); },
+  removeItem: (key:string) => { temporary.delete(key); },
+};
+
+export function tabStorage() {
+  try {
+    const store = sessionStorage;
+    store.getItem(entryKey);
+    return store;
+  } catch { return memory; }
+}
+
+export function storageBlocked() {
+  try {
+    localStorage.getItem(memberKey);
+    return tabStorage() === memory;
+  } catch { return true; }
+}
+
 export function shoppingStorage() {
-  if (isGuest()) return sessionStorage;
-  const email = JSON.parse(localStorage.getItem("yespiz.profile.account") || "null")?.email;
-  if (!email) return sessionStorage;
-  const prefix = "yespiz.user." + encodeURIComponent(email) + ":";
+  const prefix = memberPrefix();
+  if (!prefix) return tabStorage();
   function key(name:string) {
     return ["yespiz.profile.account","yespiz.profile.password-pending","yespiz.profile.password-reminder"].includes(name) ? name : prefix + name;
   }

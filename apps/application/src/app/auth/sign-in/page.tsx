@@ -1,4 +1,4 @@
-import AuthFlow from "../auth-flow";
+import AuthFlow from "../../../features/auth/auth-flow";
 
 export default function Page() {
   return <AuthFlow initialStep="signin" />;

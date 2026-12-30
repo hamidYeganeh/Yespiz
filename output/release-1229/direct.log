@@ -1,0 +1,18 @@
+Access to fetch at 'http://localhost:7030/api/v1/resources/locations/cities?summary=true' from origin 'https://localhost' has been blocked by CORS policy: Permission was denied for this request to access the `loopback` address spa
+request failed /api/v1/resources/locations/cities net::ERR_FAILED
+Access to fetch at 'http://localhost:7030/api/v1/resources/locations/cities?summary=true' from origin 'https://localhost' has been blocked by CORS policy: Permission was denied for this request to access the `loopback` address spa
+request failed /api/v1/resources/locations/cities net::ERR_FAILED
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.tap: Timeout 17000ms exceeded.
+Call log:
+  - waiting for locator('[data-choice="Menu for"]')
+
+    at C:\Users\Asus\Documents\Projects\Yespiz\output\release-1229\packaged.mjs:45:48 {
+  log: [ `  - waiting for locator('[data-choice="Menu for"]')` ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.18.0

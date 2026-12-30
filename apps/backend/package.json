@@ -8,13 +8,20 @@
   "type": "module",
   "scripts": {
     "build": "nest build",
+    "architecture:check": "node scripts/check-architecture.mjs",
+    "mobile:check": "node scripts/mobile-check.mjs",
+    "release:check": "node --env-file-if-exists=.env scripts/deploy.mjs --check",
     "vercel-build": "npm run build && node scripts/deploy.mjs",
+    "test:yesride": "npm run build && node scripts/test-yesride.mjs",
     "test:load": "npm run build && node --env-file=.env.local scripts/load.mjs",
+    "test:pilot": "npm run build && node --env-file=.env.local scripts/pilot.mjs",
+    "test:multi": "npm run build && node --experimental-transform-types --env-file=.env.local scripts/pilot.mjs --multi",
     "deploy": "nest deploy",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "start": "nest start",
     "start:dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",
+    "start:worker": "node --env-file-if-exists=.env scripts/worker.mjs",
     "start:prod": "node dist/main.js",
     "start:local": "node --env-file=.env dist/main.js",
     "init:local": "node scripts/init-local.mjs",
@@ -28,7 +35,8 @@
     "test:watch": "vitest",
     "test:cov": "vitest run --coverage",
     "test:debug": "vitest --inspect-brk --no-file-parallelism",
-    "test:e2e": "vitest run --config ./vitest.config.e2e.ts"
+    "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
+    "test:browser": "node scripts/test-browser.mjs"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",

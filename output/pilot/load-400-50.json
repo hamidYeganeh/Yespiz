@@ -1,0 +1,75 @@
+{
+  "utc": "2026-12-28T12:38:28.688Z",
+  "postgres": "17.11",
+  "blocked": 5,
+  "orders": 400,
+  "concurrency": 50,
+  "requests": 2000,
+  "success": 400,
+  "conflicts": 1600,
+  "unexpected": 0,
+  "requestWindowSeconds": 14.79,
+  "rps": 135.3,
+  "latencyMs": {
+    "p50": 216,
+    "p95": 381,
+    "p99": 596,
+    "max": 744
+  },
+  "auditIncludingBarrier": {
+    "orders": 401,
+    "winners": 401,
+    "closed": 1604,
+    "ovens": 401,
+    "inventory": 401,
+    "couriers": 401,
+    "notifications": 401
+  },
+  "cancelRace": {
+    "state": "cancelled",
+    "payment": "refunded",
+    "units": 0
+  },
+  "cancelCash": {
+    "net": 0,
+    "refunds": 1
+  },
+  "lateAcceptancesRejected": 5,
+  "cron": {
+    "status": 200,
+    "ok": true,
+    "passes": 6,
+    "processed": 3
+  },
+  "productionBuildSimulation": {
+    "migrations": 51,
+    "runs": 2,
+    "drafts": {
+      "products": 42,
+      "published": 0
+    },
+    "simulatedInvitations": 1
+  },
+  "lastSlot": {
+    "oven": {
+      "attempts": 4,
+      "accepted": 1,
+      "conflicts": 3
+    },
+    "stock": {
+      "attempts": 4,
+      "accepted": 1,
+      "conflicts": 3
+    },
+    "courier": {
+      "attempts": 4,
+      "accepted": 1,
+      "conflicts": 3
+    }
+  },
+  "parallelDispatch": {
+    "workers": 3,
+    "orders": 12,
+    "uniqueOffers": 60
+  }
+}

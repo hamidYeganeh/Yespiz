@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
-import { CancelLink } from "./cancel-link";
+import { CancelLink } from "../../../../features/orders/[orderId]/cancel/cancel-link";
 
 export const metadata = { referrer: "no-referrer" } as const;
 

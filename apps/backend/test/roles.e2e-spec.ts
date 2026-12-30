@@ -1,8 +1,8 @@
-import { codeHash } from '../src/customer-auth.js';
-import { firstOrderDiscount } from '../src/referral-rules.js';
-import { SmsSender } from '../src/courier.js';
-import { PositionCleanup } from '../src/position-cleanup.js';
-import { reserveOvens } from '../src/oven-queue.js';
+import { codeHash } from '../src/features/identity/customer-auth.js';
+import { firstOrderDiscount } from '../src/features/commerce/referral-rules.js';
+import { SmsSender } from '../src/features/delivery/courier.js';
+import { PositionCleanup } from '../src/features/delivery/position-cleanup.js';
+import { reserveOvens } from '../src/features/restaurants/oven-queue.js';
 import { importCatalog } from '../scripts/import-catalog.js';
 import { PGlite } from '@electric-sql/pglite';
 import { Test } from '@nestjs/testing';
@@ -21,7 +21,21 @@ vi.mock('jose', async (importOriginal) => ({
   jwtVerify: vi.fn(),
 }));
 
-it('isolates role decisions and replays successful requests without a second grant', async () => {
+it(
+  'isolates role decisions and replays successful requests without a second grant',
+  () => exerciseDelivery(false),
+  150000,
+);
+it.skipIf(!!process.env.YESPIZ_SANDBOX_KEY)(
+  'returns all packages to the kitchen without marking delivery',
+  () => exerciseDelivery(true),
+  150000,
+);
+async function exerciseDelivery(returnToBranch: boolean) {
+  const sandboxKey = process.env.YESPIZ_SANDBOX_KEY;
+  if (sandboxKey && !/^sk_test_[A-Za-z0-9]+$/.test(sandboxKey))
+    throw new Error('Stripe sandbox required');
+  let sandboxIntent: Stripe.PaymentIntent | undefined;
   vi.stubEnv('OTP_SECRET', 'test-only-secret-for-challenge-signatures');
   let loginCode = '';
   const db = new PGlite();
@@ -85,7 +99,10 @@ it('isolates role decisions and replays successful requests without a second gra
       http
         .put(methodPath)
         .set('Authorization', auth)
-        .send({ methods: { ...methods, card }, expectedVersion });
+        .send({
+          methods: { ...methods, card, cash: returnToBranch && card },
+          expectedVersion,
+        });
     await configureMethods(user.auth, 0, false).expect(403);
     await configureMethods(admin.auth, 0, false).expect(200);
     await configureMethods(admin.auth, 0, true).expect(409);
@@ -111,32 +128,42 @@ it('isolates role decisions and replays successful requests without a second gra
     });
     await lookupAccount(hit.email.toUpperCase()).expect(200, [hit]);
     vi.stubEnv('GOOGLE_CLIENT_ID', 'client.test');
+    vi.stubEnv('APPLE_SERVICE_ID', 'apple.test');
     const identity = '/api/v1/account/auth/';
-    const social = async () => {
+    const social = async (provider: 'google' | 'apple', returning = false) => {
       const options = await http.get(identity + 'providers').expect(200);
+      expect(options.body.providers[provider]).toBe(
+        provider === 'apple' ? 'apple.test' : 'client.test',
+      );
       vi.mocked(jwtVerify).mockResolvedValue({
         payload: {
           sub: 'external',
           nonce: options.body.nonce,
-          email: hit.email,
-          email_verified: true,
+          ...(returning && provider === 'apple'
+            ? {}
+            : {
+                email: hit.email,
+                email_verified: provider === 'apple' ? 'true' : true,
+              }),
         },
       } as never);
       const login = () =>
         http
           .post(identity + 'social')
           .set('Cookie', options.headers['set-cookie'])
-          .send({ provider: 'google', idToken: 'test-token' });
+          .send({ provider, idToken: 'test-token' });
       const response = await login().expect(200);
       await login().expect(401);
       return response.body;
     };
-    const pendingIdentity = await social();
-    expect(pendingIdentity.next).toBe('verify');
-    await post(identity + 'social/link', user.auth, 'social')
-      .send({ linkToken: pendingIdentity.linkToken })
-      .expect(200);
-    expect((await social()).account.email).toBe(hit.email);
+    for (const provider of ['google', 'apple'] as const) {
+      const pendingIdentity = await social(provider);
+      expect(pendingIdentity.next).toBe('verify');
+      await post(identity + 'social/link', user.auth, 'social-' + provider)
+        .send({ linkToken: pendingIdentity.linkToken })
+        .expect(200);
+      expect((await social(provider, true)).account.email).toBe(hit.email);
+    }
     const roleInfo = lookupPath + '/' + user.id + '/roles';
     await http.get(roleInfo).set('Authorization', user.auth).expect(403);
     const info = (
@@ -451,6 +478,30 @@ it('isolates role decisions and replays successful requests without a second gra
       .send({ name: 'Sam', vehicleType: 'bike' })
       .expect(200);
     const other = await session('business', 'BUSINESS', 'account');
+    const deletion = '/api/v1/courier/account/deletion';
+    const devicePath = '/api/v1/courier/device';
+    const device = { platform: 'android', token: 'test-device-token-local-12345' };
+    const saved = async () => (await db.query('SELECT platform FROM ride_devices WHERE token=$1', [device.token])).rows;
+    await http.put(devicePath).set('Authorization', driver.auth).send(device).expect(200);
+    await http.put(devicePath).set('Authorization', driver.auth).send(device).expect(200);
+    expect(await saved()).toEqual([{ platform: 'android' }]);
+    await http.delete(devicePath).set('Authorization', driver.auth).expect(200);
+    expect(await saved()).toEqual([]);
+    const tester = await session('courier', 'RIDER', 'account');
+    await db.query("UPDATE accounts SET phone='+436641999990',phone_verified_at=now() WHERE id=$1", [tester.id]);
+    await http.put(devicePath).set('Authorization', tester.auth).send(device).expect(200);
+    await http.post('/api/v1/courier/auth/sign-out').set('Authorization', tester.auth).send({}).expect(200);
+    expect(await saved()).toEqual([]);
+    await http.put(devicePath).set('Authorization', tester.auth).send(device).expect(401);
+    const confirmed = { confirmDeletion: true };
+    await http.post(deletion).set('Authorization', other.auth).send(confirmed).expect(401);
+    const receipt = await http.post(deletion).set('Authorization', driver.auth).send(confirmed).expect(202);
+    await http.get(deletion).set('Authorization', driver.auth).expect(200, receipt.body);
+    const ticket = receipt.body.request.id;
+    const staffCases = await http.get('/api/v1/admin/cases').set('Authorization', admin.auth).expect(200);
+    expect(staffCases.body).toContainEqual(expect.objectContaining({ id: ticket, customer: driver.id, branch: null }));
+    const businessCases = await http.get('/api/v1/business/cases').set('Authorization', other.auth).expect(200);
+    expect(businessCases.body.some((c: { id: string }) => c.id === ticket)).toBe(false);
     await http
       .get('/api/v1/' + upload.url)
       .set('Authorization', other.auth)
@@ -518,7 +569,10 @@ it('isolates role decisions and replays successful requests without a second gra
     await http
       .put(cola + '/review')
       .set('Authorization', admin.auth)
-      .send({ ...drinkReview, packaging: { ...packaging, alcoholFree: false } })
+      .send({
+        ...drinkReview,
+        packaging: { ...packaging, alcoholFree: false },
+      })
       .expect(422);
     await http
       .put(cola + '/review')
@@ -585,7 +639,11 @@ it('isolates role decisions and replays successful requests without a second gra
         await http.get(areaPath).set('Authorization', admin.auth).expect(200)
       ).body;
       expect(options.zones).toContainEqual(
-        expect.objectContaining({ id: zone.id, linked: false, eligible: true }),
+        expect.objectContaining({
+          id: zone.id,
+          linked: false,
+          eligible: true,
+        }),
       );
       await linkAreas(1, [city.id]).expect(422);
       await linkAreas(1, [zone.id, zone.id]).expect(422);
@@ -678,6 +736,26 @@ it('isolates role decisions and replays successful requests without a second gra
           .set('Authorization', manager)
           .expect(200);
         expect(inventoryList.body.items[0].remaining).toBe(3);
+        const recipe = (
+          await db.query<{ items: { id: string; ingredients: string[] }[] }>(
+            'SELECT items FROM catalog_releases WHERE revision=5',
+          )
+        ).rows[0].items.find((p) => p.id === '2')!;
+        const adjust = (portions: number, expectedVersion: number) =>
+          http
+            .patch(inventory + '/ingredients')
+            .set('Authorization', manager)
+            .send({
+              branchId: b.id,
+              revision: 5,
+              ingredient: recipe.ingredients[0],
+              portions,
+              expectedVersion,
+            });
+        await adjust(1.5, 0).expect(200);
+        await adjust(5, 0).expect(409);
+        expect((await preview(2, 2)).status).toBe('BASKET_UNAVAILABLE');
+        await adjust(500, 1).expect(200);
         expect((await preview(2, 2)).subtotal).toBe(4000);
         const reserve = (n: number, key: string) =>
           app
@@ -835,6 +913,12 @@ it('isolates role decisions and replays successful requests without a second gra
           .get(remote)
           .set('Authorization', other.auth)
           .expect(200, { items: {}, configuredItems: [] });
+        const firstRevision = (
+          await http
+            .get(remote + '?sync=1')
+            .set('Authorization', user.auth)
+            .expect(200)
+        ).body.revision;
         const mergeGuest = () =>
           post(remote + '/merge', user.auth, 'guest-merge')
             .send({
@@ -844,6 +928,14 @@ it('isolates role decisions and replays successful requests without a second gra
             .expect(200);
         const merged = (await mergeGuest()).body;
         expect(merged.basket.items['2']).toBe(2);
+        for (const method of ['put', 'delete'] as const) {
+          await http[method](
+            remote + '?sync=1&revision=' + encodeURIComponent(firstRevision),
+          )
+            .set('Authorization', user.auth)
+            .send(draft)
+            .expect(409);
+        }
         expect((await mergeGuest()).body).toEqual(merged);
         await post(remote + '/merge', user.auth, 'over-limit')
           .send({
@@ -927,7 +1019,7 @@ it('isolates role decisions and replays successful requests without a second gra
           {
             ...request,
             matchRequestId: temporary.matchRequestId,
-            paymentMethod: 'card',
+            paymentMethod: returnToBranch ? 'Cash' : 'card',
           },
           waiter.auth,
         );
@@ -937,11 +1029,24 @@ it('isolates role decisions and replays successful requests without a second gra
           waiter.auth,
         );
         const waitPath = '/api/v1/orders/' + waitingOrder.reference;
-        await create(waitPath + '/payments', { decline: false }, waiter.auth);
+        if (returnToBranch) {
+          expect(waitingOrder.paymentStatus).toBe('cash_due');
+          await post(
+            waitPath + '/payments',
+            waiter.auth,
+            'avoid-double-collection',
+          )
+            .send({ decline: false })
+            .expect(409);
+        } else
+          await create(waitPath + '/payments', { decline: false }, waiter.auth);
         const offersPath = '/api/v1/business/offers';
         const [refused] = (
           await http.get(offersPath).set('Authorization', manager).expect(200)
         ).body;
+        expect(refused.cashDue).toBe(
+          returnToBranch ? waitingQuote.total : null,
+        );
         await create(
           offersPath + '/' + refused.id + '/decline',
           { expectedVersion: refused.version, reason: 'Busy' },
@@ -958,7 +1063,22 @@ it('isolates role decisions and replays successful requests without a second gra
         expect(
           (await create(waitPath + '/cancel', { reason: 'wait' }, waiter.auth))
             .paymentStatus,
-        ).toBe('refunded');
+        ).toBe(returnToBranch ? 'failed' : 'refunded');
+        expect(
+          (
+            await db.query(
+              'SELECT kind,amount FROM cash_events WHERE reference=$1 ORDER BY id',
+              [waitingOrder.reference],
+            )
+          ).rows,
+        ).toEqual(
+          returnToBranch
+            ? []
+            : [
+                { kind: 'capture', amount: waitingQuote.total },
+                { kind: 'refund', amount: -waitingQuote.total },
+              ],
+        );
         await post(
           offersPath + '/' + refused.id + '/accept',
           manager,
@@ -1058,7 +1178,7 @@ it('isolates role decisions and replays successful requests without a second gra
           .expect((r) => expect(r.body.status).toBe('expired'));
         expect(
           (
-            await db.query(
+            await db.query<{ released_at: Date | null }>(
               'SELECT released_at FROM oven_queue WHERE reference=$1',
               [oldCoverage.matchRequestId],
             )
@@ -1125,7 +1245,7 @@ it('isolates role decisions and replays successful requests without a second gra
           .expect((r) => expect(r.body.status).toBe('expired'));
         expect(
           (
-            await db.query(
+            await db.query<{ released_at: Date | null }>(
               'SELECT released_at FROM oven_queue WHERE reference=$1',
               [heldPizza.matchRequestId],
             )
@@ -1324,19 +1444,32 @@ it('isolates role decisions and replays successful requests without a second gra
           const pay = async () => {
             if (units === 5) {
               const secret = 'whsec_local_test';
-              const stripe = new Stripe('sk_test_local');
-              vi.stubEnv('STRIPE_SECRET_KEY', 'sk_test_local');
+              const stripe = new Stripe(sandboxKey || 'sk_test_local');
+              vi.stubEnv('STRIPE_SECRET_KEY', sandboxKey || 'sk_test_local');
               vi.stubEnv('STRIPE_WEBHOOK_SECRET', secret);
-              const id = 'pi_local';
-              const customers = vi
-                .spyOn(Object.getPrototypeOf(stripe.customers), 'create')
-                .mockResolvedValue({ id: 'cus_test' });
-              const customerSessions = vi
-                .spyOn(Object.getPrototypeOf(stripe.customerSessions), 'create')
-                .mockResolvedValue({ client_secret: 'test_cs' });
-              const stub = vi
-                .spyOn(Object.getPrototypeOf(stripe.paymentIntents), 'create')
-                .mockResolvedValue({ id, client_secret: 'test_client_secret' });
+              let id = 'pi_local';
+              const customers = vi.spyOn(
+                Object.getPrototypeOf(stripe.customers),
+                'create',
+              );
+              if (!sandboxKey) customers.mockResolvedValue({ id: 'cus_test' });
+              const customerSessions = vi.spyOn(
+                Object.getPrototypeOf(stripe.customerSessions),
+                'create',
+              );
+              if (!sandboxKey)
+                customerSessions.mockResolvedValue({
+                  client_secret: 'test_cs',
+                });
+              const stub = vi.spyOn(
+                Object.getPrototypeOf(stripe.paymentIntents),
+                'create',
+              );
+              if (!sandboxKey)
+                stub.mockResolvedValue({
+                  id,
+                  client_secret: 'test_client_secret',
+                });
               try {
                 if (
                   !(
@@ -1357,10 +1490,27 @@ it('isolates role decisions and replays successful requests without a second gra
                     { idempotencyKey: 'yespiz-order-' + order.reference },
                   );
                 }
+                if (sandboxKey) {
+                  if (!sandboxIntent) {
+                    const {
+                      rows: [saved],
+                    } = await db.query<{ intent_id: string }>(
+                      'SELECT intent_id FROM stripe_intents WHERE reference=$1',
+                      [order.reference],
+                    );
+                    sandboxIntent = await stripe.paymentIntents.confirm(
+                      saved.intent_id,
+                      { payment_method: 'pm_card_visa' },
+                    );
+                    expect(sandboxIntent.status).toBe('succeeded');
+                    expect(sandboxIntent.livemode).toBe(false);
+                  }
+                  id = sandboxIntent.id;
+                }
                 const payload = JSON.stringify({
                   type: 'payment_intent.succeeded',
                   data: {
-                    object: {
+                    object: sandboxIntent ?? {
                       id,
                       metadata: { reference: order.reference },
                       amount_received: quote.total,
@@ -1382,8 +1532,53 @@ it('isolates role decisions and replays successful requests without a second gra
                     .set('Stripe-Signature', sig)
                     .send(payload);
                 await hook('invalid').expect(400);
+                if (
+                  !(
+                    await db.query<{ result: string | null }>(
+                      'SELECT result FROM stripe_intents WHERE intent_id=$1',
+                      [id],
+                    )
+                  ).rows[0].result
+                ) {
+                  const failure = JSON.stringify({
+                    id: 'evt_failed',
+                    type: 'payment_intent.payment_failed',
+                    data: {
+                      object: {
+                        id,
+                        metadata: { reference: order.reference },
+                        amount: quote.total,
+                        currency: 'eur',
+                        last_payment_error: { code: 'card_declined' },
+                      },
+                    },
+                  });
+                  for (let i = 0; i < 2; i++)
+                    await http
+                      .post('/api/v1/webhooks/stripe')
+                      .set('Content-Type', 'application/json')
+                      .set(
+                        'Stripe-Signature',
+                        stripe.webhooks.generateTestHeaderString({
+                          payload: failure,
+                          secret,
+                        }),
+                      )
+                      .send(failure)
+                      .expect(200);
+                  expect(
+                    (
+                      await db.query(
+                        "SELECT * FROM payment_attempts WHERE request_key='evt_failed'",
+                      )
+                    ).rows,
+                  ).toHaveLength(1);
+                }
                 await hook(
-                  stripe.webhooks.generateTestHeaderString({ payload, secret }),
+                  stripe.webhooks.generateTestHeaderString({
+                    payload,
+                    secret,
+                  }),
                 ).expect(200);
                 return await http
                   .get(path + '/payments')
@@ -1445,11 +1640,14 @@ it('isolates role decisions and replays successful requests without a second gra
           expect(
             (
               await db.query(
-                'SELECT status,amount FROM payment_attempts WHERE reference=$1',
+                'SELECT status,amount FROM payment_attempts WHERE reference=$1 ORDER BY created_at',
                 [order.reference],
               )
             ).rows,
-          ).toEqual([{ status: paid.status, amount: quote.total }]);
+          ).toEqual([
+            ...(units === 5 ? [{ status: 'failed', amount: quote.total }] : []),
+            { status: paid.status, amount: quote.total },
+          ]);
           expect(
             (
               await db.query(
@@ -1503,9 +1701,25 @@ it('isolates role decisions and replays successful requests without a second gra
             expect(Date.parse(late.promisedAt) - Date.parse(acceptedTime)).toBe(
               600000,
             );
+            const packedQuantities = late.lines.map(
+              (l: { quantity: number }) => l.quantity,
+            );
+            await post(route + '/ready', manager, 'missing-pack')
+              .send({ expectedVersion: late.version })
+              .expect(409);
+            await post(route + '/ready', manager, 'bad-pack')
+              .send({
+                expectedVersion: late.version,
+                packedQuantities: [999],
+              })
+              .expect(409);
             const ready = await create(
               route + '/ready',
-              { expectedVersion: late.version },
+              {
+                expectedVersion: late.version,
+                packedQuantities,
+                packageCount: 2,
+              },
               manager,
             );
             expect(ready.status).toBe('ready');
@@ -1804,10 +2018,12 @@ it('isolates role decisions and replays successful requests without a second gra
           auth = winner.auth,
           observedAt = new Date().toISOString(),
         ) =>
-          http
-            .put(positionPath)
-            .set('Authorization', auth)
-            .send({ lat: 48.209123, lng: 16.372845, accuracy: 30, observedAt });
+          http.put(positionPath).set('Authorization', auth).send({
+            lat: 48.209123,
+            lng: 16.372845,
+            accuracy: 30,
+            observedAt,
+          });
         await sendPoint().expect(404);
         const packageCode = await create(show, {}, manager);
         await post(
@@ -1823,11 +2039,110 @@ it('isolates role decisions and replays successful requests without a second gra
         await post(pickup, winner.auth, 'shift-proof')
           .send({ qr: winnerOut.qr })
           .expect(403);
+        expect(stop.packageIds).toHaveLength(2);
+        const secondPickup =
+          '/api/v1/courier/packages/' + stop.packageIds[1] + '/pickup';
+        await post(secondPickup, winner.auth, 'out-of-order')
+          .send({ pin: packageCode.pin })
+          .expect(403);
         await create(pickup, { pin: packageCode.pin }, winner.auth);
+        expect((await assigned()).stops[0]).toMatchObject({
+          packageIds: [stop.packageIds[1]],
+        });
+        expect((await assigned()).stops[0].address).toBeUndefined();
+        await operate('replace', 2).expect(409);
+        await post(pickup, winner.auth, 'duplicate-package')
+          .send({ pin: packageCode.pin })
+          .expect(409);
+        await post(show, manager, 'stale-package')
+          .send({ packageId: stop.packageIds[0] })
+          .expect(409);
+        const secondCode = await create(
+          show,
+          { packageId: stop.packageIds[1] },
+          manager,
+        );
+        await create(secondPickup, { qr: secondCode.qr }, winner.auth);
         await http.get(kitchenChat).set('Authorization', manager).expect(404);
         await operate('replace', 2).expect(409);
-        await operate('request-return', 2).expect(200);
-        await operate('request-return', 3).expect(409);
+        if (returnToBranch) {
+          await sendPoint().expect(200);
+          await operate('request-return', 2).expect(200);
+          await operate('request-return', 3).expect(409);
+          expect((await assigned()).status).toBe('RETURNING');
+          const kitchenReturns = (
+            await http.get(work).set('Authorization', manager).expect(200)
+          ).body;
+          expect(kitchenReturns).toContainEqual(
+            expect.objectContaining({
+              reference: stop.reference,
+              status: 'returning',
+            }),
+          );
+          await post(show, manager, 'cannot-pickup-return')
+            .send({})
+            .expect(404);
+          await post(winnerLeave, winner.auth, 'open-return')
+            .send({ pin: winnerOut.pin })
+            .expect(409);
+          const openIssue = (
+            await db.query<{ id: string }>(
+              'SELECT id FROM delivery_incidents WHERE trip_id=$1 AND resolved_at IS NULL',
+              [trip.id],
+            )
+          ).rows[0];
+          await post(
+            '/api/v1/admin/delivery/incidents/' + openIssue.id + '/resume',
+            admin.auth,
+            'cannot-resume-return',
+          )
+            .send({ reason: 'No longer delivering' })
+            .expect(409);
+          expect((await assigned()).stops[0].notes).toBeUndefined();
+          expect(
+            (await db.query('SELECT * FROM trip_position')).rows,
+          ).toHaveLength(0);
+          await sendPoint().expect(404);
+          await post(delivery, winner.auth, 'no-delivery')
+            .send({ pin: '123456' })
+            .expect(409);
+          const back = '/api/v1/courier/stops/' + stop.id + '/return';
+          await post(back, winner.auth, 'wrong-return')
+            .send({ qr: secondCode.qr })
+            .expect(403);
+          const code = await create(
+            show.replace('pickup-code', 'return-code'),
+            {},
+            manager,
+          );
+          await post(back, loser.auth, 'other-rider')
+            .send({ pin: code.pin })
+            .expect(409);
+          await create(back, { pin: code.pin }, winner.auth);
+          await post(back, winner.auth, 'second-return')
+            .send({ pin: code.pin })
+            .expect(409);
+          expect(await caseRow()).toMatchObject({
+            state: 'cancelled',
+            payment: 'paid',
+            trip: 'RETURNED',
+          });
+          const report = (
+            await http.get(mine).set('Authorization', winner.auth).expect(200)
+          ).body;
+          expect(report).toContainEqual(
+            expect.objectContaining({
+              returnedCount: 1,
+              deliveredCount: 0,
+              incidentCount: 1,
+            }),
+          );
+          await post(winnerLeave, winner.auth, 'after-return')
+            .send({ pin: winnerOut.pin })
+            .expect(200);
+          return;
+        }
+        await operate('note', 2).expect(200);
         expect((await caseRow()).history).toHaveLength(3);
         await operate('release', 3).expect(200);
         expect((await assigned()).stops[0].address).toBeTruthy();
@@ -1858,7 +2173,9 @@ it('isolates role decisions and replays successful requests without a second gra
             .get(language)
             .set('Authorization', auth)
             .set('Accept-Language', fallback);
-        await readLanguage(user.auth, 'de-AT').expect(200, { locale: 'de-AT' });
+        await readLanguage(user.auth, 'de-AT').expect(200, {
+          locale: 'de-AT',
+        });
         await readLanguage(user.auth).expect(200, { locale: 'en' });
         await http
           .put(language)
@@ -1915,7 +2232,10 @@ it('isolates role decisions and replays successful requests without a second gra
         await sendPoint(loser.auth).expect(404);
         await sendPoint(winner.auth, at(-10)).expect(409);
         await sendPoint().expect(200);
-        expect((await locate()).position).toEqual({ lat: 48.209, lng: 16.373 });
+        expect((await locate()).position).toEqual({
+          lat: 48.209,
+          lng: 16.373,
+        });
         await db.exec(
           "UPDATE trip_position SET observed_at=now()-interval '60 seconds'",
         );
@@ -2184,6 +2504,183 @@ it('isolates role decisions and replays successful requests without a second gra
         expect(
           (await db.query('SELECT reference FROM order_reviews')).rows,
         ).toHaveLength(1);
+        const refundPath =
+          '/api/v1/admin/orders/' + stop.reference + '/refunds';
+        const total = (await caseRow()).amountMinor;
+        const finance = '/api/v1/admin/finance';
+        const statement = '/api/v1/business/finance';
+        const cash = (
+          await db.query<{ day: string; document: string }>(
+            "SELECT local_day::text AS day,document FROM cash_events WHERE reference=$1 AND kind='capture'",
+            [stop.reference],
+          )
+        ).rows[0];
+        const read = async () =>
+          (
+            await http
+              .get(finance + '?day=' + cash.day)
+              .set('Authorization', admin.auth)
+              .expect(200)
+          ).body;
+        const write = (key: string, body: object) =>
+          post(finance, admin.auth, key).send(body);
+        const findOrder = async () =>
+          (await read()).orders.find(
+            (x: { reference: string }) => x.reference === stop.reference,
+          );
+        await http
+          .get(finance + '?day=' + cash.day)
+          .set('Authorization', manager)
+          .expect(403);
+        const branch = (await findOrder()).branch_id;
+        expect((await findOrder()).due).toBeNull();
+        const rate = {
+          action: 'rate',
+          branch,
+          bps: 1250,
+          version: 0,
+          reason: 'Test contract',
+        };
+        await write('rate', rate).expect(200);
+        await write('duplicate-rate', rate).expect(409);
+        await write('next-rate', { ...rate, version: 1, bps: 2000 }).expect(
+          200,
+        );
+        expect(await findOrder()).toMatchObject({
+          bps: 1250,
+          commission: Math.round(total / 8),
+          reconciled: false,
+        });
+        for (const who of [user, other]) {
+          const own = (
+            await http.get(statement).set('Authorization', who.auth).expect(200)
+          ).body;
+          expect(own).not.toHaveProperty('events');
+          expect(
+            own.orders.some(
+              (x: { reference: string }) => x.reference === stop.reference,
+            ),
+          ).toBe(own.branches.some((x: { id: string }) => x.id === branch));
+        }
+        const entry = {
+          document: cash.document,
+          day: cash.day,
+          currency: 'EUR',
+          amount: total,
+          fee: 64,
+          revision: 0,
+        };
+        const upload = (key: string, lines: object[]) =>
+          write(key, { action: 'statement', lines, note: 'Test statement' });
+        await upload('import', [
+          { ...entry, amount: total - 1 },
+          { ...entry, document: 'unknown_1' },
+        ]).expect(200);
+        expect((await read()).exceptions).toEqual(
+          expect.arrayContaining([
+            expect.objectContaining({
+              status: 'unknown',
+              document: 'unknown_1',
+            }),
+            expect.objectContaining({
+              status: 'mismatch',
+              document: cash.document,
+            }),
+          ]),
+        );
+        await upload('bad-revision', [entry]).expect(409);
+        await upload('correction', [{ ...entry, revision: 1 }]).expect(200);
+        expect(await findOrder()).toMatchObject({ reconciled: true });
+        const refundBody = {
+          amountMinor: 100,
+          reason: 'Missing item',
+          expectedRefundedMinor: 0,
+        };
+        const refunds = vi.spyOn(
+          Object.getPrototypeOf(new Stripe('sk_test_local').refunds),
+          'create',
+        );
+        if (!sandboxKey)
+          refunds
+            .mockResolvedValueOnce({
+              id: 're_first',
+              amount: 100,
+              status: 'succeeded',
+            })
+            .mockResolvedValueOnce({
+              id: 're_balance',
+              amount: total - 100,
+              status: 'succeeded',
+            });
+        vi.stubEnv('STRIPE_SECRET_KEY', sandboxKey || 'sk_test_local');
+        try {
+          await post(refundPath, admin.auth, 'excess')
+            .send({ ...refundBody, amountMinor: total + 1 })
+            .expect(409);
+          for (let i = 0; i < 2; i++)
+            await post(refundPath, admin.auth, 'partial')
+              .send(refundBody)
+              .expect(200);
+          expect(await caseRow()).toMatchObject({
+            payment: 'paid',
+            refundedMinor: 100,
+          });
+          await post(refundPath, admin.auth, 'stale')
+            .send(refundBody)
+            .expect(409);
+          const due = total - 100 - Math.round((total - 100) / 8);
+          const settlement = {
+            action: 'settle',
+            branch,
+            currency: 'EUR',
+            source: 'stripe_test',
+            receipt: 'bank_01',
+            amount: due,
+            expected: [{ reference: stop.reference, due }],
+          };
+          await write('unmatched', settlement).expect(409);
+          const refundLine = (
+            await db.query<{ day: string; document: string }>(
+              "SELECT local_day::text AS day,document FROM cash_events WHERE reference=$1 AND kind='refund'",
+              [stop.reference],
+            )
+          ).rows[0];
+          await upload('partial-line', [
+            { ...entry, ...refundLine, amount: -100, fee: 0 },
+          ]).expect(200);
+          await write('stale-sum', { ...settlement, amount: due - 1 }).expect(
+            409,
+          );
+          for (let i = 0; i < 2; i++)
+            await write('payout', settlement).expect(200);
+          await write('payout-again', {
+            ...settlement,
+            receipt: 'bank_02',
+          }).expect(409);
+          expect(Number((await findOrder()).due)).toBe(0);
+          await post(refundPath, admin.auth, 'remaining')
+            .send({
+              ...refundBody,
+              amountMinor: total - 100,
+              expectedRefundedMinor: 100,
+            })
+            .expect(200);
+          expect(await caseRow()).toMatchObject({
+            payment: 'refunded',
+            refundedMinor: total,
+          });
+          expect(refunds).toHaveBeenCalledTimes(2);
+          expect(Number((await findOrder()).due)).toBe(-due);
+          expect((await read()).payouts).toHaveLength(1);
+          expect(
+            refunds.mock.calls.map(
+              ([params]) => (params as Stripe.RefundCreateParams).amount,
+            ),
+          ).toEqual([100, total - 100]);
+        } finally {
+          refunds.mockRestore();
+          vi.stubEnv('STRIPE_SECRET_KEY', '');
+        }
         const fav = '/api/v1/account/favorites';
         await http.get(fav).expect(401);
         await http
@@ -2427,4 +2924,4 @@ it('isolates role decisions and replays successful requests without a second gra
     await app.close();
     await db.close();
   }
-}, 60000);
+}

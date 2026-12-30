@@ -1,7 +1,7 @@
-import { ProfileSettings } from "../profile-menu";
+import { ProfileSettings } from "../../../features/profile/profile-menu";
 import { notFound } from "next/navigation";
-import { profileSections } from "../sections";
-import { ProfileSectionScreen } from "../profile-section-screen";
+import { profileSections } from "../../../features/profile/sections";
+import { ProfileSectionScreen } from "../../../features/profile/profile-section-screen";
 
 export default async function ProfileSection({ params }: { params: Promise<{ section: string }> }) {
   const { section } = await params;

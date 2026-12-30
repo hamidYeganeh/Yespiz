@@ -1,0 +1,5 @@
+fallback PASS browser without BarcodeDetector displays manual entry
+PASS denied permission, no sample 0
+PASS low accuracy rejected
+sharing PASS 2 synthetic positions at interval, DELETE on stop
+stopped 

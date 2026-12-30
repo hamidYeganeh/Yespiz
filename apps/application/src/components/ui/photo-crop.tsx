@@ -1,4 +1,5 @@
 "use client";
+import { Input as UiInput } from "@heroui/react";
 import { Button, Sheet } from "@heroui/react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
@@ -78,7 +79,7 @@ export function PhotoCrop({
               {error && <p role="alert">{t("photoError")}</p>}
               <label>
                 {t("zoomIn")}
-                <input
+                <UiInput data-yp-control=""
                   className="w-full"
                   type="range"
                   min="1"
@@ -90,7 +91,7 @@ export function PhotoCrop({
               </label>
               <label>
                 {t("horizontal")}
-                <input
+                <UiInput data-yp-control=""
                   className="w-full"
                   type="range"
                   value={x}
@@ -99,7 +100,7 @@ export function PhotoCrop({
               </label>
               <label>
                 {t("vertical")}
-                <input
+                <UiInput data-yp-control=""
                   className="w-full"
                   type="range"
                   value={y}

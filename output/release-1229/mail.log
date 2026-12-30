@@ -1,0 +1,2 @@
+PASS OTP delivered to isolated local Mailpit inbox. Matched six-digit payload.
+PASS missing SMS configuration returns 503. No SMS sent.

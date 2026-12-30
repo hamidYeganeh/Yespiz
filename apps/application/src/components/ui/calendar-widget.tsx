@@ -1,5 +1,6 @@
 "use client";
 
+import { Button as UiButton } from "@heroui/react";
 import { Button } from "@heroui/react";
 import { fromDate, getLocalTimeZone, parseDate, parseTime, toCalendarDate, type CalendarDate } from "@internationalized/date";
 import { CalendarDays, ChevronRight, Clock3 } from "lucide-react";
@@ -19,12 +20,12 @@ export function ScheduleOrder({ value, onChange }: { value: string; onChange: (v
   const reduce = useReducedMotion();
 
   return <>
-    <button className="checkout-row" type="button" aria-haspopup="dialog" onClick={() => setOpen(true)}>
+    <UiButton data-yp-control="" className="checkout-row" type="button" aria-haspopup="dialog" onPress={() => setOpen(true)}>
       <span className="checkout-symbol"><Clock3 size={20}/></span>
       <span><small>{t("deliveryTime")}</small><strong>{value && Number.isFinite(Date.parse(value))
         ? new Date(value).toLocaleString(locale, {dateStyle:"medium", timeStyle:"short"}) : t("asSoonAsPossible")}</strong></span>
       <ChevronRight size={18} />
-    </button>
+    </UiButton>
     <AnimatePresence initial={false}>{value && <motion.div initial={reduce ? false : {height:0,opacity:0}} animate={{height:"auto",opacity:1}}
       exit={reduce ? undefined : {height:0,opacity:0}} className="overflow-hidden">
       <Button type="button" variant="ghost" onPress={() => onChange("")}>{t("removeSchedule")}</Button>

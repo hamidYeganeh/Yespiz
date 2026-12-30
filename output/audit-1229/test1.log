@@ -1,0 +1,99 @@
+npm warn config ignoring workspace config at C:\Users\Asus\Documents\Projects\Yespiz\apps\application/.npmrc
+npm notice run yespiz_application@0.1.0 test:recipes
+npm notice run node --experimental-strip-types --test scripts/recipe-rules.test.mjs
+(node:17752) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Asus/Documents/Projects/Yespiz/apps/application/src/shared/base-menu.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\Asus\Documents\Projects\Yespiz\apps\application\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ each pizza has unique rules and no fixed dough controls (4.2853ms)
+✔ permissions skip disabled levels and enforce maximums (1.4112ms)
+✔ only additional portions are charged and basket identity includes reductions (20.6883ms)
+✔ reject malformed prices, missing ingredients, duplicates and removal of optional extras (4.5651ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 448.4666
+npm warn config ignoring workspace config at C:\Users\Asus\Documents\Projects\Yespiz\apps\application/.npmrc
+npm notice run yespiz_application@0.1.0 build:web
+npm notice run node scripts/website.mjs build
+▲ Next.js 16.4.6 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 328ms
+
+  Creating an optimized production build ...
+✓ Finished filesystem cache database compaction in 20.0s
+
+> Build error occurred
+Error: Turbopack build failed with 3 errors:
+./apps/application/src/app/layout.tsx:14:1
+Error: Module not found: Can't resolve '@/shell'
+  12 | import { DemoLocale } from "../features/shared-ui/demo-locale";
+  13 | import { GuestSession } from "../features/shared-ui/guest-session";
+> 14 | import { Shell } from "@/shell";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 | import {getLocale, getTranslations} from "next-intl/server";
+  16 | import {ThemeProvider} from "next-themes";
+  17 | import { SmoothScroll } from "../features/shared-ui/smooth-scroll";
+
+Import map: aliased to relative './src/app/components/website.tsx' inside of [project]/apps/application
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./apps/application/src/features/menu/[id]/dish-detail.tsx:5:1
+Error: Module not found: Can't resolve '@/shell'
+  3 | import { AnimatedTitle } from "@/components/ui/animated-title";
+  4 | import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
+> 5 | import { SiteHeader, SiteFooter } from "@/shell";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  6 |
+  7 | import { type RefObject, useEffect, useEffectEvent, useRef, useState } from "react";
+  8 | import { motion } from "motion/react";
+
+Import map: aliased to relative './src/app/components/website.tsx' inside of [project]/apps/application
+
+
+Import trace:
+  Server Component:
+    ./apps/application/src/features/menu/[id]/dish-detail.tsx
+    ./apps/application/src/app/pantry-preview/page.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./apps/application/src/features/shell/main-tabs.tsx:23:1
+Error: Module not found: Can't resolve '@/shell'
+  21 | import { useBasketSlide } from "./use-basket-slide";
+  22 | import { useGuest } from "../shared-ui/guest-session";
+> 23 | import { SiteHeader, SiteFooter } from "@/shell";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  24 |
+  25 | const screens = { home: memo(HomeFeed), menu: memo(MenuTab) } as const;
+  26 | type Selection = {
+
+Import map: aliased to relative './src/app/components/website.tsx' inside of [project]/apps/application
+
+
+Import trace:
+  Server Component:
+    ./apps/application/src/features/shell/main-tabs.tsx
+    ./apps/application/src/app/(tabs)/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+npm error Lifecycle script `build:web` failed with error:
+npm error code 1
+npm error path C:\Users\Asus\Documents\Projects\Yespiz\apps\application
+npm error workspace yespiz_application@0.1.0
+npm error location C:\Users\Asus\Documents\Projects\Yespiz\apps\application
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c node scripts/website.mjs build

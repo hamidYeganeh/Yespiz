@@ -1,0 +1,11 @@
+npm notice run backend@0.0.1 test:e2e
+npm notice run vitest run --config ./vitest.config.e2e.ts test/worker.e2e-spec.ts
+
+ RUN  v5.1.2 C:/Users/Asus/Documents/Projects/Yespiz/apps/backend
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  14:58:07
+   Duration  21.95s (tests 62%, import 32%, transform 6%)
+

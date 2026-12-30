@@ -1,4 +1,4 @@
-import { kitchenInstructions } from '../src/kitchen.js';
+import { kitchenInstructions } from '../src/features/fulfillment/kitchen.js';
 
 it('prints each ingredient once and preserves half, removal and extra portions', () => {
   expect(

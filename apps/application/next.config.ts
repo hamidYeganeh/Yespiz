@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
   turbopack: {
     resolveAlias: {
       "next-intl/config": "./src/i18n/request.ts",
-      "@/shell": website ? "./src/app/components/website.tsx" : "./src/shell.tsx",
+      "@/shell": website ? "./src/features/shared-ui/website.tsx" : "./src/shell.tsx",
     },
     rules: {
       "*.css": {

@@ -13,6 +13,13 @@ import { configureApi } from '../dist/bootstrap.js';
 
 const name = 'yp_race_' + randomBytes(10).toString('hex');
 const count = Number(process.env.LOAD_ORDERS || 100);
+const parallel = Number(process.env.LOAD_CONCURRENCY || 25);
+assert(
+  Number.isInteger(parallel) &&
+    parallel >= 5 &&
+    parallel <= 75 &&
+    parallel % 5 === 0,
+);
 assert(Number.isInteger(count) && count >= 5 && count <= 500);
 const local = parseEnv(readFileSync('.env', 'utf8'));
 const uri = new URL(local.DATABASE_URL);
@@ -37,6 +44,10 @@ uri.pathname = '/' + name;
 process.env.DATABASE_URL = uri.href;
 Object.assign(process.env, {
   NODE_ENV: 'test',
+  YESRIDE_NEON: '0',
+  YESRIDE_FCM_KEY: '',
+  YESRIDE_APNS_KEY: '',
+  YESPIZ_EXTERNAL_WORKER: '0',
   VERCEL: '1',
   VERCEL_ENV: 'preview',
   AUTO_INVITE_FIRST_ADMIN: 'false',
@@ -46,6 +57,7 @@ Object.assign(process.env, {
   OTP_SECRET: randomBytes(32).toString('hex'),
 });
 let app,
+  scheduled,
   created = false,
   url;
 const post = async (path, key, token, data = { expectedVersion: 1 }) => {
@@ -122,7 +134,7 @@ async function seed() {
   for (let i = 1; i <= 5; i++) {
     const owner = await account(i, 'business', 'BUSINESS');
     const restaurant = await id(
-      "INSERT INTO restaurants(owner_id,city_id,data,status) VALUES($1,$2,'{}','APPROVED') RETURNING id",
+      "INSERT INTO restaurants(owner_id,city_id,data,status) VALUES($1,$2,jsonb_build_object('name','Load kitchen'),'APPROVED') RETURNING id",
       [owner.who, city],
     );
     const branch = await id(
@@ -183,6 +195,15 @@ async function order(ref, initial = true) {
     "INSERT INTO orders(reference,quote_id,user_id,state,payment,simulated,next_dispatch) VALUES($1,$2,$3,'matching','paid',true,now())",
     [ref, quote, buyer.who],
   );
+  // Exercise the same ledger trigger as a successful simulated checkout.
+  await query(
+    "INSERT INTO payment_attempts(reference,request_key,provider,amount,currency,status) VALUES($1,$1,'simulation',1200,'EUR','pending')",
+    [ref],
+  );
+  await query(
+    "UPDATE payment_attempts SET status='paid',finished_at=clock_timestamp() WHERE reference=$1",
+    [ref],
+  );
   if (initial) {
     await query(
       "UPDATE orders SET next_dispatch=now()+interval '60 seconds' WHERE reference=$1",
@@ -236,13 +257,14 @@ try {
     TWILIO_FROM: 'test',
     GOOGLE_CLIENT_ID: 'test',
     APPLE_SERVICE_ID: 'test',
+    YESRIDE_FCM_KEY:'test', YESRIDE_FCM_EMAIL:'test@example.invalid', YESRIDE_FCM_PROJECT:'test', YESRIDE_DELIVERY_CENTS:'100',
   };
   for (let n = 0; n < 2; n++)
     execFileSync(process.execPath, ['scripts/deploy.mjs'], { env: buildEnv });
   const migrations = (
     await one('SELECT count(*)::int AS n FROM schema_migrations')
   ).n;
-  assert(migrations >= 47);
+  assert(migrations >= 59);
   const drafts = await one(
     'SELECT count(*)::int AS products,count(*) FILTER(WHERE approved_price IS NOT NULL OR enabled)::int AS published FROM catalog_drafts',
   );
@@ -251,7 +273,7 @@ try {
     JSON.parse(readFileSync('scripts/menu-drafts.json', 'utf8')).length,
   );
   assert.equal(drafts.published, 0);
-  const { inviteFirst } = await import('../dist/first-admin.js');
+  const { inviteFirst } = await import('../dist/features/identity/first-admin.js');
   const { Database: InviteDB } = await import('../dist/database.js');
   const mailDB = new InviteDB();
   let invites = 0;
@@ -274,12 +296,12 @@ try {
     await mailDB.onModuleDestroy();
   }
   await seed();
-  const { AppModule, ObserveInstrument } =
+  const { AppModule, ObserveInstrument, observeEnabled } =
     await import('../dist/app.module.js');
   app = configureApi(
     await NestFactory.create(AppModule, {
       rawBody: true,
-      instrument: ObserveInstrument,
+      ...(observeEnabled ? {instrument: ObserveInstrument} : {}),
       logger: ['error'],
     }),
   );
@@ -293,7 +315,7 @@ try {
   assert.equal((await worker('invalid')).status, 401);
   if (new Date().getSeconds() >= 55) await sleep(5500);
   await order('barrier', false);
-  const scheduled = worker(cron)
+  scheduled = worker(cron)
     .then(async (r) => ({ status: r.status, ...(await r.json()) }))
     .catch(() => ({ status: 0 }));
   for (let i = 0; i < 100; i++) {
@@ -344,9 +366,9 @@ try {
   );
   const latencies = [];
   let elapsed = 0;
-  for (let offset = 0; offset < count; offset += 5) {
+  for (let offset = 0; offset < count; offset += parallel / 5) {
     const group = [];
-    for (let i = offset; i < Math.min(offset + 5, count); i++) {
+    for (let i = offset; i < Math.min(offset + parallel / 5, count); i++) {
       const ref = 'batch-' + i;
       await order(ref);
       group.push(await offers(ref));
@@ -391,6 +413,15 @@ try {
       ? { state: 'cancelled', payment: 'refunded', units: 0 }
       : { state: 'confirmed', payment: 'paid', units: 1 },
   );
+  const cash = await one(`SELECT sum(amount)::int AS net,
+      count(*) FILTER(WHERE kind='refund')::int AS refunds
+    FROM cash_events WHERE reference='cancel' AND currency='EUR'`);
+  assert.deepEqual(
+    cash,
+    state.state === 'cancelled'
+      ? { net: 0, refunds: 1 }
+      : { net: 1200, refunds: 0 },
+  );
   await order('expired');
   await query(
     "UPDATE kitchen_offers SET expires_at=now()-interval '1 second' WHERE reference='expired'",
@@ -402,8 +433,8 @@ try {
   );
   // Multiple independent worker pools must not fan out duplicate offers.
   const { Database } = await import('../dist/database.js');
-  const { KitchenOffers } = await import('../dist/kitchen-offers.js');
-  const { PositionCleanup } = await import('../dist/position-cleanup.js');
+  const { KitchenOffers } = await import('../dist/features/fulfillment/kitchen-offers.js');
+  const { PositionCleanup } = await import('../dist/features/delivery/position-cleanup.js');
   const pools = Array.from({ length: 3 }, () => new Database());
   try {
     for (let i = 0; i < 12; i++) await order('dispatch-' + i, false);
@@ -491,7 +522,7 @@ try {
     postgres: (await one('SHOW server_version')).server_version,
     blocked,
     orders: count,
-    concurrency: 25,
+    concurrency: Math.min(count * 5, parallel),
     requests: latencies.length,
     success: count,
     conflicts: count * 4,
@@ -506,6 +537,7 @@ try {
     },
     auditIncludingBarrier: audit,
     cancelRace: state,
+    cancelCash: cash,
     lateAcceptancesRejected: late.length,
     cron: result,
   };
@@ -519,8 +551,15 @@ try {
   report.parallelDispatch = { workers: 3, orders: 12, uniqueOffers: 60 };
   mkdirSync('.temp', { recursive: true });
   writeFileSync('.temp/load.json', JSON.stringify(report, null, 2) + '\n');
+  mkdirSync('../../output/pilot', { recursive: true });
+  writeFileSync(
+    `../../output/pilot/load-${count}-${parallel}.json`,
+    JSON.stringify(report, null, 2) + '\n',
+  );
   console.log(JSON.stringify(report));
 } finally {
+  // An early assertion failure must not tear down the pool mid-dispatch.
+  await scheduled;
   await app?.close();
   await db.end();
   if (created && /^yp_race_[a-f0-9]{20}$/.test(name))

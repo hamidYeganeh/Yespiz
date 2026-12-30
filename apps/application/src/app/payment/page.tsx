@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { PaymentFlow } from "./payment-flow";
+import { PaymentFlow } from "../../features/payment/payment-flow";
 
 export async function generateMetadata() {
   const t = await getTranslations("Application.checkout");

@@ -1,4 +1,5 @@
 "use client";
+import { Button as UiButton } from "@heroui/react";
 import { AnimatedTitle } from "@/components/ui/animated-title";
 import { website } from "@/lib/app-entry";
 
@@ -276,7 +277,7 @@ export function BottomSheet({ ref, title, leading, closeLabel, onCloseStart, onC
         <div aria-hidden className="stacked-drawer-handle" />
         {leading}
         <AnimatedTitle as="h2" id={titleId} delay={!reduce && firstTitle === title ? 190 : 0}>{title}</AnimatedTitle>
-        <button type="button" aria-label={closeLabel} onClick={() => close()}><X size={19} /></button>
+        <UiButton data-yp-control="" type="button" aria-label={closeLabel} onPress={() => close()}><X size={19} /></UiButton>
       </div>
       <SheetContent close={() => close()}>{children}</SheetContent>
     </motion.div>
@@ -299,9 +300,9 @@ export function StackedDrawer({ sheets, trigger, children, className }: {
       {close => <>
         <p className="text-sm text-muted">{sheet.description}</p>
         <div className="mt-auto flex flex-col gap-2.5">
-          {sheet.next && sheets[index + 1] && <button type="button" className="primary-action h-11 rounded-full bg-foreground text-background"
-            onClick={() => setDepth(index + 2)}>{sheet.next}</button>}
-          <button type="button" className="h-11 rounded-full bg-surface-secondary" onClick={close}>Done</button>
+          {sheet.next && sheets[index + 1] && <UiButton data-yp-control="" type="button" className="primary-action h-11 rounded-full bg-foreground text-background"
+            onPress={() => setDepth(index + 2)}>{sheet.next}</UiButton>}
+          <UiButton data-yp-control="" type="button" className="h-11 rounded-full bg-surface-secondary" onClick={close}>Done</UiButton>
         </div>
         {layer(index + 1)}
       </>}
@@ -309,7 +310,7 @@ export function StackedDrawer({ sheets, trigger, children, className }: {
   }
   return <div data-sheet-surface="" className={cx("flex min-h-[560px] flex-col bg-surface p-7", className)}>
     {children}
-    <button type="button" className="primary-action mt-auto h-11 rounded-full bg-foreground text-background" onClick={() => setDepth(1)}>{trigger}</button>
+    <UiButton data-yp-control="" type="button" className="primary-action mt-auto h-11 rounded-full bg-foreground text-background" onPress={() => setDepth(1)}>{trigger}</UiButton>
     {layer(0)}
   </div>;
 }

@@ -1,0 +1,536 @@
+{
+ "rows": [
+  {
+   "id": "long-address",
+   "width": 375,
+   "lang": "en",
+   "path": "/auth/sign-up/",
+   "overflow": 0,
+   "text": "Say Yes to Pizza A little fire, a little flour, a slice of joy at any hour. Continue with email Continue as guest Where should we deliver? Mark your entrance on the map. AT · Currently closed Map view Choose a city Choose a city AT · AT DE · DE Innere Stadt Leopoldstadt Schwedenplatz Stephansdom + − © OpenStreetMap contributors No street map for this area. Check the coordinates. Coordinates · 48.50000, 16.50000 Your name Street and house number Phone number (optional) Invitation code (optional) Create account",
+   "clips": [],
+   "controls": [
+    [
+     "Continue with email",
+     331,
+     54
+    ],
+    [
+     "Continue as guest",
+     160,
+     44
+    ],
+    [
+     "Go back",
+     44,
+     44
+    ],
+    [
+     "Close",
+     44,
+     44
+    ],
+    [
+     "Map view",
+     338,
+     44
+    ],
+    [
+     "Zoom in",
+     30,
+     30
+    ],
+    [
+     "Zoom out",
+     30,
+     30
+    ],
+    [
+     "",
+     338,
+     52
+    ],
+    [
+     "Tandelmarktgasse 1",
+     338,
+     52
+    ],
+    [
+     "+43 660 1234567",
+     338,
+     52
+    ],
+    [
+     "",
+     338,
+     52
+    ],
+    [
+     "Create account",
+     338,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "registered",
+   "width": 375,
+   "lang": "en",
+   "path": "/",
+   "overflow": 0,
+   "text": "· Home Kaiser-Franz-Joseph-Straße 128, Haus B, Tür 17 What are you craving? All pizzas Spicy Vegetarian Promos % Add extra security to your account Set a password Tonight’s pick Margherita Margherita Fresh basil · Mozzarella · Tomato sauce Price €19 Popular picks See menu Margherita Fresh basil · Mozzarella · Tomato sauce €19.00 Menu Beverages Classics & vegetables White pizzas Chicken & meat Seafood Dessert Menu for AT · AT AT · AT DE · DE Use delivery address Margherita Fresh basil · Mozzarella · Tomato sauce €19 0 items",
+   "clips": [
+    [
+     "Kaiser-Franz-Joseph-Straße 128, Haus B, Tür 17",
+     195,
+     270
+    ],
+    [
+     "Spicy",
+     83,
+     88
+    ],
+    [
+     "Promos\n%",
+     83,
+     94
+    ]
+   ],
+   "controls": [
+    [
+     "Kaiser-Franz-Joseph-Straße 128, Haus B, ",
+     237,
+     42
+    ],
+    [
+     "What are you craving?",
+     278,
+     48
+    ],
+    [
+     "Voice search",
+     44,
+     44
+    ],
+    [
+     "All pizzas",
+     83,
+     82
+    ],
+    [
+     "Spicy",
+     83,
+     82
+    ],
+    [
+     "Vegetarian",
+     83,
+     82
+    ],
+    [
+     "Promos\n%",
+     83,
+     82
+    ],
+    [
+     "Add extra security to your account\nSet a",
+     239,
+     38
+    ],
+    [
+     "Not now",
+     44,
+     44
+    ],
+    [
+     "Next featured pizza",
+     44,
+     44
+    ],
+    [
+     "Margherita",
+     329,
+     236
+    ],
+    [
+     "Save dish · Margherita",
+     44,
+     44
+    ],
+    [
+     "Add Margherita to basket",
+     46,
+     46
+    ],
+    [
+     "See menu",
+     83,
+     44
+    ],
+    [
+     "Margherita\n\nFresh basil · Mozzarella · T",
+     351,
+     176
+    ],
+    [
+     "Add Margherita to basket",
+     46,
+     46
+    ],
+    [
+     "Profile menu",
+     56,
+     56
+    ],
+    [
+     "Home",
+     56,
+     48
+    ],
+    [
+     "Menu",
+     56,
+     48
+    ],
+    [
+     "View basket · 0 items",
+     56,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "address-book",
+   "width": 375,
+   "lang": "en",
+   "path": "/profile/address/",
+   "overflow": 0,
+   "text": "Delivery addresses Home Profile Home Kaiser-Franz-Joseph-Straße 128, Haus B, Tür 17 Add New Address",
+   "clips": [],
+   "controls": [
+    [
+     "Go back",
+     48,
+     48
+    ],
+    [
+     "Home",
+     38,
+     28
+    ],
+    [
+     "Profile",
+     40,
+     28
+    ],
+    [
+     "Home\nKaiser-Franz-Joseph-Straße 128, Hau",
+     351,
+     96
+    ],
+    [
+     "Add New Address",
+     351,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "member",
+   "width": 375,
+   "lang": "en",
+   "path": "/profile/",
+   "overflow": 0,
+   "text": "Profile Notifications New L Léonie Müller-García leonie+qa@example.org Favorites Special offers Ordering Delivery addresses Payment methods Preferences & support Settings Help center Improve Yespiz Share app usage this session Optional. Admins see page names, actions and errors with your account ID for 30 days. Ordering Ordering Payment Delivery Speed Other Send feedback 0 items",
+   "clips": [],
+   "controls": [
+    [
+     "Notifications\nNew",
+     44,
+     44
+    ],
+    [
+     "L\nLéonie Müller-García\n\nleonie+qa@exampl",
+     343,
+     78
+    ],
+    [
+     "Favorites",
+     167,
+     95
+    ],
+    [
+     "Special offers",
+     167,
+     95
+    ],
+    [
+     "Delivery addresses",
+     343,
+     60
+    ],
+    [
+     "Payment methods",
+     343,
+     60
+    ],
+    [
+     "Settings",
+     343,
+     60
+    ],
+    [
+     "Help center",
+     343,
+     60
+    ],
+    [
+     "",
+     13,
+     13
+    ],
+    [
+     "1 / 5",
+     40,
+     40
+    ],
+    [
+     "2 / 5",
+     40,
+     40
+    ],
+    [
+     "3 / 5",
+     40,
+     40
+    ],
+    [
+     "4 / 5",
+     40,
+     40
+    ],
+    [
+     "5 / 5",
+     40,
+     40
+    ],
+    [
+     "Topic",
+     279,
+     47
+    ],
+    [
+     "Send feedback",
+     147,
+     40
+    ],
+    [
+     "Profile menu",
+     56,
+     56
+    ],
+    [
+     "Home",
+     56,
+     48
+    ],
+    [
+     "Menu",
+     56,
+     48
+    ],
+    [
+     "View basket · 0 items",
+     56,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "methods",
+   "width": 375,
+   "lang": "en",
+   "path": "/payment/",
+   "overflow": 0,
+   "text": "Checkout Your order 1 item · €19.00 Edit basket Add a drink Delivery Delivery address Kaiser-Franz-Joseph-Straße 128, Haus B, Tür 17 Delivery time As soon as possible Payment stripe Payment method Stripe Offers Total Amount € 19.00 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 . 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 €19.00 Continue to payment Stripe",
+   "clips": [
+    [
+     "Your order\n1 item · €19.00\nEdit basket",
+     351,
+     376
+    ]
+   ],
+   "controls": [
+    [
+     "Back",
+     48,
+     48
+    ],
+    [
+     "Your order\n1 item · €19.00\nEdit basket",
+     351,
+     140
+    ],
+    [
+     "Add a drink",
+     127,
+     56
+    ],
+    [
+     "Delivery address\nKaiser-Franz-Joseph-Str",
+     323,
+     91
+    ],
+    [
+     "Delivery time\nAs soon as possible",
+     323,
+     69
+    ],
+    [
+     "stripe\nPayment method\nStripe",
+     323,
+     68
+    ],
+    [
+     "Offers",
+     323,
+     68
+    ],
+    [
+     "Continue to payment",
+     343,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "cash",
+   "width": 375,
+   "lang": "en",
+   "path": "/payment/",
+   "overflow": 0,
+   "text": "Checkout Your order 1 item · €19.00 Edit basket Add a drink Delivery Delivery address Kaiser-Franz-Joseph-Straße 128, Haus B, Tür 17 Delivery time As soon as possible Payment € Payment method Cash on delivery Offers Total Amount € 19.00 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 . 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 €19.00 Review order Pay the courier on delivery",
+   "clips": [
+    [
+     "Your order\n1 item · €19.00\nEdit basket",
+     351,
+     376
+    ]
+   ],
+   "controls": [
+    [
+     "Back",
+     48,
+     48
+    ],
+    [
+     "Your order\n1 item · €19.00\nEdit basket",
+     351,
+     140
+    ],
+    [
+     "Add a drink",
+     127,
+     56
+    ],
+    [
+     "Delivery address\nKaiser-Franz-Joseph-Str",
+     323,
+     91
+    ],
+    [
+     "Delivery time\nAs soon as possible",
+     323,
+     69
+    ],
+    [
+     "€\nPayment method\nCash on delivery",
+     323,
+     68
+    ],
+    [
+     "Offers",
+     323,
+     68
+    ],
+    [
+     "Review order",
+     343,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "review",
+   "width": 375,
+   "lang": "en",
+   "path": "/payment/",
+   "overflow": 0,
+   "text": "Checkout Your order 1 item · €19.00 Edit basket Add a drink Delivery Delivery address Kaiser-Franz-Joseph-Straße 128, Haus B, Tür 17 Delivery time As soon as possible Payment stripe Payment method Stripe Offers Total Amount € 19.00 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 . 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 €19.00 Continue to payment Stripe Review payment stripe Stripe €19.00 Test kitchen · Haus B Estimated arrival · 29 Dec 2026, 14:16 Allergens · example Continue to payment · €19.00 Back to checkout",
+   "clips": [
+    [
+     "Your order\n1 item · €19.00\nEdit basket",
+     351,
+     376
+    ]
+   ],
+   "controls": [
+    [
+     "Back",
+     48,
+     48
+    ],
+    [
+     "Your order\n1 item · €19.00\nEdit basket",
+     351,
+     140
+    ],
+    [
+     "Add a drink",
+     127,
+     56
+    ],
+    [
+     "Delivery address\nKaiser-Franz-Joseph-Str",
+     323,
+     91
+    ],
+    [
+     "Delivery time\nAs soon as possible",
+     323,
+     69
+    ],
+    [
+     "stripe\nPayment method\nStripe",
+     323,
+     68
+    ],
+    [
+     "Offers",
+     323,
+     68
+    ],
+    [
+     "Continue to payment",
+     343,
+     56
+    ],
+    [
+     "Close",
+     44,
+     56
+    ],
+    [
+     "Continue to payment · €19.00",
+     338,
+     56
+    ],
+    [
+     "Back to checkout",
+     338,
+     52
+    ]
+   ]
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,9 @@
+PASS restored test schema, marker rows, ACL and migration replay {
+  migrations: '59',
+  tables: '101',
+  markers: '500',
+  total: '125250',
+  payment_config: '1',
+  can_update: true
+} ms 3741
+Removed test databases 2

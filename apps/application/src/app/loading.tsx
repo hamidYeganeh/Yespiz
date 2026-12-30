@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { PageSkeleton } from "@/components/ui/loading-skeleton";
-import { LaunchArtwork } from "./launch/launch-artwork";
+import { LaunchArtwork } from "../features/launch/launch-artwork";
 
 export default function Loading() {
   const path = usePathname();

@@ -1,0 +1,11 @@
+npm notice run backend@0.0.1 test:e2e
+npm notice run vitest run --config ./vitest.config.e2e.ts --no-file-parallelism
+
+ RUN  v5.1.2 C:/Users/Asus/Documents/Projects/Yespiz/apps/backend
+
+
+ Test Files  4 passed (4)
+      Tests  6 passed (6)
+   Start at  15:24:13
+   Duration  139.62s (tests 92%, import 7%)
+

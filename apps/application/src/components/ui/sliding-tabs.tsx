@@ -4,7 +4,7 @@ import { Highlight, HighlightItem } from "@animate-ui/react/primitives/effects/h
 import { Tabs } from "@heroui/react";
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
 import { useState, type ReactNode } from "react";
-import { tabHighlightTransition } from "@/app/components/tab-highlight";
+import { tabHighlightTransition } from "@/features/shared-ui/tab-highlight";
 import "./sliding-tabs.css";
 
 // The tab or link owns selection and keyboard handling. The highlight only follows it.

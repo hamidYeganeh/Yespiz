@@ -1,0 +1,619 @@
+.yp-shell,
+.yp-auth {
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 14px;
+    color: var(--gray-500);
+    background: var(--gray-100);
+}
+.yp-auth > div {
+    min-height: 100dvh;
+    height: auto;
+}
+.yp-auth > div > div:first-child {
+    min-width: 0;
+}
+.yp-title {
+    font-size: 1.75rem;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    margin-bottom: 1.5rem;
+}
+.yp-login .yp-title {
+    font-size: 1.875rem;
+    margin: 2rem 0 0.45rem;
+}
+.yp-login form {
+    display: grid;
+    gap: 1.35rem;
+    margin-top: 2.25rem;
+}
+.yp-login label {
+    display: grid;
+    gap: 0.45rem;
+    min-width: 0;
+}
+.yp-login .input-wrapper {
+    min-width: 0;
+}
+.yp-login .minor {
+    font-weight: 600;
+    color: var(--gray-900);
+    text-decoration: underline;
+}
+.yp-login .minor:disabled {
+    color: var(--gray-500);
+}
+.yp-login a {
+    color: var(--primary);
+    font-weight: 600;
+}
+.yp-mark {
+    display: grid;
+    place-items: center;
+    width: 39px;
+    height: 40px;
+    flex-shrink: 0;
+    background: #1f2937;
+    color: white;
+    font-size: 25px;
+    clip-path: polygon(50% 0, 95% 24%, 95% 76%, 50% 100%, 5% 76%, 5% 24%);
+}
+.yp-login .yp-mark {
+    width: 52px;
+    height: 54px;
+    font-size: 34px;
+}
+.yp-shell fieldset,
+.yp-auth fieldset,
+.yp-shell .card {
+    min-width: 0;
+}
+.yp-sections .menu-item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 44px;
+    gap: 12px;
+    padding: 8px 12px;
+    text-align: left;
+    border-radius: 10px;
+    font-weight: 600;
+    color: var(--gray-700);
+}
+.yp-sections[data-compact="true"] .menu-item {
+    justify-content: center;
+    padding-inline: 0;
+}
+.yp-sections .menu-item:hover { background: var(--gray-100); }
+.yp-sections .menu-item[aria-current="page"] { color: #075bbb; background: #eaf3ff; }
+.yp-sections .menu-item svg { width: 21px; height: 21px; }
+.yp-shell .menu-item svg {
+    stroke-width: 1.55;
+}
+.yp-content {
+    max-width: 1700px;
+    padding: 24px 32px 64px;
+    margin: auto;
+}
+.yp-dash {
+    display: grid;
+    grid-template-columns: minmax(0, 1.76fr) minmax(290px, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+.yp-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+.yp-grid > * {
+    min-width: 0;
+}
+.yp-delivery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.yp-delivery .yp-card > button {
+    margin-bottom: 16px;
+}
+.yp-discount {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: 16px;
+}
+.yp-discount > :is(label:first-child, button) {
+    grid-column: 1 / -1;
+    justify-self: start;
+}
+.yp-work fieldset.yp-discount > label + label {
+    margin-top: 0;
+}
+.yp-work,
+.yp-login {
+    overflow-wrap: anywhere;
+}
+.yp-work :is(h2, h3) {
+    font-size: 20px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+.yp-work h3 {
+    font-size: 17px;
+}
+.yp-work :is(p, small) {
+    margin: 0.45rem 0;
+    line-height: 1.6;
+}
+.yp-work small {
+    font-size: 13px;
+}
+.yp-work :is(b, strong) {
+    color: var(--gray-900);
+}
+.yp-work article,
+.yp-card,
+.yp-empty {
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    min-width: 0;
+}
+.yp-work .yp-empty {
+    min-height: 168px;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 10px;
+    font-weight: 500;
+    text-align: center;
+}
+.yp-empty svg {
+    width: 50px;
+    height: 50px;
+    padding: 10px;
+    background: var(--gray-100);
+    border-radius: 50%;
+    color: var(--gray-500);
+}
+.yp-card .yp-empty {
+    border: none;
+    background: var(--gray-50);
+}
+.yp-work form {
+    display: grid;
+    gap: 16px;
+    margin-top: 16px;
+    grid-template-columns: minmax(0, 1fr);
+}
+.yp-work label {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    max-width: 100%;
+    font-weight: 500;
+}
+.yp-work :is(input:not([type='checkbox'], [type='radio']), select, textarea),
+.yp-filter,
+.yp-login input:not(.input) {
+    min-width: 0;
+    max-width: 100%;
+    min-height: 44px;
+    background: var(--gray-100);
+    border: 1px solid transparent;
+    border-radius: 12px;
+    color: var(--gray-800);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 12px;
+}
+.yp-work :is(select, input, textarea):focus,
+.yp-login input:not(.input):focus,
+.yp-filter:focus {
+    outline: 2px solid var(--primary);
+    background: white;
+}
+.yp-work select,
+.yp-filter {
+    cursor: pointer;
+    padding-right: 20px;
+}
+.yp-filter {
+    min-height: 40px;
+    padding: 8px 10px;
+}
+@media (max-width: 400px) {
+    .yp-filter {
+        font-size: 13px;
+        padding-inline: 6px;
+    }
+}
+@media (max-width: 350px) {
+    .yp-filter {
+        width: 100%;
+    }
+}
+.yp-work button:not([data-choice]),
+.yp-login button:not(.button, .minor) {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+    border-radius: 12px;
+    padding: 10px 16px;
+    line-height: 20px;
+    cursor: pointer;
+    max-width: 100%;
+    transition: background 0.15s;
+}
+.yp-work button:not([data-choice]):hover,
+.yp-login button:not(.button, .minor):hover {
+    background: var(--primary-deep);
+}
+.yp-work button.minor {
+    background: white;
+    color: var(--gray-800);
+    box-shadow: inset 0 0 0 1px var(--gray-300);
+}
+.yp-work button.minor:hover {
+    background: var(--gray-100);
+}
+.yp-work button:is([value='reject'], [value='archive'], [value='cancel']) {
+    background: #fff1f2;
+    color: #be123c;
+    box-shadow: none;
+}
+.yp-work :disabled,
+.yp-login :disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+.yp-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 12px 0 16px;
+}
+.yp-bar > h2 {
+    flex: 1 1 175px;
+    margin: 0;
+}
+.yp-work > .yp-bar:first-child,
+.yp-work > fieldset > .yp-bar:first-child {
+    margin-top: 0;
+}
+.yp-card > .yp-bar:has(label) {
+    align-items: flex-end;
+}
+.yp-work > .yp-bar,
+.yp-queue > .yp-bar:first-child,
+.yp-work > fieldset > .yp-bar:first-child {
+    background: white;
+    border: 1px solid var(--gray-200);
+    padding: 16px;
+    border-radius: 16px;
+}
+.yp-work > .yp-bar > button:last-child,
+.yp-tabs > button:last-child {
+    margin-left: auto;
+}
+.yp-tabs button:not(:last-child) {
+    text-transform: capitalize;
+}
+.yp-work .yp-tabs button:not(:last-child) {
+    box-shadow: none;
+}
+.yp-work .yp-tabs button:not(.minor) {
+    background: var(--primary-subtle);
+    color: var(--primary-deep);
+}
+.yp-work .yp-badge {
+    display: inline-block;
+    font-size: 12px;
+    background: #f5f5f5;
+    color: #525252;
+    font-weight: 700;
+    border-radius: 8px;
+    padding: 2px 8px;
+    margin: 0 0 10px;
+}
+.yp-badge:is([data-status='APPROVED'], [data-status='ACTIVE']) {
+    background: #dcfce7;
+    color: #047857;
+}
+.yp-badge:is([data-status='PENDING'], [data-status='PAUSED']) {
+    background: #fef3c7;
+    color: #92400e;
+}
+.yp-badge[data-status='REJECTED'] {
+    background: #ffe4e6;
+    color: #be123c;
+}
+.yp-work [role='alert'],
+.yp-error,
+.yp-login [role='alert'],
+.yp-notice,
+.yp-work [role='status']:not(:empty) {
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    color: #9f1239;
+    background: #fff1f2;
+}
+.yp-notice,
+.yp-work [role='status']:not(:empty) {
+    color: #065f46;
+    background: #ecfdf5;
+}
+.yp-work .yp-payments {
+    max-width: 860px;
+}
+.yp-work .yp-payments label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 0;
+    margin: 0;
+    border-top: 1px solid var(--gray-200);
+    font-weight: 600;
+    color: var(--gray-900);
+    cursor: pointer;
+}
+.yp-work .yp-payments input[type='checkbox'] {
+    appearance: none;
+    width: 44px;
+    height: 25px;
+    border-radius: 20px;
+    background: #d4d4d4;
+    padding: 3px;
+    cursor: pointer;
+}
+.yp-work .yp-payments input:checked {
+    background: var(--primary);
+}
+.yp-payments input:before {
+    content: '';
+    display: block;
+    width: 19px;
+    height: 19px;
+    border-radius: 100%;
+    background: white;
+    transition: transform 0.15s;
+}
+.yp-payments input:checked:before {
+    transform: translateX(19px);
+}
+.yp-payments button {
+    float: right;
+}
+.yp-work .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
+    gap: 12px;
+    margin: 16px 0;
+}
+.yp-work .metrics div {
+    background: var(--gray-100);
+    padding: 16px;
+    border-radius: 14px;
+    font-weight: 600;
+}
+.yp-work .metrics strong {
+    display: block;
+    font-size: 22px;
+    margin-top: 6px;
+}
+.yp-work .metrics div:first-child {
+    background: #e0f2fe;
+}
+.yp-work .metrics div:nth-child(2) {
+    background: #d1fae5;
+}
+.yp-work .metrics div:nth-child(3) {
+    background: #f3e8ff;
+}
+@media (max-height: 800px) {
+    .yp-shell .side-nav-content nav > div {
+        margin-bottom: 8px;
+    }
+    .yp-shell .side-nav-content .menu-item {
+        height: 44px;
+    }
+}
+@media (max-width: 1150px) {
+    .yp-grid,
+    .yp-dash {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+@media (max-width: 767px) {
+    .yp-content {
+        padding: 18px 14px 40px;
+    }
+    .yp-title {
+        font-size: 24px;
+    }
+    .yp-work article,
+    .yp-card,
+    .yp-shell .card-body {
+        padding: 16px;
+    }
+    .yp-work article article,
+    .yp-card article {
+        padding: 12px;
+    }
+    .yp-auth > div {
+        padding: 20px;
+    }
+    .yp-auth > div > div:first-child > div {
+        padding: 0;
+    }
+    .yp-work .yp-bar {
+        gap: 8px;
+    }
+    .yp-work .yp-bar > h2 {
+        flex-basis: 100%;
+    }
+    .yp-work .yp-bar > label {
+        flex: 1 1 155px;
+    }
+    .yp-work .yp-bar > button {
+        padding: 10px 12px;
+    }
+}
+.yp-products {
+    display: grid;
+    gap: 0.45rem;
+    max-height: 52vh;
+    overflow: auto;
+    margin-top: 1rem;
+}
+.yp-products button {
+    display: flex;
+    justify-content: space-between;
+    text-align: left;
+    gap: 1rem;
+    align-items: center;
+}
+.yp-products button small {
+    color: inherit;
+    font-weight: 400;
+}
+.yp-work label:has(input[type='checkbox']) {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.yp-work input[type='checkbox'] {
+    accent-color: var(--primary);
+    width: 1.15rem;
+    height: 1.15rem;
+}
+.yp-work details {
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--gray-200);
+    margin-top: 0.7rem;
+}
+.yp-work summary {
+    cursor: pointer;
+    font-weight: 650;
+}
+.yp-work fieldset > button {
+    margin: 0.5rem 0;
+}
+.yp-work fieldset > label + label {
+    margin-top: 0.7rem;
+}
+.yp-work .yp-bar input[type='text'] {
+    max-width: 8rem;
+}
+.yp-recipe {
+    border-top: 1px dashed currentColor;
+    padding: 0.65rem 0;
+    overflow-wrap: anywhere;
+}
+.yp-package-label {
+    display: none;
+}
+.yp-finance {
+    overflow-wrap: anywhere;
+}
+.yp-work nav.yp-bar {
+    margin-bottom: 1.25rem;
+}
+@media (max-width: 760px) {
+    .yp-finance :is(table, tbody, tr) {
+        display: block;
+        white-space: normal;
+    }
+    .yp-finance thead {
+        position: absolute;
+        clip-path: inset(50%);
+        height: 1px;
+        width: 1px;
+        overflow: hidden;
+    }
+    .yp-finance tr + tr {
+        margin-top: 1rem;
+        border-top: 2px solid var(--primary);
+    }
+    .yp-finance table td {
+        display: grid;
+        grid-template-columns: 35% minmax(0, 1fr);
+        gap: 0.75rem;
+        padding: 0.5rem 0;
+        text-align: right;
+    }
+    .yp-finance td::before {
+        content: attr(data-label);
+        color: #59655f;
+        text-align: left;
+    }
+}
+.yp-finance :is(input, textarea, select, button, label) {
+    min-width: 0;
+    max-width: 100%;
+}
+.yp-finance table {
+    width: 100%;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.yp-finance :is(th, td) {
+    padding: 0.65rem;
+    border-bottom: 1px solid #dee1da;
+}
+.yp-finance .scroll {
+    margin: 1rem 0;
+    overflow: auto;
+}
+@media print {
+    body:has(> .yp-package-label) > :not(.yp-package-label) {
+        display: none !important;
+    }
+    body:has(> .yp-package-label) {
+        background: white;
+        color: black;
+        overflow: visible;
+        height: auto;
+    }
+    .yp-package-label {
+        display: block;
+        font: 12pt/1.35 sans-serif;
+        overflow-wrap: anywhere;
+    }
+    .yp-package-label p {
+        margin: 0.3em 0;
+    }
+    .yp-package-label .yp-recipe {
+        break-inside: avoid;
+    }
+}
+
+
+.yp-choice {
+    min-width: 0;
+    max-width: 100%;
+}
+.yp-choice button[data-choice] {
+    max-width: 100%;
+    min-height: 42px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gray-800);
+    background: var(--gray-100);
+    border-radius: 12px;
+    padding: 10px 12px;
+    padding-inline-end: 32px;
+    justify-content: space-between;
+}
+.yp-choice button[data-choice]:is(:hover, [data-open]) {
+    background: var(--gray-200);
+}
+.yp-choice .select__value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

@@ -110,3 +110,14 @@ body [data-sileo-title][data-state="success"] {
 .notice-list a {display:grid;gap:.2rem;min-width:0}
 .notice-list strong {text-transform:capitalize}
 .notice-list small,.notice-list p {overflow-wrap:anywhere;font-size:.8rem;color:var(--muted)}
+
+/* Keep the product theme while using HeroUI focus, press and validation behavior. */
+@layer components {
+  [data-yp-control][data-slot] { all: revert-layer; }
+}
+[data-yp-control][data-focus-visible] { outline: 2px solid currentColor; outline-offset: 3px; }
+
+.yp-choice { min-width:0; max-width:100%; }
+.yp-choice [data-choice] {width:100%;min-height:44px;justify-content:space-between;}
+.catalog-results .yp-choice {display:flex;flex-flow:row nowrap;align-items:center;gap:12px;padding:12px;width:100%}
+.catalog-results .yp-choice [data-choice]{flex:1;min-width:0;}

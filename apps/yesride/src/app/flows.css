@@ -1,0 +1,713 @@
+/* Compact mobile flows and route states */
+.login-card .secondary-login.text {
+  align-self: flex-end;
+  font-size: 0.76rem;
+  color: var(--muted);
+  background: none;
+  min-height: 28px;
+}
+.login-card[data-mode="phone"] button.primary {
+  margin-top: 0;
+}
+.login-card .actions button {
+  min-height: 48px;
+}
+.secret {
+  position: relative;
+}
+.secret input {
+  padding-right: 46px;
+}
+.secret .text {
+  position: absolute;
+  right: 3px;
+  inset-block: 0;
+  width: 42px;
+  background: none;
+  color: var(--muted);
+}
+.login-card:has(.secret) {
+  animation-delay: 0s;
+}
+.full-dialog .tray .phone-flow {
+  flex-direction: column;
+  align-items: stretch;
+  flex: 1;
+  gap: 12px;
+  padding-top: 18px;
+}
+.full-dialog .phone-flow label {
+  flex: none;
+}
+.phone-flow > button:first-of-type,
+.final-action {
+  margin-top: auto;
+}
+.full-dialog .phone-flow button.text {
+  min-height: 40px;
+}
+.viewfinder {
+  position: relative;
+}
+.viewfinder:after {
+  position: absolute;
+  inset: 14%;
+  content: "";
+  border: 2px solid #fff9;
+  border-radius: 20px;
+  box-shadow: 0 0 0 80px #1114;
+  pointer-events: none;
+}
+.viewfinder {
+  overflow: hidden;
+  border-radius: 20px;
+}
+.viewfinder video {
+  display: block;
+}
+.shift-strip.searching {
+  display: flex;
+  align-items: center;
+}
+.shift-strip.searching button.tiny {
+  white-space: nowrap;
+  gap: 9px;
+}
+.shift-strip.searching button.limit-link {
+  padding: 5px 10px 5px 2px;
+  min-height: 38px;
+  line-height: 1.26;
+  font-size: 0.64rem;
+  background: none;
+  color: var(--muted);
+  text-align: left;
+}
+.rule-count {
+  display: flex;
+  justify-content: space-around;
+  margin-block: 18px;
+}
+.rule-count strong {
+  display: block;
+  font-size: 1.4rem;
+}
+.rule-notes {
+  text-align: left;
+  display: grid;
+  gap: 10px;
+  padding-block: 16px;
+  border-block: 1px solid var(--panel);
+}
+.rule-notes b:before {
+  content: "";
+  display: inline-block;
+  background: var(--accent);
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+.mission .eta {
+  min-height: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: none;
+  margin: auto;
+  padding: 0 12px;
+  font-size: 0.65rem;
+}
+.eta strong {
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.job-sheet:has(.eta[data-fold]),
+.sheet.job-sheet:has(.eta):has([data-fold="true"]) {
+  height: auto;
+  min-height: 120px;
+}
+.mission[data-typing="false"] .handoff:not(:focus-within) {
+  position: absolute;
+  clip-path: inset(50%);
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+}
+.mission[data-typing="false"] .parcel {
+  display: none;
+}
+.mission[data-typing="true"]:not([data-open="true"])
+  :is(.journey, .extras, .more-trip) {
+  display: none;
+}
+.mission[data-open="true"] .trip-extra {
+  margin-top: 14px;
+}
+.mission .job-content .start-handoff {
+  min-height: 48px;
+  width: 100%;
+  order: 4;
+}
+.job-sheet:has(.mission[data-typing="true"]) {
+  max-height: calc(100dvh - var(--top) - 74px);
+}
+.mission .job-content .line.extras {
+  margin: 0;
+}
+.job-sheet .mission .trip-extra {
+  display: grid;
+  gap: 12px;
+}
+.job-sheet:has(.stop-tabs) {
+  max-height: min(65dvh, 580px);
+}
+[data-page="Help"] .body,
+[data-page="Safety"] .body {
+  min-height: calc(100dvh - var(--top) - var(--inset) - 85px);
+}
+.ticket,
+.safety-page {
+  flex: 1;
+}
+.ticket label {
+  flex: 0 0 auto;
+}
+.ticket label[hidden] {
+  display: none;
+}
+.ticket .ink,
+.contact-btn,
+.safety-page .call {
+  margin-top: auto;
+}
+.safety-page .art {
+  margin-top: auto;
+  scale: 1.25;
+  margin-bottom: 16px;
+}
+.safety-page {
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+}
+.failed-note {
+  background: color-mix(in srgb, var(--danger) 9%, var(--surface));
+  color: var(--danger);
+  min-height: 48px;
+}
+.methods label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  border-bottom: 1px solid var(--panel);
+  padding: 10px 0;
+}
+.methods label input {
+  min-height: 18px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--focus);
+}
+.methods small {
+  display: block;
+  font-size: 0.66rem;
+}
+button.black {
+  display: flex;
+  justify-content: space-between;
+  padding: 18px 16px;
+  min-height: 78px;
+  border-radius: 22px;
+  background: linear-gradient(125deg, #151515, #424242);
+  color: #fff;
+  font-size: 0.82rem;
+}
+button.black strong {
+  font-size: 1.15rem;
+}
+.ride-dialog.full-dialog:has(.receipt) {
+  background: var(--panel);
+  padding: 16px;
+  display: grid;
+  align-content: center;
+}
+.ride-dialog.full-dialog:has(.receipt) .tray {
+  background: var(--surface);
+  height: auto;
+  padding: 20px 16px;
+  border-radius: 30px;
+  box-shadow: var(--lift);
+}
+.ride-dialog.full-dialog:has(.receipt) .tray h2 {
+  box-shadow: none;
+  padding-block: 4px;
+}
+.ride-dialog.full-dialog:has(.receipt) .art {
+  height: 68px !important;
+  width: 68px !important;
+}
+.breakdown details[open] > *:not(summary),
+.methods,
+.rule-notes,
+.ticket {
+  animation: enter-card 0.24s var(--ease);
+}
+@media (max-height: 600px) {
+  .auth-page:has(input:focus) {
+    padding-bottom: 10px;
+  }
+  .login-card form {
+    gap: 10px;
+  }
+  .login-card h1 {
+    margin-bottom: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after,
+  *::before {
+    transition-duration: 0s !important;
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+  }
+}
+/* Align the content below the native status area, without drawing OS controls. */
+@media (min-height: 741px) {
+  :root {
+    --top: max(46px, calc(env(safe-area-inset-top) + 10px));
+  }
+  .screen .heading:not(.tab-heading) {
+    padding-block: 10px 20px;
+    min-height: 78px;
+  }
+  .tab-heading {
+    padding: 10px 0 15px;
+  }
+}
+.screen .heading .reload {
+  opacity: 0.64;
+}
+.login-card:has(.code-box) form {
+  gap: 20px;
+}
+.login-card:has(.code-box) .resend {
+  align-self: flex-end;
+}
+.login-card form input:focus-visible,
+.payout input:focus-visible,
+.phone-flow input:focus-visible,
+.ticket textarea:focus-visible {
+  outline: none;
+}
+.ticket textarea:focus-visible,
+.payout input:focus-visible {
+  box-shadow: 0 1px var(--foreground);
+}
+.auth .skyline {
+  filter: saturate(0.76);
+}
+.auth .login-card:has(.secondary-login) {
+  gap: 13px;
+}
+.ride-dialog.full-dialog .tray form.phone-flow {
+  display: flex;
+  flex-flow: column nowrap;
+  gap: 14px;
+  min-height: 0;
+}
+.editor .phone-flow label {
+  background: none;
+  padding: 0;
+  box-shadow: none;
+  border-radius: 0;
+  align-items: stretch;
+}
+.editor .phone-flow label input[type="tel"] {
+  border: 1px solid var(--soft);
+  border-radius: 16px;
+  min-height: 48px;
+  padding: 12px;
+}
+.editor .phone-flow label input[type="tel"]:focus {
+  border-color: var(--foreground);
+}
+.editor .phone-flow .code-field {
+  text-align: center;
+}
+.phone-flow [role="alert"] {
+  padding: 0;
+  background: none;
+  font-size: 0.75rem;
+}
+.phone-flow > button {
+  flex: none;
+}
+.phone-flow button.text {
+  order: -1;
+  position: absolute;
+  top: var(--top);
+  left: 12px;
+  background: none;
+  padding: 4px;
+  font-size: 0.74rem;
+}
+.ride-dialog.full-dialog .tray .phone-flow > button.primary {
+  margin-top: auto;
+}
+.shift-strip.searching .limit-link {
+  font-size: 0.63rem;
+  max-width: 76px;
+  text-align: center;
+  padding: 0 6px;
+}
+.ride.unavailable .map-live {
+  filter: brightness(0.7);
+  pointer-events: none;
+}
+.ride.unavailable .sheet {
+  border-radius: 32px;
+}
+.unavailable .overlay-page {
+  background: #1111;
+}
+.ride:not(.unavailable) .sheet:has(> .art) .refresh-map {
+  display: none;
+}
+.ride .leaflet-tile-pane {
+  filter: grayscale(0.45) saturate(0.72) contrast(0.41) brightness(1.37);
+}
+.dark .ride .leaflet-tile-pane {
+  filter: invert(0.93) hue-rotate(180deg) contrast(0.81) saturate(0.5);
+}
+.map-live .leaflet-control-attribution {
+  font-size: 9px;
+}
+.ride .map-live .loc-picker button:disabled {
+  background: var(--panel);
+  color: var(--muted);
+}
+.ride .map-live .loc-picker button:last-child:enabled {
+  background: var(--foreground);
+  color: var(--surface);
+}
+.ride-dialog .tray .reason {
+  padding: 10px 0;
+  min-height: 48px;
+}
+.tray .final-action {
+  background: var(--panel);
+  align-self: stretch;
+}
+.tray > button:only-of-type.text {
+  background: var(--panel);
+}
+.tray .rule-notes {
+  gap: 14px;
+}
+.ride-dialog:has(.viewfinder) .tray {
+  position: relative;
+}
+.ride-dialog:has(.viewfinder) .tray > button {
+  order: -1;
+  align-self: center;
+  min-height: 32px;
+}
+.ride:has(.mission[data-open="true"]) .sheet.job-sheet {
+  display: flex;
+  flex-direction: column;
+  height: min(83dvh, 780px);
+}
+.ride .mission[data-open="true"],
+.mission[data-open="true"] .job-content:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.mission[data-open="true"] .start-handoff {
+  margin-top: auto;
+}
+.ride .mission[data-open="true"] .trip-extra {
+  padding: 0;
+  background: transparent;
+}
+.mission[data-open="true"] .trip-extra button:last-child {
+  border: 1px solid var(--soft);
+  border-radius: 24px;
+}
+.ride .mission .trip-extra .summary-box {
+  gap: 14px;
+}
+.job-sheet:has(.mission[data-fold="true"]):not(:has(.eta)) {
+  min-height: 92px;
+  height: auto;
+}
+.ride .job-sheet:has(.mission[data-typing="true"]) [role="alert"] {
+  font-size: 0.77rem;
+}
+.mission .job-content .code-field {
+  text-align: center;
+  gap: 10px;
+}
+.ride .mission .job-content .code-box[data-error="true"] span {
+  color: var(--danger);
+}
+[data-page="Help"] .screen .body,
+[data-page="Safety"] .screen .body {
+  height: auto;
+  min-height: calc(100dvh - var(--top) - var(--inset) - 89px);
+}
+[data-page="Help"] .body:has(.ticket) .ticket {
+  min-height: calc(100dvh - var(--top) - var(--inset) - 211px);
+}
+.ticket .ink {
+  margin-top: auto;
+}
+[data-page="Help"] .screen .body:has(.help-topic) .contact-btn {
+  margin-top: auto;
+}
+[data-page="Safety"] .screen .safety-page {
+  min-height: calc(100dvh - var(--top) - var(--inset) - 160px);
+  border: none;
+  background: none;
+  display: flex;
+}
+.safety-page .art {
+  margin-top: auto;
+}
+.safety-page .call {
+  margin-top: auto;
+}
+[data-page="History"] .history-feedback {
+  padding: 12px 16px;
+}
+.history-feedback .review {
+  margin-top: 12px;
+}
+[data-page="History"] .body:has(.summary-box) > button:first-of-type {
+  background: none;
+  min-height: 26px;
+  padding: 0;
+  align-self: flex-start;
+  color: var(--muted);
+}
+[data-page="History"] .empty-art {
+  min-height: calc(100dvh - var(--top) - 180px);
+  justify-content: flex-end;
+}
+[data-page="History"] .empty-art > button {
+  color: var(--danger);
+  background: var(--panel);
+}
+button.black {
+  position: relative;
+  overflow: hidden;
+}
+.ride-dialog:has(.receipt):not(.full-dialog) .tray > .art {
+  width: 64px !important;
+  height: 64px !important;
+}
+.payout .methods label {
+  padding: 9px 2px;
+}
+.payout input[inputmode="decimal"] {
+  font-size: 1.55rem;
+  padding: 5px;
+  border-radius: 0;
+}
+.payout:has(.presets) > .line {
+  font-size: 0.74rem;
+}
+.quick button {
+  background: none;
+}
+.ride-dialog .tray .payout {
+  gap: 11px;
+}
+[data-page="Settings"] .body .grouped:not(:first-child) button.preference {
+  min-height: 57px;
+}
+.activation-alert b {
+  margin-left: auto;
+  border-radius: 99px;
+  background: var(--accent);
+  color: var(--accent-foreground);
+  padding: 6px 12px;
+}
+@media (min-height: 741px) {
+  .review .stars {
+    margin: 0;
+  }
+  .ride .job-sheet .job-title {
+    padding-block: 6px;
+  }
+}
+
+.ride .tiles[data-pending="true"] {
+  background: var(--panel) url("/vienna.png") center / cover;
+}
+.dark .ride .tiles[data-pending="true"] {
+  background: var(--panel);
+}
+.mission .expiry {
+  color: var(--danger);
+  padding: 4px 8px;
+  border-radius: 20px;
+  background: var(--panel);
+}
+.mission .expiry button {
+  background: var(--foreground);
+  color: var(--surface);
+}
+.ride .mission[data-open="true"] .trip-extra .summary-box {
+  gap: 7px;
+  padding: 12px;
+}
+.ride .mission[data-open="true"] .trip-extra {
+  gap: 8px;
+}
+.ride .mission[data-open="true"] .job-content:not([hidden]) {
+  gap: 7px;
+}
+.ride .mission[data-open="true"] .job-content .journey {
+  padding: 6px 0;
+}
+.ride .mission[data-open="true"] .job-content .extras {
+  display: none;
+}
+.ride .mission[data-open="true"] .job-content .trip-extra button {
+  min-height: 42px;
+}
+
+.sheet.status-bar:has(.searching) {
+  max-width: calc(100% - 65px);
+  gap: 0;
+}
+.sheet.status-bar .searching button.limit-link {
+  padding: 0 6px;
+  width: 34px;
+  min-width: 34px;
+  justify-content: center;
+}
+.sheet.status-bar .searching .tiny {
+  padding: 0 8px 0 13px;
+  width: auto;
+  gap: 8px;
+}
+.sheet.status-bar .refresh-map {
+  flex: none;
+  padding: 0;
+}
+@media (max-width: 350px) {
+  .sheet.status-bar .searching .tiny {
+    font-size: 0.67rem;
+  }
+  .ride-nav button {
+    font-size: 0.56rem;
+  }
+}
+
+.ride.with-nav:not(:has(.searching)) .locate {
+  bottom: calc(var(--inset) + 145px);
+}
+.ride.with-nav:has(.searching) .sheet.status-bar {
+  margin-inline: auto;
+}
+@media (max-width: 350px) {
+  .ride.with-nav .locate {
+    bottom: calc(var(--inset) + 145px);
+  }
+  .ride .mission[data-open="true"] .trip-extra button {
+    min-height: 36px;
+  }
+  .ride .mission[data-open="true"] .job-content .journey {
+    padding: 2px 0;
+    gap: 6px;
+  }
+}
+/* Give the action its own row. Only the expanded details scroll. */
+.ride .mission[data-open="true"],
+.ride .mission[data-open="true"] .job-content:not([hidden]) {
+  min-height: 0;
+}
+.ride .mission[data-open="true"] .job-content > :not(.trip-extra) {
+  flex-shrink: 0;
+}
+.ride .mission[data-open="true"] .trip-extra {
+  overflow-y: auto;
+  border-radius: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 96px;
+  margin-top: 0;
+  scroll-padding-block: 6px;
+}
+.ride .mission[data-open="true"] .trip-extra > :is(.line, .summary-box) {
+  grid-column: 1 / -1;
+}
+.ride .mission[data-open="true"] .trip-extra .summary-box {
+  order: 1;
+  padding: 8px 12px;
+  gap: 4px;
+}
+.ride .mission[data-open="true"] .trip-extra button {
+  padding-inline: 4px;
+  width: 100%;
+  justify-content: center;
+}
+@media (max-height: 740px) {
+  .ride .sheet.job-sheet:has(.mission[data-fold="false"]:not([data-open="true"]), .offer) {
+    max-height: calc(100dvh - var(--top) - var(--inset) - 104px);
+  }
+}
+
+.crosshair {
+  pointer-events: none;
+}
+.settlement {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 20px;
+  font-size: 0.81rem;
+}
+.settlement span {
+  color: var(--foreground);
+  font-size: 0.76rem;
+  overflow-wrap: anywhere;
+}
+.ride.with-nav:has(.searching) .locate {
+  bottom: calc(var(--inset) + 82px);
+}
+@media (max-width: 350px) {
+  .ride.with-nav:has(.searching) .locate {
+    bottom: calc(var(--inset) + 138px);
+  }
+}
+
+.shell .launch-film{width:100%;height:100%;object-fit:cover;background:#101011;animation:splash 2.45s both;z-index:30}
+@media(prefers-reduced-motion:reduce){.shell .launch-film{display:none}}
+.cash-row,.cash-row span{display:flex;gap:4px;justify-content:space-between;align-items:center}.cash-row span{flex-direction:column;align-items:start}.cash-row{padding-block:10px;border-top:1px solid var(--border)}.cash-row button{font-size:.76rem}.cash-custody{margin-block:14px;background:var(--surface-secondary)}
+
+.shell .preference::after{display:none}.shell .preference,.shell .preference .switch__content{width:100%;justify-content:space-between}.shell .preference .switch__control{flex-shrink:0}
+
+.shell .button {height:auto;min-width:0;white-space:normal;overflow-wrap:break-word}
+.shell .settlement {overflow-wrap:anywhere}
+.ride-dialog .tray form.phone-flow { width:100%; align-self:stretch; }
+.ride-dialog .phone-flow > button.primary {width:100%;}
+.shell .settlement{width:100%;max-width:100%;align-items:flex-start;text-align:left;padding-block:12px}.shell .settlement>*{max-width:100%}
+
+/* Match the full-width cards and actions in profile, statements and support. */
+.shell .button:is(.person, .vehicle, .activation-alert, .notice, .black),
+.shell .tray > .button:not(.round, .tiny, .chat-back, .reject),
+.shell .body > .button:last-child:not(.round, .tiny, .ledger),
+.shell .receipt > .button:last-child,
+.shell .breakdown details .button.text {width:100%}
+.shell .phone-flow > .button.primary { width:100%; min-height:48px; padding:12px; }
+.shell .button.black{justify-content:space-between}
+
+.shell .ride-choice .select__trigger { width:100%; justify-content:space-between; background:var(--surface-secondary); color:var(--foreground); border:1px solid var(--soft); border-radius:16px; padding:12px; }

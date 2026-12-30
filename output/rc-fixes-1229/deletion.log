@@ -1,0 +1,38 @@
+
+ RUN  v5.1.2 C:/Users/Asus/Documents/Projects/Yespiz/apps/backend
+
+ ❯ test/customer.e2e-spec.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/customer.e2e-spec.ts [ test/customer.e2e-spec.ts ]
+Error: Transform failed with 1 error:
+
+[PARSE_ERROR] Identifier `confirm` has already been declared
+     ╭─[ test/customer.e2e-spec.ts:52:11 ]
+     │
+  52 │     const confirm = (otp: string) =>
+     │           ───┬───  
+     │              ╰───── `confirm` has already been declared here
+     │ 
+ 129 │     const confirm = { confirmDeletion: true };
+     │           ───┬───  
+     │              ╰───── It can not be redeclared here
+─────╯
+
+  Plugin: vite:oxc
+  File: C:/Users/Asus/Documents/Projects/Yespiz/apps/backend/test/customer.e2e-spec.ts
+ ❯ transformWithOxc node_modules/vite/dist/node/chunks/node.js:18371:19
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:18451:26
+ ❯ TransformPluginContext.<anonymous> node_modules/vite/dist/node/chunks/node.js:35582:27
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:19894:51
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:25033:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 passed (2)
+   Start at  14:32:34
+   Duration  23.87s (tests 82%, import 14%, transform 4%)
+

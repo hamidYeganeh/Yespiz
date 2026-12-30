@@ -1,6 +1,58 @@
 import { chromium } from 'playwright-core';
 import { randomBytes, scryptSync } from 'node:crypto';
 import assert from 'node:assert/strict';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+
+async function choose(scope, label, id) {
+  const trigger = scope.locator('[data-choice="' + label + '"]');
+  await trigger.click({timeout:20000});
+  await trigger.page().locator('[role=option][data-option="' + id + '"]').click({timeout:20000});
+}
+
+const panelOnly = process.env.YESPIZ_PANEL_REVIEW === '1';
+const reviewDir = resolve(process.env.YESPIZ_REVIEW_DIR || (panelOnly ? '../../output/ecme-review' : '../../output/journey-review'));
+async function review(page, name) {
+  if (process.env.YESPIZ_LAYOUT_REVIEW !== '1') return;
+  if (panelOnly && !/\/(admin|business)$/.test(page.url())) return;
+  await mkdir(reviewDir, { recursive: true });
+  const size = page.viewportSize();
+  for (const width of [size.width, 360]) {
+    if (width !== size.width) await page.setViewportSize({ width, height: 800 });
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    await page.waitForTimeout(width===size.width ? 500 : 300);
+    if (width >= 1280 && ['dashboard', 'kitchen'].includes(name)) {
+      const rows = await page.locator('.yp-sections:visible .menu-item:visible').evaluateAll(
+        items => items.map(item => item.getBoundingClientRect().toJSON()),
+      );
+      assert.ok(rows.length >= 3, name + ' sidebar missing');
+      assert.ok(rows.every((box, i) => box.width > 150 && box.height >= 40 &&
+        (!i || box.top >= rows[i - 1].bottom - 1)), name + ' sidebar rows overlap');
+    }
+    const report = await page.evaluate(() => ({
+      overflow: Math.max(0, document.documentElement.scrollWidth - innerWidth),
+      unnamed: [...document.querySelectorAll('button,a[href],input,select,textarea,[role=switch]')].filter(el => {
+        const r = el.getBoundingClientRect();
+        return el.checkVisibility() && r.width && r.height && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth &&
+          !el.closest('[inert],[aria-hidden=true]') && getComputedStyle(el).visibility !== 'hidden' &&
+          !(el.innerText?.trim() || el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') ||
+            el.title || el.labels?.[0]?.innerText?.trim() || el.querySelector('img[alt]:not([alt=""])'));
+      }).map(el => el.tagName + '.' + el.className + ':' + (el.name || el.type)).slice(0,12),
+      clipped: [...document.querySelectorAll('input,button,select,textarea,a')].filter(el => {
+        const r = el.getBoundingClientRect();
+        if (!el.checkVisibility() || !r.width || r.top < 0 || r.top >= innerHeight || (r.left >= -1 && r.right <= innerWidth + 1)) return false;
+        for (let box = el.parentElement; box && box !== document.body; box = box.parentElement) {
+          if (['auto','scroll'].includes(getComputedStyle(box).overflowX) && box.scrollWidth > box.clientWidth) return false;
+        }
+        return !el.closest('[inert],[aria-hidden=true]');
+      }).map(el => el.tagName + '.' + el.className).slice(0,12),
+    }));
+    const file = resolve(reviewDir, name + '-' + width);
+    await writeFile(file + '.json', JSON.stringify(report));
+    await page.screenshot({path:file + '.png', timeout:20000});
+  }
+  await page.setViewportSize(size);
+}
 
 export async function verifyMarkets(url, db, code, first, second) {
   const password = randomBytes(16).toString('hex');
@@ -19,14 +71,15 @@ export async function verifyMarkets(url, db, code, first, second) {
   try {
     const business = await browser.newPage();
     const panel = await browser.newPage();
-    const customer = await browser.newPage({
+    const customerContext = await browser.newContext({
       viewport: { width: 390, height: 844 },
     });
+    const customer = await customerContext.newPage();
     const ride = await browser.newPage({
       viewport: { width: 390, height: 844 },
     });
     for (const page of [panel, customer, ride, business]) {
-      page.setDefaultTimeout(15000);
+      page.setDefaultTimeout(process.env.YESPIZ_LAYOUT_REVIEW === '1' ? 30000 : 15000);
       page.on('pageerror', (e) => console.error(e.message.slice(0, 200)));
       page.on('response', (r) => {
         if (r.status() >= 400 && r.url().includes('/api/'))
@@ -38,6 +91,8 @@ export async function verifyMarkets(url, db, code, first, second) {
         panel.goto(url + '/admin'),
         customer.goto(url + '/menu/'),
       ]);
+      await panel.locator('[type=email]').waitFor();
+      await review(panel,'admin-login');
       await panel.locator('[type=email]').fill('admin@example.org');
       await panel.locator('[name=password]').fill(password);
       await panel.getByText('Continue', { exact: true }).click();
@@ -45,9 +100,26 @@ export async function verifyMarkets(url, db, code, first, second) {
       await otp.waitFor();
       await otp.fill(code());
       await panel.getByText('Verify', { exact: true }).click();
-      await panel.getByLabel('Queue').waitFor();
+      await panel.getByRole('heading', { name: 'Overview' }).waitFor();
+      await panel.getByText('No deliveries in this period.').waitFor();
+      await panel.route('**/api/v1/admin/finance?*', route =>
+        route.fulfill({ status: 503, json: {} }), { times: 1 });
+      await panel.getByRole('button', { name: 'Refresh dashboard' }).click();
+      await panel.getByText('Could not load the dashboard.').waitFor();
+      await panel.getByRole('button', { name: 'Try again' }).click();
+      await panel.getByText('No deliveries in this period.').waitFor();
+      await choose(panel, 'Reporting period', '14');
+      await panel.getByRole('button',{name:'Toggle sidebar'}).click();
+      await panel.getByRole('button',{name:'Toggle sidebar'}).click();
+      await panel.getByRole('button',{name:'Search pages'}).click();
+      await panel.getByLabel('Find page').fill('Access');
+      await panel.getByLabel('Find page').press('Enter');
+      await panel.getByRole('dialog',{ name: 'Search pages' }).waitFor({state:'detached'});
+      await panel.locator('button[data-choice=Queue]').waitFor();
       await panel.getByText('Payments', { exact: true }).click();
       await panel.getByLabel('Klarna').check();
+      await panel.getByLabel('Cash on delivery').check();
+      await review(panel,'payments');
       await panel.getByLabel('Google Pay').check();
       await panel.getByLabel('Apple Pay').check();
       await panel.getByText('Save payment methods').click();
@@ -57,6 +129,7 @@ export async function verifyMarkets(url, db, code, first, second) {
       );
       assert.deepEqual((await methods.json()).methods, [
         'Stripe',
+        'Cash',
         'Klarna',
         'Google Pay',
         'Apple Pay',
@@ -78,17 +151,20 @@ export async function verifyMarkets(url, db, code, first, second) {
       );
       await ride.clock.install({ time: new Date() });
       await ride.goto(url + '/yesride');
+      await review(ride,'courier-login');
       await ride.locator('input[type=tel]').fill('+43 664 0123456');
       await ride.getByText('Send SMS code').click();
       await ride.locator('input[name=otp]').waitFor();
       await ride.locator('input[name=otp]').fill(code());
       await ride.getByText('Verify number').click();
       await ride.locator('input[name=name]').fill('Ride Test');
-      await ride.locator('select[name=vehicleType]').selectOption('ebike');
+      await ride.getByRole('button', { name: /Vehicle/ }).click();
+      await ride.getByRole('option', { name: 'E-bike' }).click();
       await ride.locator('input[name=model]').fill('Model A');
       await ride.getByText('Submit for review').click();
       await ride.getByText('Under review').waitFor();
-      await panel.getByLabel('Queue').selectOption('riders');
+      await review(ride,'courier-review');
+      await choose(panel, 'Queue', 'riders');
       const ticket = panel.locator('article').filter({ hasText: 'Ride Test' });
       await ticket.locator('input[name=reason]').fill('Please correct model');
       await ticket.locator('button[value=reject]').click();
@@ -114,6 +190,7 @@ export async function verifyMarkets(url, db, code, first, second) {
         await ride.locator('input[name=model]').inputValue(),
         'Model B',
       );
+      await ride.getByRole('button', { name: 'Back', exact: true }).click();
       await business.goto(url + '/business');
       await business.locator('[type=email]').fill('account@example.org');
       await business.locator('[name=password]').fill(password);
@@ -121,7 +198,7 @@ export async function verifyMarkets(url, db, code, first, second) {
       await business.locator('[name=otp]').waitFor();
       await business.locator('[name=otp]').fill(code());
       await business.getByText('Verify', { exact: true }).click();
-      await business.locator('select[name=cityId]').selectOption(first);
+      await choose(business, 'City', first);
       for (const [name, value] of Object.entries({
         name: 'Test Kitchen',
         line: 'Street 10',
@@ -154,17 +231,18 @@ export async function verifyMarkets(url, db, code, first, second) {
       await shop.getByText('Save coverage').click();
       await shop.getByText('Coverage saved.').waitFor();
       await db.query(`WITH hold AS (
-        INSERT INTO checkout_matches(id,user_id,branch_id,payload,revision,subtotal,promised_at,expires_at)
-        SELECT gen_random_uuid(),a.id,b.id,'{}',max(c.revision),1900,now()+interval '40 minutes',now()+interval '5 minutes'
+        INSERT INTO checkout_matches(id,user_id,branch_id,zone_id,payload,revision,subtotal,promised_at,expires_at)
+        SELECT gen_random_uuid(),a.id,b.id,b.zone_ids[1],'{}',max(c.revision),1900,now()+interval '40 minutes',now()+interval '5 minutes'
         FROM branches b JOIN restaurants r ON b.restaurant_id=r.id JOIN catalog_releases c ON c.city_id=r.city_id
         JOIN accounts a ON a.id=r.owner_id WHERE b.data->>'name'='Kitchen West' GROUP BY a.id,b.id
         RETURNING *
       ), quote AS (
         INSERT INTO checkout_quotes(id,match_id,snapshot,consumed_at) SELECT gen_random_uuid(),id,jsonb_build_object('items','{}'::jsonb,
-        'configuredItems','[{"id":"2","quantity":1,"removed":["freshBasil"],"toppings":["mozzarella"],"changes":{"freshBasil":-2,"mozzarella":2}}]'::jsonb,
-        'total',1900,'currency','EUR','promisedAt',promised_at,'destination','Private test address'),now() FROM hold RETURNING *
+        'configuredItems','[{"id":"2","quantity":2,"removed":["freshBasil"],"toppings":["mozzarella"],"changes":{"freshBasil":-2,"mozzarella":2}}]'::jsonb,
+        'total',1900,'deposit',0,'discount',0,'currency','EUR','promisedAt',promised_at,'destination','Private test address'),now() FROM hold RETURNING *
       ) INSERT INTO orders(reference,quote_id,user_id,branch_id,state,payment,simulated)
       SELECT 'YP'||gen_random_uuid()::text,q.id,h.user_id,h.branch_id,'confirmed','paid',true FROM hold h JOIN quote q ON h.id=q.match_id`);
+      await db.query("SELECT post_cash(reference,'simulation','sim_browser','capture',1900,'EUR',now()) FROM orders WHERE simulated");
       // Simulate a later publication. Existing tickets must keep the original recipe.
       await db.query(
         `INSERT INTO catalog_releases(revision,items,recipes,published_by,reason,city_id)
@@ -175,6 +253,7 @@ export async function verifyMarkets(url, db, code, first, second) {
       );
       await business.getByText('Refresh queue').click();
       await business.getByText('Start preparation').waitFor();
+      await review(business,'kitchen');
       assert.equal(
         await business
           .locator('.yp-recipe p')
@@ -213,7 +292,7 @@ export async function verifyMarkets(url, db, code, first, second) {
       assert.match(label, /Allergens · example/);
       await business.emulateMedia({ media: 'screen' });
       await panel.getByText('Delivery', { exact: true }).click();
-      await panel.getByText(/No eligible courier/).waitFor();
+      await panel.getByText(/No eligible courier. Check shift coverage/).waitFor();
       await panel.getByText(/Eligible couriers · 0/).waitFor();
       await db.query(
         `UPDATE markets SET data=data||'{"timezone":"Europe/Vienna"}'::jsonb WHERE id=$1`,
@@ -225,7 +304,7 @@ export async function verifyMarkets(url, db, code, first, second) {
         SELECT b.restaurant_id,a.id,ARRAY[b.id],'ACTIVE' FROM branches b CROSS JOIN accounts a WHERE a.phone='+436640123456' AND b.data->>'name'='Kitchen West' RETURNING *
       ) INSERT INTO courier_shifts(fleet_id,user_id,branch_id,starts_at,ends_at,transfer_minutes,capacity,status,checked_in)
       SELECT id,user_id,branch_ids[1],now()-interval '10 minutes',now()+interval '3 hours',5,10,'ACTIVE',now() FROM fleet`);
-      await ride.getByText('Refresh schedule').click();
+      await ride.getByRole('button', {name:'Refresh schedule'}).click();
       await ride.getByText('Accept trip').waitFor();
       assert.doesNotMatch(
         await ride.locator('body').innerText(),
@@ -234,9 +313,19 @@ export async function verifyMarkets(url, db, code, first, second) {
       await ride.getByText('Accept trip').click();
       await ride.getByText('Assigned. Waiting for the kitchen.').waitFor();
       assert.equal(await ride.getByText('Confirm pickup').count(), 0);
+      assert.equal(await business.getByText('Mark ready').isDisabled(), true);
+      await business.getByText('Food quality check').click();
+      await business.getByText('Save inspection').click();
+      await business.getByText(/Order on hold/).waitFor();
+      for (const box of await business.locator('details.ops-panel input[type=checkbox]').all())await box.check();
+      await business.getByText('Save inspection').click();
+      await business.getByText(/Packing can continue/).waitFor();
+      for (const box of await business.getByRole('checkbox', {name: /^Packed /}).all()) await box.check();
+      await choose(business, 'Number of packages', '2');
       await business.getByText('Mark ready').click();
       await business.getByText('Ready for pickup').waitFor();
-      await ride.getByText('Refresh trips').click();
+      await ride.getByRole('button', {name:'Refresh trips'}).click();
+      await ride.getByText('Ready to collect').click();
       await ride.getByText('Confirm pickup').waitFor();
       const packageId = label.match(/Package · ([a-f0-9-]{36})/)[1];
       await ride.getByText(packageId, { exact: true }).waitFor();
@@ -245,11 +334,21 @@ export async function verifyMarkets(url, db, code, first, second) {
       const pickupPin = await business.getByText(/^PIN [0-9]{6}$/).innerText();
       await ride.getByLabel('Pickup PIN').fill(pickupPin.slice(4));
       await ride.getByText('Confirm pickup').click();
+      await ride.getByText('Ready to collect').click();
+      await ride.getByText(/2 \/ 2/).first().waitFor();
+      assert.equal(await ride.getByText('Private test address').count(),0);
+      await business.getByText('Refresh queue').click();
+      await business.getByText(/^PIN [0-9]{6}$/).waitFor({state:'hidden'});
+      await business.getByText('Generate pickup code').click();
+      const lastPin=await business.getByText(/^PIN [0-9]{6}$/).innerText();
+      await ride.getByLabel('Pickup PIN').fill(lastPin.slice(4));
+      await ride.getByText('Confirm pickup').click();
       await ride.getByText('Private test address').waitFor();
       await ride.getByText('Ring once').waitFor();
+      await review(ride,'courier-active');
       await ride.context().grantPermissions([], { origin: url });
       await ride.getByText('Share position', { exact: true }).click();
-      await ride.getByText(/navigate manually/).waitFor();
+      await ride.getByText('Sharing stopped. Allow precise location in Settings.', { exact: true }).waitFor();
       await ride.getByText('Private test address').waitFor();
       assert.equal(
         (await db.query('SELECT count(*)::int AS n FROM trip_position')).rows[0]
@@ -262,10 +361,11 @@ export async function verifyMarkets(url, db, code, first, second) {
       assert.equal(await ride.getByText('Confirm delivery').count(), 0);
       assert.equal(await ride.getByText('Share position').count(), 0);
       assert.equal(
-        await ride.getByText('Open destination in maps').getAttribute('href'),
+        await ride.getByText('Directions', {exact:true}).getAttribute('href'),
         'geo:48.5,16.5?q=48.5,16.5',
       );
       await ride.clock.fastForward(301000);
+      await ride.getByText('You’re offline', {exact:true}).waitFor();
       await ride
         .getByText('Last verified destination')
         .waitFor({ state: 'detached' });
@@ -273,7 +373,8 @@ export async function verifyMarkets(url, db, code, first, second) {
       assert.equal(await ride.locator('a[href^="geo:"]').count(), 0);
       await ride.clock.setSystemTime(new Date());
       await ride.context().setOffline(false);
-      await ride.getByText('Confirm delivery').waitFor();
+      await ride.getByText('Arrived at destination').waitFor();
+      await ride.getByText('You’re offline', {exact:true}).waitFor({ state: 'detached', timeout: 8000 });
       assert.equal(
         await ride.getByText('Last verified destination').count(),
         0,
@@ -300,6 +401,20 @@ export async function verifyMarkets(url, db, code, first, second) {
       );
       await ride.getByText('Stop sharing').click();
       assert.equal((await revoke).status(), 200);
+      await ride.context().setGeolocation({latitude:48.2092,longitude:16.3729,accuracy:20});
+      await ride.getByText('Share position', { exact: true }).click();
+      await ride.getByText(/Last shared at/).waitFor();
+      const gpsPauseResponse = ride.waitForResponse(
+        (r) => r.request().method() === 'DELETE' && r.url().endsWith('/position'),
+      );
+      await ride.evaluate(() => {
+        Object.defineProperty(document, 'hidden', { value:true, configurable:true });
+        document.dispatchEvent(new Event('visibilitychange'));
+        delete document.hidden;
+        document.dispatchEvent(new Event('visibilitychange'));
+      });
+      assert.equal((await gpsPauseResponse).status(), 200);
+      await ride.getByText(/Sharing paused/).waitFor();
       assert.equal(
         (
           await db.query(
@@ -321,8 +436,8 @@ export async function verifyMarkets(url, db, code, first, second) {
       await area.waitFor();
       assert.equal(await area.isChecked(), false);
       await panel.getByText('Menu', { exact: true }).click();
-      const cityMenu = panel.getByLabel('City menu');
-      await cityMenu.selectOption(first);
+      const cityMenu = (id) => choose(panel, 'City menu', id);
+      await cityMenu(first);
       const settings = panel
         .locator('summary')
         .filter({ hasText: 'First order invitation discount' });
@@ -334,20 +449,21 @@ export async function verifyMarkets(url, db, code, first, second) {
       await panel.locator('input[name=minimum]').fill('12');
       await panel.getByText('Save invitation discount').click();
       await panel.getByText('Invitation discount saved.').waitFor();
-      await cityMenu.selectOption(second);
+      await review(panel,'catalog');
+      await cityMenu(second);
       await settings.click();
       assert.equal(await percent.inputValue(), '');
-      await cityMenu.selectOption(first);
+      await cityMenu(first);
       await settings.click();
       assert.equal(await percent.inputValue(), '15');
       assert.equal(await panel.locator('input[name=cap]').inputValue(), '5.5');
       await panel.getByText('Markets', { exact: true }).click();
-      const select = customer.locator('.catalog-results select');
+      const select = customer.locator('.catalog-results [data-choice]');
       for (const [city, price] of [
         [first, 19],
         [second, 22],
       ]) {
-        await select.selectOption(city);
+        await choose(customer, 'Menu for', city);
         await customer
           .locator('.browse-list')
           .getByText(new RegExp('€' + price + '(?![0-9])'))
@@ -361,6 +477,9 @@ export async function verifyMarkets(url, db, code, first, second) {
         window.dispatchEvent(new Event('yespiz-city'));
       }, second);
       await detail.getByText(/€22/).first().waitFor({ timeout: 7500 });
+      await review(detail,'product');
+      await review(panel,'markets');
+      await review(customer,'menu');
       const country = panel.locator('article').filter({
         has: panel.getByRole('heading', { name: 'DE', exact: true }),
       });
@@ -379,16 +498,10 @@ export async function verifyMarkets(url, db, code, first, second) {
         .first()
         .waitFor();
       await customer.evaluate(() => window.dispatchEvent(new Event('focus')));
-      await select
-        .locator('option[value="' + second + '"]')
-        .waitFor({ state: 'detached' });
-      await customer
-        .locator('.catalog-results option[value="' + first + '"]')
-        .waitFor({ state: 'attached' });
-      assert.equal(
-        await select.locator('option[value="' + second + '"]').count(),
-        0,
-      );
+      await select.click();
+      await customer.locator('[role=option][data-option="' + first + '"]').waitFor();
+      await customer.locator('[role=option][data-option="' + second + '"]').waitFor({state:'detached'});
+      await customer.keyboard.press('Escape');
       assert.doesNotMatch(
         await customer.locator('.browse-list').innerText(),
         /€22/,
@@ -399,7 +512,7 @@ export async function verifyMarkets(url, db, code, first, second) {
         .getByText('Unavailable', { exact: true })
         .waitFor({ timeout: 7500 });
       assert.doesNotMatch(await detail.locator('body').innerText(), /€22/);
-      await select.selectOption(first);
+      await choose(customer, 'Menu for', first);
       await customer.locator('.browse-list').getByText(/€19/).first().waitFor();
       await customer.evaluate(() => {
         sessionStorage.setItem('yespiz-basket', '{"2":2}');
@@ -435,7 +548,7 @@ export async function verifyMarkets(url, db, code, first, second) {
         );
       });
       await customer.goto(url + '/payment/');
-      await customer.getByText('Continue to payment', { exact: true }).click();
+      await customer.getByRole('button', { name: /^(Continue to payment|Review order)$/ }).click();
       await customer.waitForURL(/auth\/methods/);
       await customer
         .getByRole('button', { name: 'Continue with email' })
@@ -449,6 +562,26 @@ export async function verifyMarkets(url, db, code, first, second) {
         .getByText(/Street 22/)
         .first()
         .waitFor();
+      await customer.getByText(/€57/).first().waitFor();
+      await review(customer,'payment');
+      const methodRow=customer.locator('.checkout-row').filter({hasText:/Stripe|Cash on delivery/}).first();
+      const stripeAvailable=(await methodRow.innerText()).includes('Stripe');
+      await methodRow.click();
+      await customer.locator('.method-options').getByText('Cash on delivery').click();
+      await customer.getByText('Pay the courier on delivery').waitFor();
+      await review(customer,'payment-cash');
+      await customer.getByRole('button',{name:'Review order',exact:true}).waitFor();
+      if (stripeAvailable) {
+        await methodRow.click();
+        await customer.locator('.method-options').getByRole('button',{name:'Stripe',exact:true}).click();
+        await customer.getByRole('button',{name:'Continue to payment',exact:true}).waitFor();
+      }
+      await customer.locator('.checkout-offer').click();
+      await customer.getByText(/Eligible first-order discounts/).waitFor();
+      await customer.getByText('Browse offers', { exact: true }).click();
+      await customer.waitForURL(/profile\/offers/);
+      await customer.getByText(/There are no offers/).waitFor();
+      await customer.goBack();
       await customer.getByText(/€57/).first().waitFor();
       const addressUrl = url + '/api/v1/account/addresses';
       for (const line of ['Street 33', 'Street 44']) {
@@ -531,23 +664,23 @@ export async function verifyMarkets(url, db, code, first, second) {
       await offers.waitFor();
       assert.equal(await offers.isChecked(), false);
       assert.equal(await customer.locator('.sound-row').count(), 10);
-      await offers.click();
+      await customer.locator('.sound-row').filter({ hasText: 'Special Offers' }).click();
       await customer
-        .locator('.sound-row[aria-checked=true]')
+        .locator('.sound-row[data-selected]')
         .filter({ hasText: 'Special Offers' })
         .waitFor();
       await customer.goto(url + '/profile/sounds/');
       await offers.waitFor();
       assert.equal(await offers.isChecked(), true);
       await customer.context().setOffline(true);
-      await offers.click();
+      await customer.locator('.sound-row').filter({ hasText: 'Special Offers' }).click();
       await customer.getByText(/Could not sync settings/).waitFor();
       assert.equal(await offers.isChecked(), true);
       await customer.context().setOffline(false);
       await customer.getByText('Reload settings').click();
-      await offers.click();
+      await customer.locator('.sound-row').filter({ hasText: 'Special Offers' }).click();
       await customer
-        .locator('.sound-row[aria-checked=false]')
+        .locator('.sound-row:not([data-selected])')
         .filter({ hasText: 'Special Offers' })
         .waitFor();
       await customer.route(
@@ -570,7 +703,7 @@ export async function verifyMarkets(url, db, code, first, second) {
       await customer.reload();
       assert.equal(await codeText.innerText(), referral);
       await customer.getByText('Invite by phone', { exact: true }).click();
-      const sms = customer.locator('a').filter({ hasText: 'Open messages' });
+      const sms = customer.locator('[data-slot=link]').filter({ hasText: 'Open messages' });
       assert.equal(await sms.getAttribute('href'), null);
       await customer.locator('input[type=tel]').fill('+43 664 0123456');
       assert.equal(
@@ -592,7 +725,7 @@ export async function verifyMarkets(url, db, code, first, second) {
       await showPin.click();
       await visibleCode.waitFor();
       await ride.getByText('Report delivery issue').click();
-      await ride.locator('select[name=reason]').selectOption('no_answer');
+      await ride.getByRole('radio', { name: 'No answer' }).check();
       await ride.locator('textarea[name=note]').fill('Private dispatch note');
       await ride.getByText('Report issue', { exact: true }).click();
       await ride.getByText(/Issue reported/).waitFor();
@@ -601,6 +734,7 @@ export async function verifyMarkets(url, db, code, first, second) {
       await refreshTracking();
       const paused = customer.getByText(/Delivery is paused/);
       await paused.waitFor();
+      await review(customer,'incident');
       await customer.getByText('Delivery paused', { exact: true }).waitFor();
       const estimate = customer.getByText('Estimated arrival', { exact: true });
       assert.equal(await estimate.count(), 0);
@@ -618,6 +752,7 @@ export async function verifyMarkets(url, db, code, first, second) {
       );
       await panel.getByText('Delivery', { exact: true }).click();
       await panel.getByText(/Private dispatch note/).waitFor();
+      await review(panel,'delivery');
       await panel
         .getByLabel('How was the issue resolved?')
         .fill('Contact restored');
@@ -647,7 +782,12 @@ export async function verifyMarkets(url, db, code, first, second) {
         .click();
       await visibleCode.waitFor({ state: 'detached' });
       await showPin.waitFor();
-      await ride.getByText('Refresh trips').click();
+      await ride.getByRole('button', {name:'Refresh trips'}).click();
+      await ride.getByText('Arrived at destination').click();
+      await ride.getByLabel('Customer PIN').fill(pin === '123456' ? '654321' : '123456');
+      await ride.getByText('Confirm delivery', { exact: true }).click();
+      await ride.getByText(/Code or permission denied|Step not confirmed/).waitFor();
+      await ride.getByLabel('Customer PIN').waitFor();
       await ride.getByLabel('Customer PIN').fill(pin);
       await customer.goto(url + '/notifications/');
       await resumedNotice.waitFor();
@@ -656,6 +796,8 @@ export async function verifyMarkets(url, db, code, first, second) {
       await stale.waitFor();
       await resumedNotice.waitFor();
       await ride.getByText('Confirm delivery', { exact: true }).click();
+      await ride.getByText('Delivery complete').waitFor();
+      await ride.getByText('Back to map').click();
       await ride.getByText('No open trips.').waitFor();
       const delivered = customer
         .locator('.notice-row')
@@ -663,6 +805,7 @@ export async function verifyMarkets(url, db, code, first, second) {
       assert.equal(await delivered.count(), 0);
       await customer.context().setOffline(false);
       await delivered.waitFor({ timeout: 8000 });
+      await review(customer,'notifications');
       await stale.waitFor({ state: 'detached' });
       assert.equal(await delivered.count(), 1);
       await delivered.click();
@@ -692,6 +835,7 @@ export async function verifyMarkets(url, db, code, first, second) {
       });
       friend.setDefaultTimeout(9000);
       await friend.goto(url + '/auth/sign-up/');
+      await review(friend,'signup');
       await friend.locator('input[type=email]').fill('invited@example.org');
       await friend.locator('.auth-form button[type=submit]').click();
       const signupOtp = friend.locator('input[name=otp]');
@@ -729,6 +873,205 @@ export async function verifyMarkets(url, db, code, first, second) {
         referral,
       );
       await friend.close();
+      await customer.goto(url + '/profile/offers/basket-discount/');
+      await customer.getByText(/This offer is no longer available/).waitFor();
+      await review(customer, 'expired-offer');
+      await customer.route('**/api/v1/resources/locations/cities?summary=true',
+        route => route.fulfill({ status: 503, json: {} }), { times: 1 });
+      await customer.goto(url + '/profile/offers/');
+      await customer.getByText(/Could not load offers/).click();
+      await customer.getByText(/There are no offers/).waitFor();
+      await customer.goto(url + '/profile/payment/');
+      await customer.getByText(/Choose a method at checkout/).waitFor();
+      const ordersPath = '**/api/v1/orders';
+      await customer.route(ordersPath, route => route.fulfill({ status: 503, json: {} }));
+      await customer.goto(url + '/orders/');
+      const retryOrders = customer.getByText(/Could not refresh orders/).first();
+      await retryOrders.waitFor();
+      assert.equal(await customer.getByText('No active orders', {exact:true}).count(), 0);
+      await customer.unroute(ordersPath);
+      await retryOrders.click();
+      await customer.getByText('No active orders', {exact:true}).first().waitFor();
+      await customer.getByText('Completed', {exact:true}).first().click();
+      const history = customer.locator('a.order-history-summary').first();
+      await history.waitFor();
+      await review(customer, 'completed-orders');
+      await customer.route(ordersPath, route => route.fulfill({ status: 401, json: {} }));
+      await refreshTracking();
+      await customer.getByText(/Sign in again to see your orders/).first().waitFor();
+      await history.waitFor({state:'detached'});
+      await customer.unroute(ordersPath);
+      await panel.getByRole('button',{name:'Finance',exact:true}).click();
+      await panel.getByText('Commission agreement').click();
+      await panel.getByLabel('Commission (%)').fill('12.50');
+      await panel.getByLabel('Contract reference or reason').fill('Browser test contract');
+      panel.once('dialog',d=>d.accept());
+      await panel.getByText('Save commission').click();
+      await panel.getByText('Commission saved.').waitFor();
+      await panel.getByText('Commission · 12.5%').waitFor();
+      await review(panel,'finance');
+      await panel.getByLabel('External transfer reference').fill('browser-123');
+      panel.once('dialog',d=>d.accept());
+      await panel.getByText(/Record simulated settlement/).click();
+      await panel.getByText('Settlement recorded.').waitFor();
+      await business.getByRole('button',{name:'Finance',exact:true}).click();
+      await business.getByText('Commission · 12.5%').waitFor();
+      await business.getByText(/browser-123/).waitFor();
+      assert.equal(await business.getByText('Daily ledger').count(),0);
+      await review(business,'branch');
+      await panel.getByRole('button',{name:'Overview',exact:true}).click();
+      await panel.getByText('Recent deliveries').waitFor();
+      await panel.getByText('Kitchen West',{exact:true}).first().waitFor();
+      const ordersMetric = panel.getByRole('button', { name: /^Orders\s+1\b/ });
+      await ordersMetric.click();
+      assert.equal(await ordersMetric.getAttribute('aria-pressed'), 'true');
+      await panel.getByRole('button', { name: /^Net sales/ }).click();
+      await panel.getByRole('button', { name: 'Refresh dashboard' }).click();
+      await panel.getByText('Recent deliveries').waitFor();
+      await review(panel,'dashboard');
+      await panel.setViewportSize({width:360,height:800});
+      await panel.getByRole('button',{name:'Open navigation'}).click();
+      await panel.getByRole('button',{name:'Operations',exact:true}).click();
+      await panel.getByRole('heading',{name:'Order management'}).waitFor();
+      await panel.getByRole('dialog').waitFor({state:'detached'});
+      await panel.setViewportSize({width:1280,height:720});
+      if(process.env.YESPIZ_LAYOUT_REVIEW==='1'){
+        for(const tab of ['Support','Operations','Access','Restaurants']){
+          await panel.getByRole('button',{name:tab,exact:true}).first().click();
+          await review(panel,'admin-'+tab.toLowerCase());
+        }
+        if(!panelOnly) for(const path of ['','profile','profile/account','profile/settings','profile/address','profile/language','profile/help','profile/payment','profile/sounds','profile/offers','profile/invite','profile/favorites','profile/security','orders','basket','auth/methods','auth/sign-in','auth/forgot-password']){
+          await customer.goto(url+(path ? '/'+path+'/' : '/'));
+          await customer.waitForTimeout(500);
+          assert.doesNotMatch(await customer.locator('body').innerText(),/This page couldn.t load|Application error/i,path);
+          await review(customer,path.replace('/','-')||'home');
+        }
+      }
+      const openPanel = async (page,name) => page.getByRole('button',{name,exact:true}).first().click();
+      const proofDir=process.env.YESPIZ_REVIEW_DIR ? resolve(reviewDir,'operations') : resolve('../../tmp/yesride-qa/operations');
+      await mkdir(proofDir,{recursive:true});
+      const proof=async(page,name)=>{
+        await page.waitForTimeout(300);
+        await review(page,'ops-'+name);
+        await page.screenshot({path:proofDir+'/'+name+'.png',fullPage:true});
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow in '+name);
+      };
+      await openPanel(panel,'Announcements');
+      await panel.getByLabel('Headline').fill('Kitchen update');
+      await panel.getByLabel('Message',{exact:true}).fill('Fresh menu this evening');
+      await choose(panel, 'Visibility', 'publish');
+      await panel.getByText('Save revision').click();
+      await panel.getByText('Live · revision 1').waitFor();
+      await review(panel,'ops-announcements');
+      await customer.goto(url+'/');
+      await customer.getByText('Fresh menu this evening').first().waitFor();
+      await customer.goto(url+'/profile/');
+      await customer.getByText('Share app usage this session').click();
+      await customer.getByRole('button',{name:'2 / 5'}).click();
+      await customer.getByLabel('Feedback',{exact:true}).fill('Make delivery progress easier to see');
+      await customer.getByText('Send feedback',{exact:true}).click();
+      await customer.getByText('Thanks for your feedback.').waitFor();
+      await customer.goto(url+'/');
+      await customer.getByText('Fresh menu this evening').first().waitFor();
+      await customer.waitForTimeout(400);
+      await customer.goto(url+'/orders/');
+      await customer.waitForTimeout(500);
+      await openPanel(panel,'Cases & tasks');
+      await panel.getByText('App feedback · ordering').waitFor();
+      await review(panel,'ops-cases');
+      const task=panel.locator('article').filter({hasText:'App feedback · ordering'});
+      await task.getByLabel('Action note').fill('Review notification timeline');
+      await task.getByText('Update case').click();
+      await task.getByText('Review notification timeline').waitFor();
+      await choose(task, 'Next step', 'resolve');
+      await task.getByLabel('Action note').fill('Confirmed visibility with customer');
+      await task.getByText('Update case').click();
+      await task.waitFor({state:'detached'});
+      await openPanel(panel,'User journeys');
+      await panel.getByRole('img',{name:/Sankey/}).waitFor();
+      const flows = panel.getByRole('img',{name:/Sankey/});
+      assert.ok(await flows.locator('path').count());
+      assert.equal(await flows.locator('linearGradient').getAttribute('gradientUnits'),'userSpaceOnUse');
+      await proof(panel,'journeys');
+      const download=panel.waitForEvent('download');
+      await panel.getByText('Export events').click();
+      assert.match((await download).suggestedFilename(),/events.*json/);
+      await openPanel(panel,'Performance');
+      await panel.getByText('Kitchen performance').waitFor();
+      await panel.getByText('Make delivery progress easier to see').waitFor();
+      await panel.getByText('1 response of 1 or 2 stars').waitFor();
+      await proof(panel,'admin-performance');
+      await openPanel(business,'Kitchen queue');
+      await business.getByRole('heading',{name:'Kitchen operations'}).waitFor();
+      await review(business,'ops-kitchen');
+      await openPanel(business,'Performance');
+      await business.getByText('Kitchen performance').waitFor();
+      assert.equal(await business.getByText('Make delivery progress easier to see').count(),0);
+      await proof(business,'business');
+      // In-memory fixture for a collection. The real cash delivery command is
+      // tested in test-yesride.mjs. Here only the handover and ledger are exercised.
+      const collection=await db.query(`INSERT INTO ride_cash(reference,branch_id,user_id,cents,tip)
+        SELECT o.reference,o.branch_id,s.user_id,1900,125 FROM orders o
+        JOIN trips t ON t.reference=o.reference JOIN courier_shifts s ON t.shift_id=s.id
+        WHERE o.reference=$1 AND o.simulated RETURNING id`, [ref]);
+      assert.equal(collection.rows.length,1);
+      await ride.bringToFront();
+      await ride.getByRole('button',{name:'Wallet',exact:true}).click();
+      await ride.getByRole('button', { name: 'Hand over', exact: true }).click();
+      await ride.getByText('I handed over the cash').click();
+      await ride.getByText('Awaiting receipt',{exact:true}).waitFor();
+      await review(ride,'ops-handover');
+      await openPanel(business,'Courier accounts');
+      await business.getByText('Cash custody').waitFor();
+      const received=business.getByLabel('Amount received (€)');
+      await received.fill('18.00');
+      await business.getByText('Confirm cash receipt').click();
+      assert.equal((await db.query('SELECT received_at FROM ride_cash WHERE id=$1',[collection.rows[0].id])).rows[0].received_at,null);
+      await received.fill('19.00');
+      await business.getByText('Confirm cash receipt').click();
+      await business.getByText(/Settled ·/).first().waitFor();
+      await openPanel(business,'Finance');
+      await business.getByText(/Cash on delivery ·/).click();
+      const receiptDownload=business.waitForEvent('download');
+      await business.getByText('Export cash · CSV in cents').click();
+      assert.match((await receiptDownload).suggestedFilename(),/cash.*csv/);
+      assert.deepEqual(await business.locator('details[open] .ops-scroll tbody tr').first().locator('td').evaluateAll(cells=>cells.map(c=>c.dataset.label)),['Day','Stops','Collected','Confirmed','Outstanding']);
+      await review(business,'ops-cash-report');
+      await openPanel(panel,'Courier accounts');
+      await panel.getByText('Credit an optional bonus').waitFor();
+      await proof(panel,'wallet');
+      // Only disposable accounts are used. A request remains open for review.
+      await ride.getByRole('button', { name: 'Profile', exact: true }).click();
+      await ride.getByText('Accessibility & settings', { exact: true }).click();
+      await ride.getByText('Privacy & account deletion', { exact: true }).click();
+      await ride.getByRole('button', { name: 'Delete account', exact: true }).click();
+      await ride.getByRole('button', { name: 'Confirm deletion request' }).click();
+      await ride.getByText(/Your account has not been deleted yet/).waitFor();
+      await customer.goto(url + '/profile/settings/');
+      await customer.getByRole('link', { name: 'Delete account', exact: true }).click();
+      const submitDeletion = customer.getByRole('button', { name: 'Request deletion', exact: true });
+      await submitDeletion.waitFor();
+      assert.ok(await submitDeletion.isDisabled());
+      await customer.getByText('I want my entire account and personal data deleted.').click();
+      await submitDeletion.click();
+      await customer.getByText('Request received', { exact: true }).waitFor();
+      await customer.reload();
+      await customer.getByText('Request received', { exact: true }).waitFor();
+      assert.equal((await db.query("SELECT id FROM work_cases WHERE title='Account and personal data deletion' AND branch_id IS NULL")).rows.length, 2);
+      await panel.getByLabel('Account options').click();
+      await panel.getByRole('button',{name:'Sign out'}).click();
+      await panel.getByText('Welcome back!').waitFor();
+      const sibling = await customerContext.newPage();
+      await sibling.goto(url + '/profile/account/');
+      await sibling.locator('input[type=email]').waitFor();
+      await sibling.waitForFunction(() => [...document.querySelectorAll('input')].some(el => el.value === 'account@example.org'));
+      await customer.goto(url + '/profile/settings/');
+      await customer.getByText('Logout', { exact: true }).click();
+      await customer.getByRole('button', { name: 'Yes, Logout' }).click();
+      await sibling.waitForURL(/\/auth\//);
+      assert.equal(await sibling.locator('input[type=email]').count(), 0);
+      assert.equal(await sibling.evaluate(() => localStorage.getItem('yespiz.profile.account')), null);
+      await sibling.close();
     } catch (error) {
       for (const page of [panel, customer, ride, business])
         console.warn(

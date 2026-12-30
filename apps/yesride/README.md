@@ -1,4 +1,10 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# YesRide
+
+The web app uses Next.js. The Android and iOS apps bundle a local static build via Capacitor with the ID `com.yespiz.yesride`. See [the installation and testing guide](../../docs/yespiz/PHASE-4.fa.md).
+
+Set `NEXT_PUBLIC_YESPIZ_API_URL` to your HTTPS API including `/api/v1` in the build environment. Run `npm run android:sync` or `npm run ios:sync` here after client or endpoint changes. The native output lives in `.next-native`. Android USB debugging also supports `http://localhost:7030/api/v1` with `adb reverse tcp:7030 tcp:7030`. Use a separate environment for the web build so its default same-origin proxy stays intact.
+
+[Courier workflows, QA and deployment settings (Persian)](../../docs/yespiz/YESRIDE.fa.md)
 
 ## Getting Started
 
@@ -18,7 +24,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Courier sessions stay in memory. Location sharing is foreground only and started by the courier. If QR scanning is unavailable, use the handoff PIN.
 
 ## Learn More
 

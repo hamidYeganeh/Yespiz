@@ -1,3 +1,4 @@
+import { Button as UiButton } from "@heroui/react";
 import { Button } from "@heroui/react";
 import type { CalendarDate } from "@internationalized/date";
 import type { LucideIcon } from "lucide-react";
@@ -15,11 +16,11 @@ export function PickerField({ label, value, placeholder, icon: Icon, open, onOpe
   onOpen: () => void;
 }) {
   return <label>{label}
-    <button type="button" className="glass-field account-picker" aria-haspopup="dialog"
+    <UiButton data-yp-control="" type="button" className="glass-field account-picker" aria-haspopup="dialog"
       aria-label={value ? label + ", " + value : label} aria-expanded={open} data-open={open} onClick={onOpen}>
       {value || <span className="text-muted">{placeholder}</span>}
       <Icon size={18} aria-hidden />
-    </button>
+    </UiButton>
   </label>;
 }
 

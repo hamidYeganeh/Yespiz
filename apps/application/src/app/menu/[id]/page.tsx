@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import { menu } from "./catalog";
-import { DishDetail } from "./dish-detail";
+import { menu } from "../../../features/menu/[id]/catalog";
+import { DishDetail } from "../../../features/menu/[id]/dish-detail";
 export default async function MenuPage({
   params,
 }: {

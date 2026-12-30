@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
-import { OrderTracking } from "./tracking";
+import { OrderTracking } from "../../../features/orders/[orderId]/tracking";
 import "./order.css";
 
 import { Suspense } from "react";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
-import { OfflineOrder } from "./offline-order";
+import { OfflineOrder } from "../../../features/orders/[orderId]/offline-order";
 
 export const metadata = { referrer: "no-referrer" } as const;
 

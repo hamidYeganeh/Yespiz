@@ -1,6 +1,6 @@
-import { codeHash } from '../src/customer-auth.js';
-import { inviteFirst } from '../src/first-admin.js';
-import { SmsSender } from '../src/courier.js';
+import { codeHash } from '../src/features/identity/customer-auth.js';
+import { inviteFirst } from '../src/features/identity/first-admin.js';
+import { SmsSender } from '../src/features/delivery/courier.js';
 import { PGlite } from '@electric-sql/pglite';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
@@ -8,7 +8,7 @@ import { resolve } from 'node:path';
 import { AppModule } from '../src/app.module.js';
 import { configureApi } from '../src/bootstrap.js';
 import { Database } from '../src/database.js';
-import { OtpMail } from '../src/otp-mail.js';
+import { OtpMail } from '../src/features/identity/otp-mail.js';
 import { migrate } from '../src/migrations.js';
 
 it('binds challenges to the correct account, consumes grants once and invalidates sessions', async () => {
@@ -125,6 +125,16 @@ it('binds challenges to the correct account, consumes grants once and invalidate
       .send({ email, password })
       .expect(200);
     const home = await browser.get(path).set(header).expect(200);
+    const deletion = '/api/v1/account/deletion';
+    const deletionBody = { confirmDeletion: true };
+    await request(app.getHttpServer()).post(deletion).send(deletionBody).expect(401);
+    await browser.get(deletion).set(header).expect(200, { request: null });
+    await browser.post(deletion).set(header).send({ ...deletionBody, userId: 'other' }).expect(422);
+    await browser.post(deletion).set(header).send({ confirmDeletion: false }).expect(422);
+    const receipt = await browser.post(deletion).set(header).send(deletionBody).expect(202);
+    expect(receipt.body.request).toEqual({ id: expect.any(String), state: 'open' });
+    await browser.post(deletion).set(header).send(deletionBody).expect(202, receipt.body);
+    await browser.get(deletion).set(header).expect(200, receipt.body);
     const renewed = await browser
       .post('/api/v1/account/auth/refresh')
       .set(header)
@@ -323,7 +333,7 @@ it('binds challenges to the correct account, consumes grants once and invalidate
         const courier = (action: string) =>
           http.post('/api/v1/courier/auth/' + action);
         const phone = '+436641234567';
-        const unverified = await db.query(
+        const unverified = await db.query<{ id: string }>(
           "INSERT INTO accounts(name,email,email_verified_at,phone) VALUES('Other','other-login@example.org',now(),$1) RETURNING id",
           [phone],
         );

@@ -1,0 +1,33 @@
+{
+  "report": {
+    "apps/application/src": {
+      "files": 157,
+      "filesImportingHeroUI": 70,
+      "directHeroUIElements": 349,
+      "nativeDialogHosts": [
+        "apps\\application\\src\\components\\ui\\xevrion-stacked-drawer.tsx"
+      ]
+    },
+    "apps/frontend/src/features": {
+      "files": 23,
+      "filesImportingHeroUI": 23,
+      "directHeroUIElements": 323,
+      "nativeDialogHosts": []
+    },
+    "apps/yesride/src": {
+      "files": 16,
+      "filesImportingHeroUI": 14,
+      "directHeroUIElements": 229,
+      "nativeDialogHosts": [
+        "apps\\yesride\\src\\shared\\elements.tsx"
+      ]
+    },
+    "packages/ui/src/ride-kit.tsx": {
+      "files": 1,
+      "filesImportingHeroUI": 0,
+      "directHeroUIElements": 0,
+      "nativeDialogHosts": []
+    }
+  },
+  "errors": []
+}

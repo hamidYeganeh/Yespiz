@@ -1,0 +1,5 @@
+response /api/v1/resources/locations/cities 200
+response /api/v1/resources/locations/cities 200
+response /api/v1/menu/items 200
+response /api/v1/menu/recipes 200
+PASS customer origin https://localhost, choose city and add

@@ -1,0 +1,19 @@
+npm warn config ignoring workspace config at C:\Users\Asus\Documents\Projects\Yespiz\apps\application/.npmrc
+npm notice run yespiz_application@0.1.0 test:recipes
+npm notice run node --experimental-strip-types --test scripts/recipe-rules.test.mjs
+(node:17444) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Asus/Documents/Projects/Yespiz/apps/application/src/shared/base-menu.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\Asus\Documents\Projects\Yespiz\apps\application\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ each pizza has unique rules and no fixed dough controls (2.162ms)
+✔ permissions skip disabled levels and enforce maximums (0.7922ms)
+✔ only additional portions are charged and basket identity includes reductions (8.7242ms)
+✔ reject malformed prices, missing ingredients, duplicates and removal of optional extras (0.3341ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 159.9226

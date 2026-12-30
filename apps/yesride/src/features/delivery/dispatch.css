@@ -1,0 +1,105 @@
+.batch-route,
+.pause-summary,
+.ride-safety .safety-options,
+.batch-active {
+  display: grid;
+  gap: 8px;
+}
+.batch-route {
+  padding: 8px 12px;
+  border-radius: 20px;
+  background: var(--basket-bg);
+  color: var(--basket-ink);
+  text-align: left;
+  list-style: none;
+  margin: 0;
+}
+.batch-route li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.batch-route li + li {
+  border-top: 1px solid var(--basket-divider);
+  padding-top: 12px;
+}
+.batch-route li > span {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-foreground);
+  font-weight: 750;
+}
+.batch-route li > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.batch-route time,
+.batch-route small {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+}
+.batch-route time {
+  margin-left: auto;
+  font-weight: 650;
+}
+.ride .batch-accept,
+.ride .priority-offer,
+.ride .batch-active summary {
+  background: var(--default-foreground);
+  color: var(--default);
+  padding: 11px 15px;
+  border-radius: 24px;
+  font-size: 0.84rem;
+  font-weight: 650;
+  text-align: center;
+}
+.ride .batch-accept {
+  width: 100%;
+  border: 1px solid var(--accent);
+}
+.ride .priority-offer {
+  background: color-mix(in oklch, var(--accent) 23%, var(--surface));
+  color: var(--foreground);
+}
+.batch-active[open] summary {
+  margin-bottom: 8px;
+}
+.ride-safety .safety-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.safety-options button {
+  flex-direction: column;
+  border-radius: 18px;
+  padding: 14px 5px;
+  font-size: 0.82rem;
+}
+.safety-options [aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.ride-safety a,
+.pause-summary > svg {
+  color: var(--basket-danger);
+  font-weight: 700;
+}
+.pause-summary {
+  text-align: center;
+  justify-items: stretch;
+}
+.pause-summary > svg {
+  margin: auto;
+}
+.ride-safety textarea {
+  min-height: 80px;
+}
+.ride-safety small {
+  text-align: left;
+}

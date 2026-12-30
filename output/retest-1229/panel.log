@@ -1,0 +1,41 @@
+npm notice run ecme@1.3.8 build
+npm notice run vite build
+vite v7.2.4 building client environment for production...
+transforming...
+Found 2 warnings while optimizing generated CSS:
+
+Issue #1:
+│     --scroll-shadow-offset: 0px;
+│   }
+│   @property --scroll-shadow-start-fade {
+┆            ^-- Unknown at rule: @property
+┆
+│     syntax: "<length>";
+│     inherits: false;
+
+Issue #2:
+│     initial-value: 0px;
+│   }
+│   @property --scroll-shadow-end-fade {
+┆            ^-- Unknown at rule: @property
+┆
+│     syntax: "<length>";
+│     inherits: false;
+
+✓ 1809 modules transformed.
+rendering chunks...
+computing gzip size...
+build/index.html                           0.59 kB │ gzip:   0.36 kB
+build/assets/Panel-DkxvSQ7T.css            2.36 kB │ gzip:   0.98 kB
+build/assets/index-CcH4sFpj.css          852.62 kB │ gzip:  81.67 kB
+build/assets/Invite-DATPQzqp.js            1.52 kB │ gzip:   0.78 kB
+build/assets/panel-api-CdNJiOFG.js         3.07 kB │ gzip:   1.43 kB
+build/assets/Panel-CivP-Wo8.js           223.80 kB │ gzip:  67.73 kB
+build/assets/index-Bzj172Nn.js           420.33 kB │ gzip: 135.93 kB
+build/assets/PanelDashboard-BGREsDfn.js  596.36 kB │ gzip: 163.69 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 40.87s

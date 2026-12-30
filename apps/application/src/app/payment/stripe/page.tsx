@@ -1,10 +1,13 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
+import Link from "next/link";
+import {Button} from "@heroui/react";
 import {loadStripe} from "@stripe/stripe-js";
 import {useLocale} from "next-intl";
-import {api} from "../../auth/actions";
-import {orderHref} from "../../orders/order-href";
-import {finishCheckout} from "../cart";
+import {api} from "../../../features/auth/actions";
+import {orderHref} from "../../../features/orders/order-href";
+import {finishCheckout} from "../../../features/payment/cart";
+import {openIntent} from "../../../features/payment/stripe/intent";
 
 export default function StripeCheckout(){
  const de=useLocale().startsWith("de");
@@ -17,13 +20,17 @@ export default function StripeCheckout(){
    const params=new URLSearchParams(location.search);
    const ref=params.get("ref");
    const key=process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
-   if(!ref||!key){set(de?"Zahlung nicht verfügbar":"Payment unavailable");return;}
+   if(!ref||!key){const id=setTimeout(()=>set(de?"Zahlung nicht verfügbar":"Payment unavailable"),0);return ()=>clearTimeout(id);}
    const path="orders/"+encodeURIComponent(ref);
    const returning=params.has("return");
    const target=location.origin+"/payment/stripe/?ref="+encodeURIComponent(ref)+"&return=1";
    if(returning)history.replaceState(history.state,"",target);
    let active=true,timer:number,dispose:(()=>void)|undefined;
    const fail=()=>{if(active)set(de?"Zahlungsstatus unklar. Bitte prüfe deine Bestellungen.":"Could not verify payment. Check your orders before retrying.")};
+   function complete(){
+     finishCheckout(ref!);
+     location.replace(orderHref(ref!));
+   }
    async function poll(n=0){
      if(!active)return;
      enable(false);
@@ -32,9 +39,7 @@ export default function StripeCheckout(){
        const result=await api<{status:string}>(path+"/payments");
        if(!active)return;
        if(result.status==="paid"){
-         finishCheckout(ref!);
-         location.replace(orderHref(ref!));
-         return;
+         return complete();
        }
        if(result.status==="failed"||n>=20){fail();return;}
      }catch{if(n>=20){fail();return;}}
@@ -42,8 +47,9 @@ export default function StripeCheckout(){
    }
    async function open(){
     if(returning)return poll();
-    const data=await api<{clientSecret:string;method:string;customerSessionClientSecret?:string}>(path+"/stripe-intent",{},"POST");
+    const data=await openIntent(path,api);
     if(!active)return;
+    if(!data)return complete();
     const stripe=await loadStripe(key!);
     if(!stripe||!mount.current||!active)return fail();
     label(data.method);
@@ -58,6 +64,8 @@ export default function StripeCheckout(){
        if(preflight.error)throw preflight.error;
        const result=await stripe.confirmPayment({elements,confirmParams:{return_url:target},redirect:"if_required"});
        if(result.error)throw result.error;
+       if(!active)return;
+       history.replaceState(history.state,"",target);
        await poll();
       }catch(e){
        if(!active)return;
@@ -84,7 +92,7 @@ export default function StripeCheckout(){
   <h1 className="text-xl font-semibold">Yespiz · {title||"Stripe"}</h1>
   <div ref={mount}/>
   <p role="status">{message}</p>
-  {ready&&<button className="button button--primary w-full" onClick={()=>void submit.current?.()}>{de?"Jetzt bezahlen":"Pay now"}</button>}
-  <a className="underline" href="/orders/">{de?"Meine Bestellungen":"My orders"}</a>
+  {ready&&<Button className="w-full" onPress={()=>void submit.current?.()}>{de?"Jetzt bezahlen":"Pay now"}</Button>}
+  <Link className="underline" href="/orders/">{de?"Meine Bestellungen":"My orders"}</Link>
  </main>;
 }
