@@ -118,6 +118,21 @@ export function nextOffers(
     .slice(0, Math.max(0, Math.min(5 - live, 15 - used)))
     .map((id, index) => ({ id, round: 1 + Math.floor((used + index) / 5) }));
 }
+export async function insertOffers(
+  sql: Sql,
+  ref: string,
+  offers: ReturnType<typeof nextOffers>,
+) {
+  if (!offers.length) return;
+  await sql.query(
+    `INSERT INTO kitchen_offers(reference,branch_id,round)
+     SELECT $1,branch_id,offer_round
+     FROM unnest($2::uuid[],$3::int[]) WITH ORDINALITY AS batch(branch_id,offer_round,ord)
+     ORDER BY ord`,
+    [ref, offers.map((offer) => offer.id), offers.map((offer) => offer.round)],
+  );
+}
+
 // The caller holds the order row lock. No oven, inventory or rider is consumed by a broadcast.
 export async function distribute(sql: Sql, ref: string) {
   const {
@@ -141,13 +156,9 @@ export async function distribute(sql: Sql, ref: string) {
   let count = live;
   if (live < 5 && used < 15) {
     const rank = (await candidates(sql, ref)).map((b) => b.id);
-    for (const candidate of nextOffers(prior, rank, waiting)) {
-      await sql.query(
-        'INSERT INTO kitchen_offers(reference,branch_id,round) VALUES($1,$2,$3)',
-        [ref, candidate.id, candidate.round],
-      );
-      count++;
-    }
+    const offers = nextOffers(prior, rank, waiting);
+    await insertOffers(sql, ref, offers);
+    count += offers.length;
   }
   if (!count && !waiting)
     await sql.query(

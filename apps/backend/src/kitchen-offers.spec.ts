@@ -1,6 +1,24 @@
-import { nextOffers } from './kitchen-offers.js';
+import { insertOffers, nextOffers } from './kitchen-offers.js';
 const ids = Array.from({ length: 20 }, (_, i) => 'k' + i);
 describe('Paid kitchen dispatch', () => {
+  it('writes one ranked batch even when it spans two rounds', async () => {
+    const query = vi.fn().mockResolvedValue({ rows: [] });
+    const prior = ids.slice(0, 3).map((branch_id) => ({
+      branch_id,
+      status: 'EXPIRED',
+    }));
+    await insertOffers({ query }, 'order', nextOffers(prior, ids, false));
+    expect(query).toHaveBeenCalledTimes(1);
+    expect(query).toHaveBeenCalledWith(
+      expect.stringContaining('INSERT INTO kitchen_offers'),
+      ['order', ids.slice(3, 8), [1, 1, 2, 2, 2]],
+    );
+  });
+  it('skips the insert when no kitchens qualify', async () => {
+    const query = vi.fn();
+    await insertOffers({ query }, 'order', []);
+    expect(query).not.toHaveBeenCalled();
+  });
   it('fills only the vacant slot after a decline and skips duplicate kitchens', () => {
     const first = nextOffers([], ['k0', ...ids], false);
     expect(first.map((x) => x.id)).toEqual(ids.slice(0, 5));
