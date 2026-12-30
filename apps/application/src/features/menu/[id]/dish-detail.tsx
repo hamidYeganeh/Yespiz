@@ -13,6 +13,7 @@ import { catalogImage, useLiveCatalogState } from "../live-catalog";
 import { pizzaTone } from "../pizza-ingredients";
 
 import { DishDetails } from "./dish-details";
+import { DisplayDetail } from "../display-detail";
 import { ToppingControls } from "./controls";
 import { useRecipes } from "@/shared/use-recipes";
 import { adjustable, isSalami, quote, type Changes } from "@/shared/recipe-rules";
@@ -111,6 +112,7 @@ export function DishDetail({ item: initialItem, presentation }: { item: MenuItem
     if (!failure) confirmAddition(key, custom ? pizzaDropOrigin(trigger) : trigger.getBoundingClientRect());
   }
 
+  if(live && !live.available && !failed) return <DisplayDetail id={live.id} />;
   if(!live?.available||failed)return <section className="pantry"><Link href="/menu/">{back}</Link>
     {presentation&&<UiButton data-yp-control="" type="button" onClick={presentation.close}>{back}</UiButton>}
     {failed?<UiButton data-yp-control="" type="button" onClick={retry}>↻ Retry</UiButton>:items?<p role="status">Unavailable</p>:<LoadingSkeleton layout="rows"/>}
