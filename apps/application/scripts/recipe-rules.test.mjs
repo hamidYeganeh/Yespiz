@@ -1,10 +1,20 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { menu, ingredientLabels } from "../src/shared/base-menu.ts";
-import { adjustable, changeKey, defaults, quote, steps, validRules } from "../src/shared/recipe-rules.ts";
+import { adjustable, changeKey, defaults, quote, reusableRecipes, steps, validRules } from "../src/shared/recipe-rules.ts";
 
 const funghi = menu.find(item => item.key === "funghi");
 const rules = defaults(funghi);
+
+test("reuse only a completed menu's recipes for the same city and revision", () => {
+  const recipes = { [funghi.id]: rules };
+  const current = { items: [funghi], failed: false, cityId: "vienna", revision: 3, recipes };
+  assert.equal(reusableRecipes(current, "vienna", 3), recipes);
+  assert.equal(reusableRecipes(current, "vienna", 4), undefined);
+  assert.equal(reusableRecipes(current, "graz", 3), undefined);
+  assert.equal(reusableRecipes({ ...current, items: null }, "vienna", 3), undefined);
+  assert.equal(reusableRecipes({ ...current, failed: true }, "vienna", 3), undefined);
+});
 
 test("each pizza has unique rules and no fixed dough controls", () => {
   for (const item of menu) {
