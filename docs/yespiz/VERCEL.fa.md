@@ -1,6 +1,6 @@
 # راه‌اندازی Yespiz روی Vercel
 
-این راهنما برای انتشار توسط مالک پروژه است. نسخهٔ فعلی روی ویندوز آزمایش شده است. ابتدا یک محیط آزمایشی مستقل بسازید. کلید و دیتابیس واقعی را میان Preview و Production مشترک نکنید.
+برای شاخهٔ `stabilization/vercel-rc` بررسی‌ها روی Vercel Preview انجام می‌شوند. دیتابیس، کلیدها و حساب‌های آزمایشی را از Production جدا نگه دارید. بیلد Preview بک‌اند کنترل معماری، تحلیل ایستا، تست دستورهای غذا، واحد و یکپارچه را بدون انتقال اسرار سرویس‌ها به فرایند تست اجرا می‌کند. در تنظیمات پروژه دسترسی به فایل‌های بیرون از ریشهٔ بک‌اند برای خواندن کد سه رابط لازم است.
 
 ## ۱. آماده‌سازی مخزن
 
@@ -11,11 +11,11 @@
 | ریشهٔ پروژه | تنظیم اجرا | متغیرهای لازم |
 |---|---|---|
 | apps/backend | NestJS با ورودی src/main.ts | متغیرهای خصوصی جدول پایین |
-| apps/application | خروجی استاتیک out و دستور npm run build | YESPIZ_API_ORIGIN، NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY، NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN |
-| apps/frontend | Vite با خروجی build و مسیرهای /admin و /business | YESPIZ_API_ORIGIN |
-| apps/yesride | Next.js | YESPIZ_API_ORIGIN |
+| apps/application | خروجی استاتیک out و دستور npm run build | NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY، NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN |
+| apps/frontend | Vite با خروجی build و مسیرهای /admin و /business | مسیریابی از vercel.json |
+| apps/yesride | Next.js | مسیریابی از vercel.json |
 
-اگر مخزن هر برنامه مستقل است، ریشه همان پوشهٔ حاوی package.json است. مقدار YESPIZ_API_ORIGIN باید مبدأ HTTPS سرور بدون مسیر و بدون /api/v1 باشد. NEXT_PUBLIC_YESPIZ_API_URL را تنظیم نکنید تا مرورگر درخواست‌های /api/v1 را روی مبدأ خود بفرستد. پس از تغییر مقادیر عمومی دوباره build کنید. مسیرهای /admin/invite و /payment/stripe/ را با بارگذاری مستقیم و مسیر /api/v1/health/ready را از هر سه دامنه امتحان کنید.
+در این شاخه فایل‌های `vercel.json` سه رابط، درخواست‌های API دامنه‌های `yespiz-app.vercel.app`، `yespiz.vercel.app` و `yesride.vercel.app` را به `yespiz-api.vercel.app` می‌فرستند. سایر میزبان‌ها به Preview شاخهٔ `stabilization/vercel-rc` متصل می‌شوند. پیش از اضافه کردن دامنهٔ جدید یا حذف این شاخه، قوانین میزبان را بازبینی کنید. در نسخهٔ مرورگر `NEXT_PUBLIC_YESPIZ_API_URL` را خالی بگذارید. پس از ورود به Vercel از هر سه رابط `/api/v1/health/live` و `/api/v1/health/ready` را بررسی کنید. پاسخ اول سلامت فرایند و پاسخ دوم دسترسی به جداول لازم را نشان می‌دهد.
 
 ## ۲. پایگاه داده و اتصال‌ها
 
@@ -36,7 +36,7 @@
 
 ## ۳. فعال‌سازی
 
-زمان‌بندی در apps/backend/vercel.json تعریف شده است. روی [Vercel Pro یا Enterprise](https://vercel.com/docs/schedules/cron-jobs/usage-and-pricing) هر دقیقه GET /api/v1/internal/dispatch با [CRON_SECRET](https://vercel.com/docs/schedules/cron-jobs/manage-cron-jobs) اجرا می‌شود. در Hobby زمان‌بندی دقیقه‌ای قابل استقرار نیست. سقف اجرای تابع را دست‌کم ۹۰ ثانیه در نظر بگیرید. هر فراخوانی عادی نزدیک ۵۰ ثانیه باز می‌ماند و در ثانیه‌های ۰، ۱۰، ۲۰، ۳۰، ۴۰ و ۵۰ تلاش می‌کند. این کار مصرف تابع دارد. فاصلهٔ ۱۰ ثانیه تضمین زمانی سراسری نیست. تأخیر پلتفرم و بار سرور مؤثرند. هر نوبت تا ۴۰ سفارش و در هر دقیقه تا سه بازپرداخت بررسی می‌شوند. پاک‌سازی نقاط قدیمی پیک هم در همین مسیر است. از بخش Operations در /admin آخرین فعالیت، عقب‌افتادگی و خطاها را کنترل کنید. اگر وظایف انباشته شدند یا زمان‌بند بیش از دو دقیقه خاموش بود، لاگ API را بررسی کنید. به زمان‌بند خارجی جدا برای عملکرد معمول نیاز نیست.
+این شاخه زمان‌بند داخلی Vercel ندارد. برای پردازش سفارش، یک worker دائمی با `npm run start:worker` و `YESPIZ_EXTERNAL_WORKER=1` در API یا زمان‌بند دقیقه‌ای با درخواست `GET /api/v1/internal/dispatch` و سرآیند `Authorization: Bearer <CRON_SECRET>` لازم است. هر فراخوانی زمان‌بند حدود ۵۰ ثانیه طول می‌کشد. در پنل Operations آخرین اجرای موفق، تأخیر و خطاها را کنترل کنید. پیش از شروع سفارش‌گیری، بازیابی پس از توقف و پردازش سفارش با پنل بسته را امتحان کنید.
 
 1. اگر دعوت خودکار را انتخاب نکرده‌اید یا دعوت اولیه منقضی شده، در محیط خصوصی با تنظیمات همان دیتابیس، Resend، مبدأ پنل و ایمیل مدیر، از apps/backend دستورهای npm run build و سپس npm run admin:invite را اجرا کنید. هر بار صدور مجدد، دعوت قبلی را باطل می‌کند. لینک ۳۰ دقیقه اعتبار دارد. دعوت محلی در محیط تولید معتبر نیست.
 2. در Stripe رویداد payment_intent.succeeded را به https://API-HOST/api/v1/webhooks/stripe متصل کنید. دسترسی مستقیم Stripe و امضای بدنهٔ خام را آزمایش کنید. کلید عمومی و خصوصی باید متعلق به یک محیط باشند. دامنهٔ پرداخت را برای کیف پول‌ها در حساب Stripe تنظیم و هر روش را روی دستگاه سازگار امتحان کنید.
