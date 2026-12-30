@@ -97,6 +97,10 @@ if (process.env.VERCEL_ENV === 'production' || checkOnly) {
       await client.query('BEGIN');
       try {
         console.log('Unpublished products:', await storeDrafts(client, drafts));
+        if (process.env.YESPIZ_VIENNA_BOUNDARY_SHA256) {
+          const { initializeVienna } = await import('./vienna.mjs');
+          await initializeVienna(client, process.env.YESPIZ_VIENNA_BOUNDARY_SHA256);
+        }
         await client.query('COMMIT');
       } catch (error) {
         await client.query('ROLLBACK');
