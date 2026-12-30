@@ -73,11 +73,14 @@ export async function bump(sql: Sql, city: string) {
   const {
     rows: [row],
   } = await sql.query(
-    'UPDATE catalog_state SET revision=revision+1 RETURNING revision',
-  );
-  await sql.query(
-    'UPDATE city_catalog_state SET revision=$2 WHERE city_id=$1',
-    [city, row.revision],
+    `WITH advanced AS (
+       UPDATE catalog_state SET revision=revision+1 RETURNING revision
+     ), applied AS (
+       UPDATE city_catalog_state SET revision=advanced.revision
+       FROM advanced WHERE city_id=$1
+     )
+     SELECT revision FROM advanced`,
+    [city],
   );
   return Number(row.revision);
 }
