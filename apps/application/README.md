@@ -14,9 +14,9 @@ The installed app and the public website have separate entry points. Both can ru
 | Target | Local preview | Static export |
 | --- | --- | --- |
 | App with intro, bottom navigation and sheets | `npm run dev` on http://localhost:7031 | `npm run build` → `out/` for Capacitor |
-| Public website with homepage, header and dialogs | `npm run dev:web` on http://localhost:7032 | `npm run build:web` → `out-web/` |
+| Public website with homepage, bottom navigation and sheets | `npm run dev:web` on http://localhost:7032 | `npm run build:web` → `out-web/` |
 
-The target selects the shell at build time, independent of screen width. Keep website navigation and layout styles in `src/app/components/website.tsx`, `desktop.css` and `website.css`. The app uses `src/shell.tsx` and its own screen controls. The two previews share menu and order logic but browser storage is separate on each port.
+Both targets use the same shell and mobile layout. The website skips the app launch animation and retains the payment return link. Browser storage is separate on each port.
 
 The menu, offers, reviews, account, addresses, and sample orders come from bundled fixtures. Basket, checkout, order status, favorites, and customer settings use local browser storage. Email code screens use 12345. Payments and delivery tracking are simulated, and support messages stay in the demo.
 
