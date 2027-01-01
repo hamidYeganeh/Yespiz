@@ -48,15 +48,6 @@
 .menu-card-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .menu-card-quick-control { position: absolute; right: 0; bottom: 0; }
 
-.catalog-preview-note {
-  margin: .55rem 0 .75rem;
-  padding: .7rem 1rem;
-  font-size: .8rem;
-  line-height: 1.45;
-  border-radius: 1rem;
-  color: var(--foreground);
-  background: color-mix(in srgb, var(--accent) 13%, var(--surface));
-}
 
 .menu-card.menu-card-tall {
   --card-radius: 1.4rem;
@@ -65,11 +56,31 @@
   grid-template-rows: 1fr auto;
   gap: 0;
   overflow: clip;
-  color: var(--surface-secondary-foreground);
-  background: radial-gradient(ellipse at 42% 52%,
-    color-mix(in srgb, var(--surface-secondary) 88%, currentColor), var(--surface-secondary) 78%);
+  --poster-start: #ffec89;
+  --poster-end: #ffad37;
+  --pizza-art-ground: var(--poster-start);
+  color: #100e08;
+  background: linear-gradient(125deg, var(--poster-start) 12%, var(--poster-end) 85%);
 }
-.menu-card-tall::before { content: none; }
+.menu-card-tall[data-recipe="meat"] { --poster-start: #ffcf96; --poster-end: #ff8051; }
+.menu-card-tall[data-recipe="garden"]:nth-child(3n) { --poster-start: #ebf997; --poster-end: #c5eb32; }
+.menu-card-tall[data-recipe="garden"]:nth-child(3n+2) { --poster-start: #ffdbab; --poster-end: #ff8148; }
+.menu-card-tall[data-recipe="white"] { --poster-start: #fff0a1; --poster-end: #ff9a42; }
+.menu-card-tall[data-recipe="seafood"] { --poster-start: #ffdab7; --poster-end: #ff8056; }
+.menu-card-tall[data-recipe="hot"] { --poster-start: #ffbe98; --poster-end: #ff7364; }
+.menu-card-tall[data-recipe="dessert"] { --poster-start: #ffdab7; --poster-end: #c97b47; }
+.menu-card-tall::before { border-radius: inherit; background: transparent; mask: none; }
+.menu-card-tall .pizza-atmosphere img {
+  opacity: .76;
+  filter: blur(13cqi) saturate(1.35);
+  width: 120%;
+  bottom: -7%;
+  right: -42%;
+  transform: none;
+}
+.menu-card-tall .pizza-atmosphere::after {
+  background: linear-gradient(128deg, var(--pizza-art-ground) 6%, transparent 68%);
+}
 .menu-card-tall .menu-card-link {
   --inset: clamp(.55rem, 7cqi, 1rem);
   grid-template-rows: auto 1fr;
@@ -97,7 +108,7 @@
 .menu-card-tall .menu-card-copy .menu-recipe {
   font-size:clamp(.65rem,6.6cqi,.8rem);
   font-weight:500;
-  color:color-mix(in srgb, currentColor 74%, var(--surface-secondary));
+  color: #3d281b;
   line-height:1.28;
   min-height:2.56em;
   margin-top:-.1rem;
@@ -107,8 +118,8 @@
   position: relative;
   max-width: none;
   width: 92%;
-  filter: drop-shadow(0 1.5cqi 1.1cqi rgb(0 0 0 / 22%))
-    drop-shadow(2cqi 5cqi 4cqi rgb(0 0 0 / 30%));
+  filter: drop-shadow(0 1.5cqi 1.1cqi #4d190052)
+    drop-shadow(2cqi 6cqi 4cqi #541c026b);
   pointer-events: none;
 }
 /* Fade the Android shadow to transparent outside the photo's square bounds. */
@@ -119,8 +130,8 @@ html[data-android] .menu-card-tall .menu-card-photo::before {
   z-index: -1;
   inset: -8% -10% -18%;
   background:
-    radial-gradient(ellipse 42% 40% at 50% 49%, #0005 87%, transparent 100%),
-    radial-gradient(ellipse 49% 46% at 51% 53%, #0005 65%, #0002 82%, transparent 100%);
+    radial-gradient(ellipse 42% 40% at 50% 49%, #60220180 87%, transparent 100%),
+    radial-gradient(ellipse 49% 46% at 51% 53%, #6925008f 65%, #69250047 82%, transparent 100%);
 }
 .menu-card-tall .menu-card-bag { right: .5rem; bottom: .5rem; width: 2.5rem; height: 2.5rem; }
 .menu-card-tall:not(:has(> .menu-card-quick-control)) .menu-card-link { padding-bottom: 3.5rem; }
@@ -166,7 +177,9 @@ html[data-android] .menu-card-tall .menu-card-photo::before {
   position: absolute;
   z-index: -1;
   inset: -1.6rem 0 0;
-  background: linear-gradient(transparent, var(--surface-secondary));
+  background: linear-gradient(transparent, color-mix(in srgb, var(--poster-start) 85%, white));
+  backdrop-filter: blur(10px);
+  mask-image: linear-gradient(transparent 8%, #000 94%);
 }
 .menu-card-tall .card-basket-error { color: var(--danger); }
 .menu-card-tall .menu-card-quick-control > strong {
@@ -181,7 +194,7 @@ html[data-android] .menu-card-tall .menu-card-photo::before {
   position: relative;
   isolation: isolate;
   background: transparent;
-  color: var(--accent-foreground);
+  color: white;
   min-height: 2.75rem;
 }
 .menu-card-tall .card-basket-add::before,
@@ -191,7 +204,7 @@ html[data-android] .menu-card-tall .menu-card-photo::before {
   z-index: -1;
   inset: 4px;
   border-radius: 999px;
-  background: var(--accent);
+  background: #100f0e;
 }
 .menu-card-tall .card-basket-control .rct::before { inset-inline: 0; }
 .menu-card-tall .card-basket-add { width: 2.75rem; }

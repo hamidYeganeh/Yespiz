@@ -25,7 +25,7 @@ export function Drinks({ entries }: { entries: Drink[] }) {
         {group.map(drink => {
           const line = drinkLine(drink, german, 1);
           const quantity = configured.find(entry => entry.id === drink.id)?.quantity;
-          return <div key={drink.id} className="menu-drink">
+          return <div key={drink.id} className="menu-drink" data-drink-id={drink.id}>
             <DrinkImage drink={drink} />
             <div><strong>{drinkName(drink, german)}</strong>
               <small>{[drink.size, format.number(drink.price / 100, { style: "currency", currency: "EUR" })].filter(Boolean).join(" · ")}</small>

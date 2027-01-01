@@ -106,7 +106,6 @@ export function shoppingStorage() {
 }
 
 export function isNewAppEntry() {
-  if (website) return false;
   const [navigation] = performance.getEntriesByType("navigation");
   if (navigation && new URL(navigation.name).pathname !== "/") return false;
   return !currentEntry();

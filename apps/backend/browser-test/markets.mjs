@@ -79,12 +79,12 @@ export async function verifyBrowsing(url, db, code, items) {
       ['?category=beverages', items.filter(item => !item.key)],
       ['?taste=spicy', items.filter(item => item.spicy)],
       ['?taste=vegetarian', items.filter(item => item.vegetarian)],
-      ['', items],
+      ['', items.filter(item => item.key)],
     ]) {
       await customer.goto(url + '/menu/' + query);
-      const cards = customer.locator('.browse-list [data-pizza-id]');
+      const cards = customer.locator('.browse-list [data-pizza-id], .browse-list [data-drink-id]');
       await cards.first().waitFor();
-      assert.deepEqual((await cards.evaluateAll(list => list.map(card => card.dataset.pizzaId))).sort(),
+      assert.deepEqual((await cards.evaluateAll(list => list.map(card => card.dataset.pizzaId ?? card.dataset.drinkId))).sort(),
         expected.map(item => item.id).sort());
     }
     await customer.getByText(/Menu preview|Nur Speisekarte/).waitFor();
@@ -95,6 +95,19 @@ export async function verifyBrowsing(url, db, code, items) {
     await customer.locator('.browse-list [data-pizza-id="2"] a').first().click();
     const detail = customer.getByRole('dialog', { name: 'Margherita' });
     await detail.getByText(/Ordering currently unavailable|Derzeit nicht bestellbar/).waitFor();
+    await detail.getByRole('tab', { name: 'Extras' }).waitFor();
+    await detail.locator('.pantry-row .rct-btn:last-child').first().click();
+    await detail.locator('.pantry-layer').first().waitFor();
+    await detail.getByRole('tab', { name: /Reviews|Bewertungen/ }).click();
+    await detail.locator('.reviews-content, .pantry-label[role=status]').first().waitFor();
+    await detail.getByRole('tab', { name: 'Extras' }).click();
+    await detail.locator('.pantry-actions .primary-action').click();
+    await detail.locator('.pantry-summary button').click();
+    const basket = customer.locator('.catalog-basket-preview[aria-modal=true]');
+    await basket.locator('.catalog-basket-lines').waitFor();
+    assert.equal(await basket.locator('a[href*="/payment"]').count(), 0);
+    await basket.locator('.catalog-basket-close').click();
+    await basket.waitFor({state:'hidden'});
     await review(customer, 'public-detail');
     await detail.getByRole('button', { name: /Back|Zurück/ }).click();
     await detail.waitFor({ state: 'hidden' });

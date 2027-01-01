@@ -33,7 +33,7 @@ label > :is(select, input[type="date"], input[type="time"]) {
   font-weight:600;
 }
 /* HeroUI also defaults to primary for search chips, filter tabs and the message icon. */
-.button.button--primary:not(.button--icon-only, .browse-recent *, .browse-tabs *, .contact-footer a),
+.button.button--primary:not([data-yp-control], .button--icon-only, .browse-recent *, .browse-tabs *, .contact-footer a),
 .primary-action,
 .courier-shell .primary {
   font-size: .9375rem;

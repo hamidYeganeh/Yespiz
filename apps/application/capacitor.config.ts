@@ -10,6 +10,9 @@ const config: CapacitorConfig = {
   // Let AppEntry route from / so the document and its URL always agree.
   server: { appStartPath: "/" },
   plugins: {
+    // The installed app loads from https://localhost. Send remote fetches
+    // through the native HTTP client and retain the same API/session contract.
+    CapacitorHttp: { enabled: true },
     SystemBars: { style: "DARK", insetsHandling: "css", initialViewportFitValueHint: "cover" },
   },
 };

@@ -11,7 +11,8 @@ import { ArrowRight, ChevronDown, X } from "lucide-react";
 import { BasketLine } from "./basket-line";
 import { EmptyArt } from "../shared-ui/empty-art";
 import Link from "next/link";
-import { useFormatter, useTranslations } from "next-intl";
+import { useLiveCatalogState } from "../menu/live-catalog";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { FocusScope } from "react-aria";
 import { useLayoutEffect, useRef, useState } from "react";
 import { useBasketContents } from "./basket-bar";
@@ -32,6 +33,8 @@ export function BasketPreview({ close, open, parked, swipe, view, onViewChange }
 }) {
   const t = useTranslations("Application.menu");
   const home = useTranslations("Application.home");
+  const { browsingOnly } = useLiveCatalogState();
+  const german = useLocale().startsWith("de");
   const checkout = useTranslations("Application.checkout");
   const format = useFormatter();
   const [initialParams] = useState(() => new URLSearchParams(
@@ -55,7 +58,7 @@ export function BasketPreview({ close, open, parked, swipe, view, onViewChange }
     if (!open || Capacitor.getPlatform() !== "android") return;
     const dark = resolvedTheme !== "light";
     const bar = SystemBarType.NavigationBar;
-    void SystemBars.setStyle({ bar, style: SystemBarsStyle.Dark });
+    void SystemBars.setStyle({ bar, style: dark ? SystemBarsStyle.Light : SystemBarsStyle.Dark });
     return () => {
       void SystemBars.setStyle({ bar, style: dark ? SystemBarsStyle.Dark : SystemBarsStyle.Light });
     };
@@ -120,9 +123,11 @@ export function BasketPreview({ close, open, parked, swipe, view, onViewChange }
                 </div>}
                 {count > 0 && <footer className="catalog-basket-footer">
                   <div aria-live="polite"><span>{checkout("subtotal")} · {t("basketItems", {count})}</span><strong>{money(subtotal)}</strong></div>
-                  <Link className="primary-action" href="/payment/?extras=1" onNavigate={() => {
+                  {browsingOnly ? (
+                    <p className="paused-checkout" role="status">{german ? "Bestellungen sind derzeit pausiert" : "Ordering currently unavailable"}</p>
+                  ) : <Link className="primary-action" href="/payment/?extras=1" onNavigate={() => {
                     if (location.pathname.startsWith("/payment")) close();
-                  }}>{checkout("checkoutTitle")} <ArrowRight size={18} aria-hidden="true" /></Link>
+                  }}>{checkout("checkoutTitle")} <ArrowRight size={18} aria-hidden="true" /></Link>}
                 </footer>}
               </> : <OrdersFeed status={orderStatus} onStatusChange={changeOrderStatus}
                 onCancel={id => setSheet({ type: "cancel", id })} onReview={id => setSheet({ type: "review", id })} />}

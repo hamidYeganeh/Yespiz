@@ -193,7 +193,7 @@ html[data-android] .main-tabs > .catalog-basket-preview::before {
 .catalog-basket-footer { display: grid; grid-template-columns: minmax(0, 1fr) var(--close-size); grid-template-rows: auto var(--close-size); gap: .6rem; padding-top: .75rem; }
 .catalog-basket-footer div { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: .75rem; }
 .catalog-basket-footer div strong { font-size: 1rem; }
-.catalog-basket-footer a { display: flex; justify-content: center; align-items: center; gap: .45rem; min-height: 3rem; border-radius: .9rem; background: var(--accent); color: var(--accent-foreground); }
+.catalog-basket-footer :is(a, .paused-checkout) { display: flex; justify-content: center; align-items: center; gap: .45rem; min-height: 3rem; border-radius: .9rem; background: var(--accent); color: var(--accent-foreground); }
 .catalog-basket-close {
   position: absolute;
   inset-inline-end: var(--basket-inset);
@@ -237,7 +237,7 @@ html[data-android] .main-tabs > .catalog-basket-preview::before {
   gap: .75rem;
 }
 
-.main-tabs > .catalog-basket-preview .catalog-basket-footer a {
+.main-tabs > .catalog-basket-preview .catalog-basket-footer :is(a, .paused-checkout) {
   min-height: var(--dock-button-size);
   border-radius: 999px;
 }
@@ -250,7 +250,7 @@ html[data-android] .main-tabs > .catalog-basket-preview::before {
   translate: 0 calc(-1 * (var(--basket-remaining) + var(--basket-handoff)));
   cursor: pointer;
   opacity: var(--basket-icon-progress);
-  background: var(--basket-ink);
+  background: var(--basket-close);
   color: var(--basket-bg);
   box-shadow: 0 2px 6px rgb(0 0 0 / 6%), 0 8px 22px rgb(0 0 0 / 12%) !important;
   touch-action: manipulation;
@@ -345,3 +345,11 @@ html:has(.dish-basket-layout[data-basket-sliding]),
 .catalog-basket-lines:not([data-scrollable]),
 .catalog-basket-empty,
 .catalog-basket-footer { touch-action: none; }
+
+.catalog-basket-preview { color-scheme: var(--basket-scheme); }
+.catalog-basket-footer .paused-checkout {
+  font-size: .875rem;
+  font-weight: 700;
+  padding-inline: .7rem;
+  text-align: center;
+}

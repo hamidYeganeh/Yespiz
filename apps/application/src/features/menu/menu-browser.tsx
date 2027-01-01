@@ -108,8 +108,7 @@ export function MenuBrowser({
   const german = locale.startsWith("de");
   const { menu, drinks } = useCatalog();
   const soldOut = german ? "Derzeit nicht verfügbar" : "Currently unavailable";
-  const { items: live, failed, retry, cities, cityId, addressCity } = useLiveCatalogState();
-  const browsingOnly = cities.some(city => city.cityId === cityId && city.catalogOnly);
+  const { items: live, failed, retry, cities, cityId, addressCity, browsingOnly } = useLiveCatalogState();
   const { lines, subtotal } = useBasketContents();
   const [previousBasket, setPreviousBasket] = useState<{ city: string; items: string; cents: number }>();
   const basketKey = JSON.stringify(lines.map(line => [line.key, line.quantity]));
@@ -506,7 +505,7 @@ export function MenuBrowser({
                 <p role="status">{german ? "Noch keine Produkte verfügbar." : "No items available yet."}</p>
               )}
               {browsingOnly && !!count && (
-                <p className="catalog-preview-note" role="status">
+                <p className="sample-note" role="status">
                   {german ? "Nur Speisekarte · Bestellungen sind derzeit pausiert" : "Menu preview · Ordering is currently paused"}
                 </p>
               )}
@@ -517,7 +516,7 @@ export function MenuBrowser({
                   </p>
                 )}
                 {entries.map((item, index) => (
-                  <CatalogCard key={item.id} item={item} eager={index < 2} vertical quickAdd />
+                  <CatalogCard key={item.id} item={item} eager={index < 4} vertical quickAdd />
                 ))}
                 {liveItems.map((item, index) => (
                   <LiveMenuCard

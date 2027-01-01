@@ -21,7 +21,7 @@ import { recipeLabels } from "../../payment/line-options";
 import { PizzaPreview } from "./pizza-preview";
 import { ReviewsContent } from "./reviews/reviews-screen";
 import Image from "next/image";
-import { useFormatter, useTranslations } from "next-intl";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { Button as PressButton } from "@animate-ui/react/primitives/buttons/button";
 import { Tabs } from "@heroui/react";
 import { ChevronRight, Plus, Info, ShoppingBag, Star } from "lucide-react";
@@ -51,7 +51,7 @@ type DishPresentation = {
 export function DishDetail({ item: initialItem, presentation }: { item: MenuItem; presentation?: DishPresentation }) {
   const { menu } = useCatalog();
   const item = menu.find(entry => entry.id === initialItem.id) ?? initialItem;
-  const { items, failed, retry } = useLiveCatalogState();
+  const { items, failed, retry, browsingOnly } = useLiveCatalogState();
   const live = items?.find(entry => entry.id === item.id);
   const image = (live && catalogImage(live)) ?? item.image;
   const price = live?.price ?? Math.round(item.price * 100);
@@ -62,11 +62,12 @@ export function DishDetail({ item: initialItem, presentation }: { item: MenuItem
   const money = (cents: number) => format.number(cents / 100, { style: "currency", currency: "EUR" });
   const [tab, setTab] = useState("extras");
   const [liked, toggleSaved] = useSavedDish(item.id);
-  const title = live?.name ?? t(item.key);
+  const german = useLocale().startsWith("de");
+  const title = (german ? live?.de : live?.en) ?? live?.name ?? t(item.key);
   const { recipes, status: recipeStatus } = useRecipes();
   const rules = recipes[item.id] ?? [];
   const customizable = rules.some(adjustable);
-  const selectedTab = !customizable && tab === "extras" ? "details" : tab;
+  const selectedTab = !customizable && tab === "extras" ? "reviews" : tab;
   const [changes, setChanges] = useState<Changes>({});
   const removed = item.ingredients.filter(key => changes[key] === -2);
   const [quantity, setQuantity] = useState(1);
@@ -112,8 +113,8 @@ export function DishDetail({ item: initialItem, presentation }: { item: MenuItem
     if (!failure) confirmAddition(key, custom ? pizzaDropOrigin(trigger) : trigger.getBoundingClientRect());
   }
 
-  if (live && !live.available && !failed) return <DisplayDetail id={live.id} close={presentation?.close} />;
-  if(!live?.available||failed)return <section className="pantry"><Link href="/menu/">{back}</Link>
+  if (live && !live.available && !browsingOnly && !failed) return <DisplayDetail id={live.id} close={presentation?.close} />;
+  if(!live || failed)return <section className="pantry"><Link href="/menu/">{back}</Link>
     {presentation&&<UiButton data-yp-control="" type="button" onClick={presentation.close}>{back}</UiButton>}
     {failed?<UiButton data-yp-control="" type="button" onClick={retry}>↻ Retry</UiButton>:items?<p role="status">Unavailable</p>:<LoadingSkeleton layout="rows"/>}
   </section>;
@@ -126,8 +127,8 @@ export function DishDetail({ item: initialItem, presentation }: { item: MenuItem
             parents={["/", "/profile/favorites", "/payment", ...menu.filter(other => other !== item).map(other => "/menu/" + other.id)]}>
             <BackIcon />
           </BackLink>}
-        <UiButton data-yp-control="" type="button" className="pantry-rating" isDisabled={!live.ratingCount} aria-haspopup="dialog" onPress={() => setSheet("reviews")}>
-          <Star size={14} fill="currentColor" /> <b>{live?.rating ?? item.rating}</b> {t("reviewCount", { count: live?.ratingCount ?? item.ratings })} <ChevronRight size={14} />
+        <UiButton data-yp-control="" type="button" className="pantry-rating" aria-haspopup="dialog" onPress={() => setSheet("reviews")}>
+          <Star size={14} fill="currentColor" /> {live.ratingCount > 0 && <b>{live.rating}</b>} {t("reviewCount", { count: live?.ratingCount ?? item.ratings })} <ChevronRight size={14} />
         </UiButton>
         <Like liked={liked} onToggle={toggleSaved} label={t("saveDish")} />
       </nav>
@@ -137,7 +138,7 @@ export function DishDetail({ item: initialItem, presentation }: { item: MenuItem
             <Image className="pantry-glow" src={image} alt="" width={540} height={540} loading="eager" />
             <AnimatedTitle data-long={title.length > 16 ? "very" : title.length > 12 ? "long" : undefined}>{title}</AnimatedTitle>
             <p><UiButton data-yp-control="" type="button" className="pantry-info" aria-haspopup="dialog" onPress={() => setSheet("info")}>
-              <span aria-live="polite">{Object.keys(changes).length
+              <span aria-live="polite">{removed.length
                 ? recipeLabels(changes, t).join(" · ")
                 : t(`${item.key}Short`)}</span> <Info size={13} />
             </UiButton></p>
@@ -146,14 +147,14 @@ export function DishDetail({ item: initialItem, presentation }: { item: MenuItem
           <Tabs selectedKey={selectedTab} onSelectionChange={key => setTab(String(key))} className="pantry-panel">
             <SlidingTabList label={title} className="pantry-tabs" value={selectedTab}
               items={[
-                ...(customizable ? [["extras", t("customize")] as const] : []),
-                ["details", t("dishDetails")],
+                ...(customizable ? [["extras", "Extras"] as const] : []),
+                ["reviews", t("reviews")],
                 ["suggest", t("forYou")],
               ]}>
               {selectedTab === "extras" ? (
                 recipeStatus === "loading" ? <LoadingSkeleton layout="rows" />
                   : <ToppingControls item={item} rules={rules} changes={changes} onChange={setChanges} />
-              ) : selectedTab === "details" ? <><DishDetails item={item} changes={changes} /><p>{live.allergens.join(", ")}</p><p>{live.crossContact}</p></> : <>
+              ) : selectedTab === "reviews" ? <ReviewsContent dish={item} /> : <>
                 <div className="pantry-label"><h2>{t("recommend")}</h2>
                   <Link href="/menu/?recommended=true">{t("seeAll")} <ChevronRight size={14} /></Link>
                 </div>
@@ -178,6 +179,7 @@ export function DishDetail({ item: initialItem, presentation }: { item: MenuItem
               if (!event.defaultPrevented) basket.openBasket();
             }} aria-label={t("viewBasket")}><ShoppingBag size={15} />{count} · {money(subtotal * 100)}<ChevronRight size={14} /></UiButton>}
         </div>}
+        {browsingOnly && <small className="sr-only" role="status">{german ? "Derzeit nicht bestellbar" : "Ordering currently unavailable"}</small>}
         <div className="pantry-actions">
           <RollingCounter start={1} min={1} max={maxLineQuantity} value={quantity} onChange={setQuantity}
             label={t("quantity")} lessLabel={t("decrease")} moreLabel={t("increase")} />
@@ -193,6 +195,9 @@ export function DishDetail({ item: initialItem, presentation }: { item: MenuItem
       {sheet === "info" && <BottomSheet title={title} fitContent closeLabel={t("close")} onClose={() => setSheet(null)}>
         {() => <div className="pantry-facts">
           <p>{t(`${item.key}Description`)}</p>
+          <DishDetails item={item} changes={changes} />
+          {live.allergens.length > 0 && <p>{live.allergens.join(", ")}</p>}
+          {live.crossContact && <p>{live.crossContact}</p>}
           <dl>
             <div><dt>{t("crust")}</dt><dd>{t("crisp")}</dd></div>
             {item.originalPrice !== undefined && <div><dt>{t("promo")}</dt><dd><del>{money(item.originalPrice * 100)}</del> {money(price)}</dd></div>}

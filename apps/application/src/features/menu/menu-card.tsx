@@ -73,7 +73,7 @@ export function MenuCard({ item, eager = false, vertical = false, graphic = fals
   });
   const footerPrice = (vertical || graphic) && quickAdd && !!image;
   return <Card className={`menu-card ${vertical ? "menu-card-tall" : "menu-card-wide"}${graphic ? " menu-card-graphic" : ""}`}
-    data-pizza-tone={graphic ? pizzaTone(ingredients) : undefined} data-pizza-id={graphic || vertical ? item.id : undefined}>
+    data-recipe={vertical ? item.category : undefined} data-pizza-tone={graphic ? pizzaTone(ingredients) : undefined} data-pizza-id={graphic || vertical ? item.id : undefined}>
     <Link ref={anchor} className={`menu-card-link${graphic ? " pizza-art" : ""}`} href={href}
       aria-label={vertical && footerPrice ? `${name} · ${price}` : undefined}
       onNavigate={(event) => {
@@ -81,7 +81,7 @@ export function MenuCard({ item, eager = false, vertical = false, graphic = fals
         else flushSync(() => setOpening(true));
       }} transitionTypes={["slide"]}>
       <PendingNavigation />
-      {graphic && artwork && <PizzaAtmosphere image={artwork} eager={eager} />}
+      {(graphic || (vertical && item.category)) && artwork && <PizzaAtmosphere image={artwork} eager={eager} />}
       <CardPart ref={revealPhoto ? photoAnchor : undefined} name={prefix && prefix + "-photo"} className="menu-card-photo">
         {artwork && <ProductImage data-product-photo loading={eager ? "eager" : "lazy"} data-overhead={graphic && !item.angledPhoto || undefined}
           data-photo-in-view={revealPhoto ? photoInView : undefined} src={artwork} width={280} height={280}

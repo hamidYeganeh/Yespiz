@@ -195,10 +195,12 @@
 .home-feature-link {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
-  height: clamp(14rem, 63vw, 19rem);
+  height: clamp(18rem, 86vw, 24rem);
   padding: .96rem .45rem .4rem .93rem;
   border-radius: 1.42rem;
 }
+
+@media (max-width: 350px) { .home-feature-link { min-height: 19rem; } }
 
 .home-feature-link:focus-visible { outline-offset: -3px; outline-color: var(--pizza-art-ink); }
 
@@ -211,7 +213,7 @@
 .home-feature-copy h3 {
   max-width: min(74%, 12ch);
   margin-block-end: .35rem;
-  font-size: clamp(1.75rem, 8.2vw, 2.8rem);
+  font-size: clamp(1.95rem, 9.2vw, 3.3rem);
   font-weight: 850;
   letter-spacing: -.064em;
   line-height: 1.02;
@@ -238,7 +240,7 @@
 
 .home-feature-link .pizza-ingredient-collage {
   z-index: 0;
-  width: min(41%, 11rem);
+  width: min(45%, 13rem);
 }
 
 .home-feature-save {
@@ -481,14 +483,14 @@
 
 .home-deals > .menu-card-graphic > .menu-card-link.pizza-art {
   grid-area: 1 / 1;
-  min-height: clamp(10.75rem, 47vw, 13rem);
+  min-height: clamp(13.9rem, 63vw, 16.75rem);
   border-radius: var(--card-radius);
 }
 
 .home-deals > .menu-card-graphic .menu-card-photo {
   right: .45rem;
   bottom: .38rem;
-  width: min(52%, 12.75rem);
+  width: min(57%, 15rem);
   filter: drop-shadow(0 .3rem .24rem rgb(82 31 4 / 16%)) drop-shadow(.3rem .85rem .75rem rgb(63 24 4 / 26%));
 }
 
@@ -500,7 +502,7 @@
 }
 
 .home-deals > .menu-card-graphic .pizza-ingredient-collage {
-  bottom: .75rem;
+  bottom: 1.2rem;
   height: 40%;
   mask-image: linear-gradient(to top, transparent, black 2.5rem);
 }

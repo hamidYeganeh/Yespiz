@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useSyncExternalStore } from "react";
-import { useLiveCatalog } from "@/features/menu/live-catalog";
+import { catalogImage, useLiveCatalogState } from "@/features/menu/live-catalog";
 import { drinks, menu } from "./base-menu";
 
 const key = "yespiz.demo.menu-prices.v1";
@@ -38,20 +38,39 @@ export function savePrice(id: string, cents: number | null) {
 }
 
 export function useCatalog(demo=false) {
-  const live=useLiveCatalog();
+  const { items: live, browsingOnly } = useLiveCatalogState();
   const raw = useSyncExternalStore(subscribe, snapshot, () => "");
   return useMemo(() => {
     const prices = readPrices(raw);
     if(demo&&process.env.NODE_ENV==="development")return {prices,menu:menu.map(item=>({...item,price:prices[item.id]?prices[item.id]/100:item.price})),drinks:drinks.map(item=>({...item,price:prices[item.id]??item.price}))};
-    const byId=new Map(live?.filter(i=>i.available).map(i=>[i.id,i]));
+    const byId=new Map(live?.filter(i => i.available || browsingOnly).map(i=>[i.id,i]));
     for(const [id,item] of byId)prices[id]=item.price;
     return {
       prices,
       menu: menu.filter(item=>byId.has(item.id)).map(item=>{
         const product=byId.get(item.id)!;
-        return {...item,price:product.price/100,originalPrice:undefined,promo:!!product.promo,rating:product.rating,ratings:product.ratingCount,starCounts:[0,0,0,0,0]};
+        return {
+          ...item,
+          image: catalogImage(product) ?? item.image,
+          vegetarian: product.vegetarian ?? item.vegetarian,
+          spicy: product.spicy ?? item.spicy,
+          price: product.price / 100, originalPrice: undefined, promo: !!product.promo,
+          rating: product.rating, ratings: product.ratingCount,
+          starCounts: product.starCounts ?? [0, 0, 0, 0, 0],
+        };
       }),
-      drinks: drinks.filter(item=>byId.has(item.id)).map(item => prices[item.id] ? { ...item, price: prices[item.id] } : item),
+      drinks: drinks.filter(item => byId.has(item.id)).map(item => {
+        const product = byId.get(item.id)!;
+        return {
+          ...item,
+          name: product.name ?? item.name,
+          en: product.en ?? product.name ?? item.en,
+          de: product.de ?? item.de,
+          price: product.price,
+          image: catalogImage(product) ?? item.image,
+          size: product.size ?? item.size,
+        };
+      }),
     };
-  }, [raw,live,demo]);
+  }, [raw, live, demo, browsingOnly]);
 }

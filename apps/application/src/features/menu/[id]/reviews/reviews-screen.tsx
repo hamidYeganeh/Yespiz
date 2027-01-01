@@ -41,18 +41,19 @@ export function ReviewsContent({ dish:product }: { dish: MenuItem }) {
   const t = useTranslations("Application.menu");
   const id = product.id;
   const {cityId}=useLiveCatalogState();
-  const [loaded,setDish]=useState<Reviews & {city:string}>();
-  const dish=loaded?.city===cityId?loaded:undefined;
+  const [loaded,setDish]=useState<Reviews & {city:string;productId:string}>();
+  const dish=loaded?.city===cityId && loaded.productId===id ? loaded : undefined;
   const [error,setError]=useState(false);
   const [attempt,retry]=useState(0);
   useEffect(()=>{
     let active=true;
     if(!cityId)return;
-    api<Reviews>("menu/items/"+encodeURIComponent(id)+"/reviews?cityId="+cityId).then(data=>{if(active){setDish({...data,city:cityId});setError(false)}}).catch(()=>{if(active)setError(true)});
+    api<Reviews>("menu/items/"+encodeURIComponent(id)+"/reviews?cityId="+cityId).then(data=>{if(active){setDish({...data,city:cityId,productId:id});setError(false)}}).catch(()=>{if(active)setError(true)});
     return ()=>{active=false};
   },[id,attempt,cityId]);
   if(error)return <UiButton data-yp-control="" type="button" onPress={()=>retry(i=>i+1)}>↻ {t("reviews")}</UiButton>;
   if(!dish)return <p role="status">…</p>;
+  if(!dish.ratings)return <p className="pantry-label" role="status">{t("noReviews")}</p>;
   return (
     <div className="reviews-content">
       <section className="rating-overview" aria-label={t("reviewTitle")}>

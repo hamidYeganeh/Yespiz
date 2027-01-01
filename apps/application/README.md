@@ -1,6 +1,6 @@
 # yespiz_application
 
-Standalone mock-data copy of the Yespiz customer app. It runs without a Yespiz server, database, environment file, or credentials.
+The customer app reads prices, recipes, reviews and availability from the Yespiz API. Set NEXT_PUBLIC_YESPIZ_API_URL to the absolute HTTPS API ending in /api/v1 when building for Capacitor. Web deployments default to /api/v1. A catalog-only city permits local basket previews but cannot accept orders.
 
 ## Run locally
 
@@ -14,9 +14,9 @@ The installed app and the public website have separate entry points. Both can ru
 | Target | Local preview | Static export |
 | --- | --- | --- |
 | App with intro, bottom navigation and sheets | `npm run dev` on http://localhost:7031 | `npm run build` → `out/` for Capacitor |
-| Public website with homepage, bottom navigation and sheets | `npm run dev:web` on http://localhost:7032 | `npm run build:web` → `out-web/` |
+| Public website with intro, bottom navigation and sheets | `npm run dev:web` on http://localhost:7032 | `npm run build:web` → `out-web/` |
 
-Both targets use the same shell and mobile layout. The website skips the app launch animation and retains the payment return link. Browser storage is separate on each port.
+Both targets use the same shell and mobile layout. Both show the same launch animation. The website retains the payment return link. Browser storage is separate on each port.
 
 The menu, offers, reviews, account, addresses, and sample orders come from bundled fixtures. Basket, checkout, order status, favorites, and customer settings use local browser storage. Email code screens use 12345. Payments and delivery tracking are simulated, and support messages stay in the demo.
 

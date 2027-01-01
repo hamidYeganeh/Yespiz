@@ -6,7 +6,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { watchBasket } from "./basket-sync";
 import { useEffect, useContext, useMemo, useSyncExternalStore } from "react";
 import { menu as allPizzas } from "@/shared/base-menu";
-import {useLiveCatalog} from "../menu/live-catalog";
+import {useLiveCatalogState} from "../menu/live-catalog";
 import { useCatalog } from "@/shared/use-catalog";
 import { useRecipes } from "@/shared/use-recipes";
 
@@ -23,13 +23,13 @@ function basketSnapshot() {
 export function useBasketContents() {
   useEffect(watchBasket, []);
   const { menu } = useCatalog();
-  const live=useLiveCatalog();
+  const { items: live, browsingOnly } = useLiveCatalogState();
   const { recipes } = useRecipes();
   const snapshot = useSyncExternalStore(subscribeBasket, basketSnapshot, () => "");
   return useMemo(() => {
     const [basket, stored] = JSON.parse(snapshot || "[{},[]]") as [Basket, ConfiguredLine[]];
     const configured = stored.map(line => {
-      const product = live?.find(item=>item.id===line.id&&item.available);
+      const product = live?.find(item=>item.id === line.id && (item.available || browsingOnly));
       const price = product && priceConfiguredLine(line,product.price,recipes[line.id]??[]);
       return {...line,...(price||{unitPrice:0,extraCents:0})};
     });
@@ -44,7 +44,7 @@ export function useBasketContents() {
     const count = lines.reduce((sum, line) => sum + line.quantity, 0);
     const subtotal = lines.reduce((sum, line) => sum + line.quantity * line.price, 0);
     return { lines, count, subtotal, basket, configured, ready: Boolean(snapshot) };
-  }, [snapshot, menu, recipes,live]);
+  }, [snapshot, menu, recipes,live,browsingOnly]);
 }
 
 export function BasketDock({ companion = false }: { companion?: boolean }) {

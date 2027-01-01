@@ -25,6 +25,7 @@ export type LiveItem = {
   size?: string;
   rating: number;
   ratingCount: number;
+  starCounts?: number[];
   sizes: { id: string; price: number }[];
   addOns: { id: string; name?: string; price: number }[];
   removable: string[];
@@ -214,7 +215,10 @@ export function useLiveCatalogState() {
     () => current,
     () => initial,
   );
-  return { ...data, retry: refresh };
+  // A preview catalog still has prices and recipes. Never change the server's
+  // availability flags: checkout must independently enforce them.
+  const browsingOnly = data.cities.some(city => city.cityId === data.cityId && city.catalogOnly);
+  return { ...data, browsingOnly, retry: refresh };
 }
 export function useLiveCatalog() {
   return useLiveCatalogState().items;
