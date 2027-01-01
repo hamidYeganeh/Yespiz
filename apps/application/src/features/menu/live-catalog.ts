@@ -14,6 +14,8 @@ export type LiveItem = {
   name?: string;
   price: number;
   available: boolean;
+  listed?: boolean;
+  originalPrice?: number;
   image?: string;
   ingredients: string[];
   allergens: string[];
@@ -218,7 +220,8 @@ export function useLiveCatalogState() {
   // A preview catalog still has prices and recipes. Never change the server's
   // availability flags: checkout must independently enforce them.
   const browsingOnly = data.cities.some(city => city.cityId === data.cityId && city.catalogOnly);
-  return { ...data, browsingOnly, retry: refresh };
+  const awaitingApproval = !!data.items?.length && data.items.every(i => i.listed && !i.available);
+  return { ...data, browsingOnly, awaitingApproval, retry: refresh };
 }
 export function useLiveCatalog() {
   return useLiveCatalogState().items;

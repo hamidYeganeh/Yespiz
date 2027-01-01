@@ -108,7 +108,7 @@ export function MenuBrowser({
   const german = locale.startsWith("de");
   const { menu, drinks } = useCatalog();
   const soldOut = german ? "Derzeit nicht verfügbar" : "Currently unavailable";
-  const { items: live, failed, retry, cities, cityId, addressCity, browsingOnly } = useLiveCatalogState();
+  const { items: live, failed, retry, cities, cityId, addressCity, browsingOnly, awaitingApproval } = useLiveCatalogState();
   const { lines, subtotal } = useBasketContents();
   const [previousBasket, setPreviousBasket] = useState<{ city: string; items: string; cents: number }>();
   const basketKey = JSON.stringify(lines.map(line => [line.key, line.quantity]));
@@ -503,6 +503,11 @@ export function MenuBrowser({
               )}
               {live?.length === 0 && (!cities.length || cityId) && (
                 <p role="status">{german ? "Noch keine Produkte verfügbar." : "No items available yet."}</p>
+              )}
+              {awaitingApproval && !!count && (
+                <p className="sample-note" role="status">
+                  {german ? "Bestellungen sind derzeit pausiert" : "Ordering currently unavailable"}
+                </p>
               )}
               {browsingOnly && !!count && (
                 <p className="sample-note" role="status">

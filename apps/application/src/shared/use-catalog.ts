@@ -43,7 +43,7 @@ export function useCatalog(demo=false) {
   return useMemo(() => {
     const prices = readPrices(raw);
     if(demo&&process.env.NODE_ENV==="development")return {prices,menu:menu.map(item=>({...item,price:prices[item.id]?prices[item.id]/100:item.price})),drinks:drinks.map(item=>({...item,price:prices[item.id]??item.price}))};
-    const byId=new Map(live?.filter(i => i.available || browsingOnly).map(i=>[i.id,i]));
+    const byId=new Map(live?.filter(i => i.available || i.listed || browsingOnly).map(i=>[i.id,i]));
     for(const [id,item] of byId)prices[id]=item.price;
     return {
       prices,
@@ -54,7 +54,7 @@ export function useCatalog(demo=false) {
           image: catalogImage(product) ?? item.image,
           vegetarian: product.vegetarian ?? item.vegetarian,
           spicy: product.spicy ?? item.spicy,
-          price: product.price / 100, originalPrice: undefined, promo: !!product.promo,
+          price: product.price / 100, originalPrice: product.promo && product.originalPrice && product.originalPrice > product.price ? product.originalPrice / 100 : undefined, promo: !!product.promo,
           rating: product.rating, ratings: product.ratingCount,
           starCounts: product.starCounts ?? [0, 0, 0, 0, 0],
         };

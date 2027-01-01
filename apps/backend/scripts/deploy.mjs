@@ -6,9 +6,11 @@ if (process.env.VERCEL_ENV === 'production' || checkOnly) {
     await import('../src/neon.ts');
     process.env.MIGRATION_DATABASE_URL = process.env.DATABASE_URL;
   }
-  // Only an explicit read-only deployment may start before onboarding providers.
-  // release:check always validates the full ordering configuration.
+  // An explicit 0 enables accounts and the public menu. Keep release:check
+  // and existing order-taking installations strict.
   const catalogOnly = !checkOnly && process.env.YESPIZ_CATALOG_ONLY === '1';
+  const { missingOrderingConfig } = await import('../src/ordering-config.ts');
+  const full = checkOnly || ride || process.env.YESPIZ_CATALOG_ONLY !== '0';
   process.env.MIGRATION_DATABASE_URL ||= process.env.DATABASE_URL_UNPOOLED;
   const required = [
     'DATABASE_URL',
@@ -17,21 +19,10 @@ if (process.env.VERCEL_ENV === 'production' || checkOnly) {
   ];
   if (!catalogOnly) required.push(
     'OTP_SECRET',
-    'CRON_SECRET',
     'RESEND_API_KEY',
     'RESEND_FROM',
-    'STRIPE_SECRET_KEY',
-    'STRIPE_WEBHOOK_SECRET',
-    'TWILIO_ACCOUNT_SID',
-    'TWILIO_API_KEY_SID',
-    'TWILIO_API_KEY_SECRET',
-    'GOOGLE_CLIENT_ID',
-    'APPLE_SERVICE_ID',
-    'YESRIDE_DELIVERY_CENTS',
-    'YESRIDE_FCM_PROJECT',
-    'YESRIDE_FCM_EMAIL',
-    'YESRIDE_FCM_KEY',
   );
+  if (!catalogOnly && full) required.push('GOOGLE_CLIENT_ID', 'APPLE_SERVICE_ID');
   const missing = required.filter((key) => !process.env[key]?.trim());
   if (process.env.AUTO_INVITE_FIRST_ADMIN === 'true') {
     const origin = process.env.ADMIN_ORIGIN;
@@ -45,12 +36,11 @@ if (process.env.VERCEL_ENV === 'production' || checkOnly) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(process.env.FIRST_ADMIN_EMAIL || ''))
       missing.push('FIRST_ADMIN_EMAIL');
   }
-  if (!catalogOnly && !process.env.TWILIO_MESSAGING_SERVICE_SID && !process.env.TWILIO_FROM)
-    missing.push('TWILIO_MESSAGING_SERVICE_SID or TWILIO_FROM');
+  if (!catalogOnly && full) missing.push(...missingOrderingConfig());
   if (missing.length)
     throw Error('Missing production variables: ' + missing.join(', '));
   if (!catalogOnly && (
-    process.env.CRON_SECRET.trim().length < 16 ||
+    (process.env.CRON_SECRET && process.env.CRON_SECRET.trim().length < 16) ||
     process.env.OTP_SECRET.trim().length < 32 ||
     process.env.CRON_SECRET === process.env.OTP_SECRET
   ))
@@ -62,7 +52,7 @@ if (process.env.VERCEL_ENV === 'production' || checkOnly) {
         'WEB_ORIGINS requires HTTPS origins without a trailing slash',
       );
   }
-  if (!catalogOnly && !/^[1-9]\d{0,6}$/.test(process.env.YESRIDE_DELIVERY_CENTS))
+  if (!catalogOnly && process.env.YESRIDE_DELIVERY_CENTS && !/^[1-9]\d{0,6}$/.test(process.env.YESRIDE_DELIVERY_CENTS))
     throw Error('Delivery fee must be specified in positive euro cents');
   if (checkOnly) console.log('Production variable checks passed');
   else {
@@ -89,7 +79,7 @@ if (process.env.VERCEL_ENV === 'production' || checkOnly) {
         throw Error(
           'Missing runtime database grants. Check the application role.',
         );
-      const { storeDrafts } = await import('./store-drafts.ts');
+      const { storeDrafts, publishAppMenu } = await import('./store-drafts.ts');
       const { readFileSync } = await import('node:fs');
       const drafts = JSON.parse(
         readFileSync(new URL('./menu-drafts.json', import.meta.url), 'utf8'),
@@ -97,6 +87,15 @@ if (process.env.VERCEL_ENV === 'production' || checkOnly) {
       await client.query('BEGIN');
       try {
         console.log('Unpublished products:', await storeDrafts(client, drafts));
+        if (!catalogOnly && !full) {
+          const missing = missingOrderingConfig();
+          if (missing.length && (await client.query(`
+            SELECT FROM (SELECT DISTINCT ON (city_id) items FROM catalog_releases
+              ORDER BY city_id,revision DESC) live WHERE jsonb_array_length(items)>0 LIMIT 1`)).rowCount)
+            throw Error('Live ordering needs ' + missing.join(', '));
+          const revision = await publishAppMenu(client, 'cb30d861-0137-479d-9219-78c31f2d3db5', drafts);
+          console.log('Vienna app menu revision', revision);
+        }
         const release = process.env.YESPIZ_VIENNA_RELEASE_SHA;
         if (catalogOnly && release && /^[a-f0-9]{40}$/.test(release) &&
             release === process.env.VERCEL_GIT_COMMIT_SHA) {

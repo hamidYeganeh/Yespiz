@@ -19,6 +19,8 @@ import { catalogCity, ensureDraft, seedDraft, bump } from './catalog-city.js';
 import { actor, bearer, command } from '../../access.js';
 import { validate } from '../identity/customer-auth.js';
 
+import { missingOrderingConfig } from '../../ordering-config.js';
+
 const admin = 'admin/resources/menu';
 const rule = z.strictObject({
   key: z.string().min(1),
@@ -43,6 +45,8 @@ type Draft = {
     name: string;
     category: string;
     price: number;
+    promo?: boolean;
+    originalPrice?: number;
     ingredients?: string[];
     image: string;
     key?: string;
@@ -118,7 +122,7 @@ function view(d: Draft) {
     removable: d.rules.filter((r) => r.remove).map((r) => r.key),
   };
 }
-type Item = ReturnType<typeof view>;
+type Item = ReturnType<typeof view> & { listed?: boolean; originalPrice?: number };
 async function drafts(sql: Sql, city: string) {
   return (
     await sql.query(
@@ -153,25 +157,36 @@ export async function publishedRelease(sql: Sql, city: string) {
     revision: Number(row?.revision ?? 0),
   };
 }
-async function displayMenu(sql: Sql, city: string) {
-  const release = await published(sql, city);
-  if (process.env.YESPIZ_CATALOG_ONLY !== '1') return release;
-  // Reviewing a release does not enable checkout on a browse-only deployment.
+// Only publishedRelease feeds stock and order calculations. A listing can
+// be saved and customized before the kitchen approves it for sale.
+export async function listedMenu(sql: Sql, city: string) {
+  const release = await publishedRelease(sql, city);
+  const preview = process.env.YESPIZ_CATALOG_ONLY === '1';
   if (release.revision)
-    return { ...release, items: release.items.map(item => ({ ...item, available: false })) };
-  const { rows } = await sql.query('SELECT products FROM catalog_display WHERE city_id=$1', [city]);
-  const list = (rows[0]?.products ?? []) as Pick<Draft, 'id' | 'source' | 'rules'>[];
+    return preview ? { ...release, items: release.items.map(item => ({ ...item, available: false })) } : release;
+  const { rows: [listing] } = await sql.query(
+    'SELECT products,published_revision FROM catalog_display WHERE city_id=$1 AND (published_revision IS NOT NULL OR $2)',
+    [city, preview],
+  );
+  if (!listing) return release;
+  const list = listing.products as Pick<Draft, 'id' | 'source' | 'rules'>[];
   const products = list.map(d => ({
-    ...d, enabled: false, promo: false, packaging: null, approved_price: null,
+    ...d, enabled: false, promo: !preview && !!d.source.promo, packaging: null, approved_price: null,
     allergens: null, cross_contact: 'Allergen information pending / Allergenangaben ausstehend',
   }));
-  return {
-    revision: 0, recipes: recipes(products),
-    items: products.map(d => ({ ...view(d), alcoholFree: d.source.alcoholFree })),
-  };
+  const items: Item[] = products.map(d => ({
+    ...view(d), alcoholFree: d.source.alcoholFree,
+    listed: !preview, originalPrice: d.promo ? d.source.originalPrice : undefined,
+  }));
+  return { revision: Number(listing.published_revision ?? 0), recipes: recipes(products), items };
+}
+async function displayMenu(sql: Sql, city: string) {
+  return withRatings(sql, city, await listedMenu(sql, city));
 }
 export async function published(sql: Sql, city: string) {
-  const release = await publishedRelease(sql, city);
+  return withRatings(sql, city, await publishedRelease(sql, city));
+}
+async function withRatings(sql: Sql, city: string, release: Awaited<ReturnType<typeof publishedRelease>>) {
   const { items } = release;
   if (!items.length) return release;
   const totals = await sql.query(
@@ -208,7 +223,7 @@ export class Catalog {
       const city = await catalogCity(sql, req);
       const catalog = await displayMenu(sql, city.id);
       const tickets = catalog.items
-        .filter((i) => i.promo && i.available && i.key)
+        .filter((i) => i.promo && (i.available || i.listed) && i.key)
         .map((product) => ({
           id: product.id,
           title: product.name,
@@ -252,8 +267,8 @@ export class Catalog {
         if (save) {
           if (
             !(
-              await publishedRelease(sql, (await catalogCity(sql, req)).id)
-            ).items.some((item) => item.id === id && item.available && item.key)
+              await listedMenu(sql, (await catalogCity(sql, req)).id)
+            ).items.some((item) => item.id === id && (item.available || item.listed) && item.key)
           )
             throw new NotFoundException();
           await sql.query(
@@ -361,20 +376,13 @@ export class Catalog {
   getRecipes(@Req() req: Request) {
     return this.db.transaction(async (sql) => {
       const city = await catalogCity(sql, req);
-      const {
-        rows: [release],
-      } = await sql.query(
-        'SELECT revision,recipes FROM catalog_releases WHERE city_id=$1 ORDER BY revision DESC LIMIT 1',
-        [city.id],
-      );
+      const release = await listedMenu(sql, city.id);
       if (
         req.query.revision !== undefined &&
-        String(Number(release?.revision ?? 0)) !== req.query.revision
+        String(release.revision) !== req.query.revision
       )
         throw new ConflictException();
-      if (!release && process.env.YESPIZ_CATALOG_ONLY === '1')
-        return (await displayMenu(sql, city.id)).recipes;
-      return release?.recipes ?? {};
+      return release.recipes;
     });
   }
   @Get(admin + '/items')
@@ -532,6 +540,9 @@ export class Catalog {
                 (allowedDrink(d, d.packaging) &&
                   packaging.safeParse(d.packaging).success)),
           );
+          if (enabled.length && process.env.VERCEL_ENV === 'production' &&
+              process.env.YESPIZ_CATALOG_ONLY !== '1' && missingOrderingConfig().length)
+            throw new ConflictException('ORDERING_CONFIGURATION_REQUIRED');
           if (!enabled.length && !(await published(sql, city.id)).revision)
             throw new ConflictException();
           const { rows } = await sql.query(

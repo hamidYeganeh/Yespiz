@@ -48,6 +48,9 @@ it('skips reviews for internal catalog reads and preserves basket results', asyn
     calculateBasket(basket, menu),
   );
   expect(calculateBasket(basket, internal).subtotal).toBe(1700);
+  const listing = { ...internal, items: internal.items.map(item => ({ ...item, listed: true, available: false })) };
+  expect(calculateBasket(basket, listing, 'save').subtotal).toBe(1700);
+  expect(calculateBasket(basket, listing).unavailable).toEqual(['p']);
 });
 
 it('does not aggregate reviews without a release', async () => {

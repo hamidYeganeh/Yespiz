@@ -29,7 +29,7 @@ export function useBasketContents() {
   return useMemo(() => {
     const [basket, stored] = JSON.parse(snapshot || "[{},[]]") as [Basket, ConfiguredLine[]];
     const configured = stored.map(line => {
-      const product = live?.find(item=>item.id === line.id && (item.available || browsingOnly));
+      const product = live?.find(item=>item.id === line.id && (item.available || item.listed || browsingOnly));
       const price = product && priceConfiguredLine(line,product.price,recipes[line.id]??[]);
       return {...line,...(price||{unitPrice:0,extraCents:0})};
     });

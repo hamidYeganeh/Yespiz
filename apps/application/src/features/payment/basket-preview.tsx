@@ -33,7 +33,7 @@ export function BasketPreview({ close, open, parked, swipe, view, onViewChange }
 }) {
   const t = useTranslations("Application.menu");
   const home = useTranslations("Application.home");
-  const { browsingOnly } = useLiveCatalogState();
+  const { browsingOnly, awaitingApproval } = useLiveCatalogState();
   const german = useLocale().startsWith("de");
   const checkout = useTranslations("Application.checkout");
   const format = useFormatter();
@@ -123,7 +123,7 @@ export function BasketPreview({ close, open, parked, swipe, view, onViewChange }
                 </div>}
                 {count > 0 && <footer className="catalog-basket-footer">
                   <div aria-live="polite"><span>{checkout("subtotal")} · {t("basketItems", {count})}</span><strong>{money(subtotal)}</strong></div>
-                  {browsingOnly ? (
+                  {browsingOnly || awaitingApproval ? (
                     <p className="paused-checkout" role="status">{german ? "Bestellungen sind derzeit pausiert" : "Ordering currently unavailable"}</p>
                   ) : <Link className="primary-action" href="/payment/?extras=1" onNavigate={() => {
                     if (location.pathname.startsWith("/payment")) close();

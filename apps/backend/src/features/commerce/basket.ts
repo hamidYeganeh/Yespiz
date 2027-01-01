@@ -39,6 +39,7 @@ type Rule = {
 export function calculateBasket(
   basket: z.infer<typeof basketInput>,
   catalog: Awaited<ReturnType<typeof publishedRelease>>,
+  intent: 'checkout' | 'save' = 'checkout',
 ) {
   const demand: Demand[] = [];
   const lines: {
@@ -62,7 +63,7 @@ export function calculateBasket(
     pizzas = 0;
   for (const line of [...simple, ...basket.configuredItems]) {
     const product = items.get(line.id);
-    if (!product?.available || (line.size && line.size !== product.size)) {
+    if (!product || (!product.available && !(intent === 'save' && product.listed)) || (line.size && line.size !== product.size)) {
       unavailable.add(line.id);
       continue;
     }

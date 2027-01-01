@@ -15,7 +15,7 @@ import { z } from 'zod';
 import { actor, bearer, command } from '../../access.js';
 import { book, input, saveAddress } from '../identity/addresses.controller.js';
 import { basketInput, calculateBasket } from './basket.js';
-import { publishedRelease } from './catalog.js';
+import { listedMenu } from './catalog.js';
 import { validate } from '../identity/customer-auth.js';
 import { Database, type Sql } from '../../database.js';
 import { deliveryZone } from '../markets/delivery-zone.js';
@@ -39,8 +39,8 @@ function combine(old: Basket, next: Basket) {
   return parsed.data;
 }
 async function store(sql: Sql, uid: string, city: string, basket: Basket) {
-  const catalog = await publishedRelease(sql, city);
-  const checked = calculateBasket(basket, catalog);
+  const catalog = await listedMenu(sql, city);
+  const checked = calculateBasket(basket, catalog, 'save');
   if (checked.unavailable.length)
     throw new ConflictException('BASKET_UNAVAILABLE');
   const contents = {

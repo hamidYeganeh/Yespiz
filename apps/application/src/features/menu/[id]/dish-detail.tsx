@@ -113,7 +113,7 @@ export function DishDetail({ item: initialItem, presentation }: { item: MenuItem
     if (!failure) confirmAddition(key, custom ? pizzaDropOrigin(trigger) : trigger.getBoundingClientRect());
   }
 
-  if (live && !live.available && !browsingOnly && !failed) return <DisplayDetail id={live.id} close={presentation?.close} />;
+  if (live && !live.available && !live.listed && !browsingOnly && !failed) return <DisplayDetail id={live.id} close={presentation?.close} />;
   if(!live || failed)return <section className="pantry"><Link href="/menu/">{back}</Link>
     {presentation&&<UiButton data-yp-control="" type="button" onClick={presentation.close}>{back}</UiButton>}
     {failed?<UiButton data-yp-control="" type="button" onClick={retry}>↻ Retry</UiButton>:items?<p role="status">Unavailable</p>:<LoadingSkeleton layout="rows"/>}
@@ -179,7 +179,7 @@ export function DishDetail({ item: initialItem, presentation }: { item: MenuItem
               if (!event.defaultPrevented) basket.openBasket();
             }} aria-label={t("viewBasket")}><ShoppingBag size={15} />{count} · {money(subtotal * 100)}<ChevronRight size={14} /></UiButton>}
         </div>}
-        {browsingOnly && <small className="sr-only" role="status">{german ? "Derzeit nicht bestellbar" : "Ordering currently unavailable"}</small>}
+        {(browsingOnly || live?.listed) && <small className="sr-only" role="status">{german ? "Derzeit nicht bestellbar" : "Ordering currently unavailable"}</small>}
         <div className="pantry-actions">
           <RollingCounter start={1} min={1} max={maxLineQuantity} value={quantity} onChange={setQuantity}
             label={t("quantity")} lessLabel={t("decrease")} moreLabel={t("increase")} />

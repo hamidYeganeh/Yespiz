@@ -204,6 +204,21 @@ it('imports UI menu once and publishes only separately reviewed items', async ()
       vi.stubEnv('YESPIZ_CATALOG_ONLY', '0');
     }
     expect((await publicMenu()).body.items).toEqual([]);
+    // Publish the frozen menu without enabling products for fulfilment.
+    await db.query('UPDATE catalog_display SET published_revision=41,published_at=now() WHERE city_id=$1', [first]);
+    const listed = (await publicMenu()).body;
+    expect(listed.revision).toBe(41);
+    expect(listed.items).toHaveLength(42);
+    expect(listed.items[0]).toMatchObject({
+      id: '2', price: 1700, promo: true, originalPrice: 1900,
+      ratingCount: 0, available: false, listed: true,
+    });
+    expect((await http.get('/api/v1/offers').expect(200)).body).toHaveLength(4);
+    expect((await http.get('/api/v1/menu/recipes?revision=41').expect(200)).body).toHaveProperty('2');
+    await http.get('/api/v1/menu/recipes?revision=0').expect(409);
+    await http.put('/api/v1/account/favorites/2').set('Authorization', user.auth).expect(200);
+    await http.delete('/api/v1/account/favorites/2').set('Authorization', user.auth).expect(200);
+    await db.query('UPDATE catalog_display SET published_revision=NULL,published_at=NULL WHERE city_id=$1', [first]);
     const publish = (expectedVersion: number) =>
       http
         .post(root + '/versions/publish')
