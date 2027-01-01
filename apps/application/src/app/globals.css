@@ -5,20 +5,7 @@
 @import "../shared/styles/theme.css";
 @import "../shared/styles/mobile-controls.css";
 
-/* Keep the catalog, navigation and overlays aligned on wide browser windows. */
-@media (min-width: 545px) {
-  html:root:not([data-native]) {
-    --app-width: 27.5rem;
-    background: var(--background);
-  }
-  html:not([data-native]) body {
-    max-width: var(--app-width);
-    min-height: 100dvh;
-    margin-inline: auto;
-    background: var(--surface);
-    box-shadow: 0 0 0 1px var(--separator), 0 0 52px #0001;
-  }
-}
+@import "../shared/styles/app-frame.css";
 
 .card-add-label, .web-filter-heading, .desktop-nav-label, .welcome-art, .welcome-heading, .auth-options .welcome-guest svg { display: none; }
 .main-tab-content .catalog-tools { display: contents; }

@@ -3,6 +3,7 @@
 @import "../../../application/src/shared/styles/theme.css";
 @import "../../../application/src/shared/styles/mobile-controls.css";
 @import "../../../application/src/shared/styles/glass-fields.css";
+@import "../../../application/src/shared/styles/app-frame.css";
 
 * {
   box-sizing: border-box;

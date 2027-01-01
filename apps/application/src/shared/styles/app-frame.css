@@ -1,0 +1,14 @@
+/* Keep the catalog, navigation and overlays aligned on wide browser windows. */
+@media (min-width: 545px) {
+  html:root:not([data-native]) {
+    --app-width: 27.5rem;
+    background: var(--background);
+  }
+  html:not([data-native]) body {
+    max-width: var(--app-width);
+    min-height: 100dvh;
+    margin-inline: auto;
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--separator), 0 0 52px #0001;
+  }
+}
