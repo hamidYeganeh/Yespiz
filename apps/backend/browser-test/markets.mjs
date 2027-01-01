@@ -109,7 +109,7 @@ export async function verifyBrowsing(url, db, code, items) {
     await basket.locator('.catalog-basket-close').click();
     await basket.waitFor({state:'hidden'});
     await review(customer, 'public-detail');
-    await detail.getByRole('button', { name: /Back|Zurück/ }).click();
+    await detail.getByRole('button', { name: /back|zurück/i }).click();
     await detail.waitFor({ state: 'hidden' });
     await customer.goto(url + '/menu/side-cola/');
     await customer.getByText(/Ordering currently unavailable|Derzeit nicht bestellbar/).waitFor();
