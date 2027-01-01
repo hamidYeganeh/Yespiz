@@ -123,27 +123,3 @@ body [data-sileo-title][data-state="success"] {
 .yp-choice [data-choice] {width:100%;min-height:44px;justify-content:space-between;}
 .catalog-results .yp-choice {display:flex;flex-flow:row nowrap;align-items:center;gap:12px;padding:12px;width:100%}
 .catalog-results .yp-choice [data-choice]{flex:1;min-width:0;}
-
-/* The basket slides in as a contrasting surface over the catalog. */
-:root, :root.light {
-  --basket-scheme: dark;
-  --basket-bg: #000;
-  --basket-ink: #fff;
-  --basket-card: #1c1c1c;
-  --basket-muted: #b6b6b6;
-  --basket-divider: #383838;
-  --basket-danger: #ff8291;
-  --basket-close: #fff;
-  --basket-focus: var(--accent);
-}
-:root.dark, :root[data-theme="dark"] {
-  --basket-scheme: light;
-  --basket-bg: #fff;
-  --basket-ink: #24231f;
-  --basket-card: #f4f3ef;
-  --basket-muted: #66655e;
-  --basket-divider: #e5e3dd;
-  --basket-danger: #a12939;
-  --basket-close: #000;
-  --basket-focus: #506700;
-}
