@@ -162,13 +162,17 @@ export async function publishedRelease(sql: Sql, city: string) {
 export async function listedMenu(sql: Sql, city: string) {
   const release = await publishedRelease(sql, city);
   const preview = process.env.YESPIZ_CATALOG_ONLY === '1';
-  if (release.revision)
+  if (release.revision || release.items.length)
     return preview ? { ...release, items: release.items.map(item => ({ ...item, available: false })) } : release;
+  return appListing(sql, city);
+}
+async function appListing(sql: Sql, city: string) {
+  const preview = process.env.YESPIZ_CATALOG_ONLY === '1';
   const { rows: [listing] } = await sql.query(
     'SELECT products,published_revision FROM catalog_display WHERE city_id=$1 AND (published_revision IS NOT NULL OR $2)',
     [city, preview],
   );
-  if (!listing) return release;
+  if (!listing) return { revision: 0, recipes: {}, items: [] as Item[] };
   const list = listing.products as Pick<Draft, 'id' | 'source' | 'rules'>[];
   const products = list.map(d => ({
     ...d, enabled: false, promo: !preview && !!d.source.promo, packaging: null, approved_price: null,
@@ -376,7 +380,11 @@ export class Catalog {
   getRecipes(@Req() req: Request) {
     return this.db.transaction(async (sql) => {
       const city = await catalogCity(sql, req);
-      const release = await listedMenu(sql, city.id);
+      const { rows: [publishedRecipes] } = await sql.query(
+        'SELECT revision,recipes FROM catalog_releases WHERE city_id=$1 ORDER BY revision DESC LIMIT 1',
+        [city.id],
+      );
+      const release = publishedRecipes ?? await appListing(sql, city.id);
       if (
         req.query.revision !== undefined &&
         String(release.revision) !== req.query.revision
