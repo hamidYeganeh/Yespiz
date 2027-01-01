@@ -33,7 +33,7 @@ export function GuestSession({ children }: { children: ReactNode }) {
   const guest = account === null ? null : !account;
   const path = usePathname().replace(/\/$/, "");
   const router = useRouter();
-  const privatePage = /^\/(notifications|orders\/(1|demo|review)|payment\/stripe)(?:\/|$)/.test(path) ||
+  const privatePage = /^\/(notifications|orders\/(details|demo|review)|payment\/stripe)(?:\/|$)/.test(path) ||
     (path.startsWith("/profile/") && !/^\/profile\/(favorites|offers|help)(?:\/|$)/.test(path));
 
   useEffect(() => {

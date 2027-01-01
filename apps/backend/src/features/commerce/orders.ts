@@ -24,9 +24,9 @@ import { validateReservation } from './quotes.js';
 import { distribute } from '../fulfillment/kitchen-offers.js';
 import { processRefund } from '../payments/refunds.js';
 
-const query = `SELECT o.*,q.snapshot,m.id AS match_id,m.payload,
+const query = () => `SELECT o.*,q.snapshot,m.id AS match_id,m.payload,
  CASE WHEN o.state='pending' AND m.expires_at<=clock_timestamp() THEN 'cancelled' ELSE o.state END AS effective
- FROM orders o JOIN checkout_quotes q ON q.id=o.quote_id JOIN checkout_matches m ON m.id=q.match_id WHERE o.user_id=$1`;
+ FROM orders o JOIN checkout_quotes q ON q.id=o.quote_id JOIN checkout_matches m ON m.id=q.match_id WHERE o.user_id=$1${process.env.NODE_ENV === 'test' && process.env.VERCEL_ENV !== 'production' ? '' : ' AND NOT o.simulated'}`;
 type Row = Record<string, unknown>;
 function view(row: Row) {
   const {
@@ -133,7 +133,7 @@ export async function one(
   const {
     rows: [row],
   } = await sql.query(
-    query + ' AND o.reference=$2' + (lock ? ' FOR UPDATE OF o,m' : ''),
+    query() + ' AND o.reference=$2' + (lock ? ' FOR UPDATE OF o,m' : ''),
     [uid, reference],
   );
   if (!row) throw new NotFoundException();
@@ -210,7 +210,7 @@ export class Orders {
     );
     return this.db.transaction(async (sql) => {
       const uid = await actor(sql, bearer(req), false);
-      const { rows } = await sql.query(query + ' ORDER BY o.created_at DESC', [
+      const { rows } = await sql.query(query() + ' ORDER BY o.created_at DESC', [
         uid,
       ]);
       return rows.map(view).filter((o) => !status || o.status === status);
@@ -531,7 +531,7 @@ export class Orders {
   simulate(@Req() req: Request) {
     if (
       process.env.STRIPE_SECRET_KEY ||
-      !['development', 'test'].includes(process.env.NODE_ENV ?? '')
+      process.env.NODE_ENV !== 'test' || process.env.VERCEL_ENV === 'production'
     )
       throw new NotFoundException();
     const { decline } = validate(

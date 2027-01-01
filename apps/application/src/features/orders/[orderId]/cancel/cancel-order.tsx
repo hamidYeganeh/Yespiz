@@ -3,13 +3,12 @@
 import { Input as UiInput } from "@heroui/react";
 import { BottomSheet } from "@/components/ui/xevrion-stacked-drawer";
 import {api} from "../../../auth/actions";
-import { shoppingStorage } from "@/lib/app-entry";
 import { Button, TextArea } from "@heroui/react";
 import { Check, Clock3, Copy, MapPin, MessageSquareText, PhoneOff, Pizza, ShoppingBag, Undo2 } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { orderNumber } from "../../order-href";
-import { orderStatus, useOrder } from "../../use-order";
+import { useOrder } from "../../use-order";
 import "../../../../app/orders/[orderId]/cancel/cancel.css";
 
 const reasons = [
@@ -48,20 +47,9 @@ export function CancelOrderSheet({ orderId, onClose, onCancelled }: {
 
   async function confirm() {
     if (!eligible || !valid || submitted.current) return;
-    const key = "yespiz-cancelled-" + orderId;
     try {
-      const storage = shoppingStorage();
-      if (orderStatus(order, Date.now()) !== "active") {
-        setError(t("cancellation.unavailable"));
-        return;
-      }
-      if(order.paymentStatus){
-        submitted.current=true;
-        await api("orders/"+encodeURIComponent(orderId)+"/cancel",{reason,note:reason==="other"?note.trim():undefined},"POST",crypto.randomUUID());
-      }else{
-      storage.setItem(key + "-reason", JSON.stringify({ reason, note: reason === "other" ? note.trim() : "" }));
-      storage.setItem(key + "-at", String(Date.now()));
-      storage.setItem(key, "yes");}
+      submitted.current=true;
+      await api("orders/"+encodeURIComponent(orderId)+"/cancel",{reason,note:reason==="other"?note.trim():undefined},"POST",crypto.randomUUID());
     } catch {
       submitted.current=false;
       setError(t("cancellation.failed"));

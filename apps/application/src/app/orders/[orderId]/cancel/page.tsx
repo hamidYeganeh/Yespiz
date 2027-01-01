@@ -9,4 +9,4 @@ export default async function Page({ params }: { params: Promise<{ orderId: stri
   return <Suspense fallback={<LoadingSkeleton page layout="orders" />}><CancelLink orderId={orderId} /></Suspense>;
 }
 
-export async function generateStaticParams() { return [{orderId:"1"}, {orderId:"demo"}]; }
+export async function generateStaticParams() { return [{orderId:"details"}, {orderId:"demo"}]; }

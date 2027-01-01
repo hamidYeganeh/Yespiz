@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { SlidingNumber } from "@animate-ui/react/primitives/texts/sliding-number";
 import { Button, Input } from "@heroui/react";
 import { BackIcon } from "@/shared/icons/back-icon";
-import { ArrowRight, BadgePercent, Check, ChevronRight, MapPin, Pencil, Plus, ShieldCheck, X } from "lucide-react";
+import { ArrowRight, BadgePercent, Check, ChevronRight, MapPin, Pencil, Plus, ShieldCheck } from "lucide-react";
 import Image from "next/image";
 import { ProductImage } from "../menu/product-image";
 import Link from "next/link";
@@ -17,7 +17,7 @@ import { BasketLine } from "./basket-line";
 import { lineOptions } from "./line-options";
 import { useBasketContents } from "./basket-bar";
 import { offerCode, offerAmount, checkoutOfferDraft } from "./discount";
-import { orderHref, orderNumber } from "../orders/order-href";
+import { orderHref } from "../orders/order-href";
 import { ButtonLink } from "../shared-ui/button-link";
 import { EmptyArt } from "../shared-ui/empty-art";
 import { useRouter } from "next/navigation";
@@ -48,19 +48,6 @@ import "../../app/payment/checkout.css";
 
 type CheckoutQuote = {quoteId:string; promisedAt:string; expiresAt:string; total:number; discount:number; referralDiscount?:number; currency:string; sellerName:string; allergens:string[]; destination:string};
 type Panel = "basket" | "addresses" | "method" | "offer" | "sides" | "review";
-type Receipt = {
-  approved: boolean;
-  reference: string;
-  date: Date;
-  deposit:number;
-  subtotal: number;
-  discount: number;
-  total: number;
-  paymentMethod: string;
-  destination: string;
-  scheduledAt: string;
-};
-
 function PaymentAmount({
   value,
   reserve,
@@ -112,7 +99,7 @@ function PaymentAmount({
 export function PaymentFlow() {
   const t = useTranslations("Application.checkout");
   const dish = useTranslations("Application.menu");
-  const home = useTranslations("Application.home");
+
   const locale = useLocale();
   const german = locale.startsWith("de");
   const currency = new Intl.NumberFormat(locale, {
@@ -143,8 +130,6 @@ export function PaymentFlow() {
   const hasUnavailableItems = menuFailed || !liveMenu || Object.keys(basket).some(id=>basket[id]>0&&!catalogById.get(id)?.available) || invalidRecipe || blockedItems.length > 0 || blockedLines.length > 0 ||
     (!liveMenu && configured.some(line => !menu.some(item => item.id === line.id) && !drinks.some(item => item.id === line.id)));
   const [panel, setPanel] = useState<Panel | null>(null);
-  const [receipt, setReceipt] = useState<Receipt | null>(null);
-  const heading = useRef<HTMLHeadingElement>(null);
   const settings = useTranslations("Application.settings");
   const { items: addresses, save: saveAddress, ready: addressesReady,selectedId,select,selectionError } = useAddresses();
   const [draftAddress, setDraftAddress] = useState<Address | null>(null);
@@ -327,26 +312,10 @@ export function PaymentFlow() {
     return () => cancelAnimationFrame(frame);
   }, [ready, count]);
 
-  useEffect(() => {
-    if (receipt) {
-      window.scrollTo({top: 0, behavior: "instant"});
-      heading.current?.focus({preventScroll: true});
-    }
-  }, [receipt]);
-
   function back() {
-    if (receipt?.approved) router.replace("/orders/");
-    else if (receipt) {
-      confirming.current = false;
-      const url = new URL(location.href);
-      url.searchParams.delete("payment");
-      history.replaceState(history.state, "", url);
-      setReceipt(null);
-    } else {
-      const previous = previousAppPath();
-      if (previous && (["/", "/orders", "/menu"].includes(previous) || menu.some(item => previous === "/menu/" + item.id))) router.back();
-      else router.replace("/menu/");
-    }
+    const previous = previousAppPath();
+    if (previous && (["/", "/orders", "/menu"].includes(previous) || menu.some(item => previous === "/menu/" + item.id))) router.back();
+    else router.replace("/menu/");
   }
 
   function editAddress(entry?: Address) {
@@ -354,7 +323,7 @@ export function PaymentFlow() {
     setDraftAddress(entry ?? {id: "", name: "", line: ""});
   }
 
-  async function confirmOrder(declined: boolean) {
+  async function confirmOrder() {
     if (isGuest()) return router.push(signInHref("/payment"));
     if (!basketMatches({items:basket, configuredItems:configured})) {
       closePanel();
@@ -385,25 +354,13 @@ export function PaymentFlow() {
       const order=await api<{reference:string}>("orders",{quoteId:key},"POST",key);
       if(paymentMethod==="Cash"){
         clearPurchasedBasket(marker);
+        playUiSound("confirmed");
         setScheduledAt("");selectMethod("");setCode("");
         window.dispatchEvent(new Event("orders-updated"));
         router.replace(orderHref(order.reference));return;
       }
-      if(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY){
-        sessionStorage.setItem("stripe-order:"+order.reference,marker);
-        router.push("/payment/stripe/?ref="+encodeURIComponent(order.reference));
-        return;
-      }
-      const decline=declined||new URLSearchParams(location.search).get("payment")==="declined";
-      const result=await api<{status:string;receipt:{approved:boolean;reference:string;date:string;subtotal:number;discount:number;total:number;deposit:number;destination:string}}>(
-        "orders/"+encodeURIComponent(order.reference)+"/payments",{decline},"POST",key);
-      const r=result.receipt;
-      if(result.status==="paid"&&r.approved&&clearPurchasedBasket(marker)){
-        setScheduledAt("");selectMethod("");setCode("");
-      }
-      playUiSound(r.approved?"confirmed":"select");
-      setReceipt({...r,date:new Date(r.date),subtotal:r.subtotal/100,discount:r.discount/100,total:r.total/100,deposit:r.deposit/100,paymentMethod,scheduledAt});
-      window.dispatchEvent(new Event("orders-updated"));
+      sessionStorage.setItem("stripe-order:"+order.reference,marker);
+      router.push("/payment/stripe/?ref="+encodeURIComponent(order.reference));
     } catch (error) {
       confirming.current=false;
       setCoverageError(deliveryError(error)??(german?"Bestellstatus unklar. Bitte Bestellungen prüfen.":"Unable to confirm payment. Check your orders before retrying."));
@@ -433,13 +390,13 @@ export function PaymentFlow() {
     {address ? <ChevronRight size={18}/> : <Plus size={18}/>}
   </UiButton>;
 
-  return <PageTransition pageKey={receipt ? "result" : "checkout"} effect="slide">
+  return <PageTransition pageKey="checkout" effect="slide">
     <main className="checkout checkout-flow">
       <header>
         <Button isIconOnly variant="secondary" aria-label={t("back")} onPress={back}><BackIcon /></Button>
-        <AnimatedTitle ref={heading} tabIndex={-1}>{receipt ? t("details") : t("checkoutTitle")}</AnimatedTitle>
+        <AnimatedTitle tabIndex={-1}>{t("checkoutTitle")}</AnimatedTitle>
       </header>
-      {pendingGuest&&!receipt&&<section className="checkout-group">
+      {pendingGuest&&<section className="checkout-group">
         <p role="status">{transferError || (german?"Dein Gastwarenkorb ist noch separat gespeichert.":"Your guest basket is still saved separately.")}</p>
         <Button fullWidth variant="secondary" onPress={()=>{
           const issue=importGuestCheckout();
@@ -447,30 +404,7 @@ export function PaymentFlow() {
           setTransferError(issue==="limit"?(german?"Bitte reduziere die Mengen im Warenkorb.":"Reduce the quantities in your basket and try again."):issue?(german?"Übertragung fehlgeschlagen.":"Transfer failed. Try again."):"");
         }}>{german?"Gastwarenkorb übernehmen":"Merge guest basket"}</Button>
       </section>}
-      {receipt ? <section className="order-result" data-success={receipt.approved}>
-        <div className="result-symbol">{receipt.approved ? <Check /> : <X />}</div>
-        <h2 role="status">{t(receipt.approved ? "successTitle" : "failureTitle")}</h2>
-        <p>{receipt.approved ? receipt.destination : t("retryHint")}</p>
-        <dl className="checkout-group result-facts">
-          {receipt.approved && <>
-            <div><dt>{t("orderNumber")}</dt><dd>#{orderNumber(receipt.reference)}</dd></div>
-            <div><dt>{t("paymentDate")}</dt><dd>{receipt.date.toLocaleString(locale, {dateStyle:"medium", timeStyle:"short"})}</dd></div>
-            <div><dt>{t("deliveryTime")}</dt><dd>{receipt.scheduledAt ? new Date(receipt.scheduledAt).toLocaleString(locale, {dateStyle:"medium", timeStyle:"short"}) : t("asSoonAsPossible")}</dd></div>
-          </>}
-          <div><dt>{t("payment")}</dt><dd>{receipt.paymentMethod}</dd></div>
-          {receipt.discount > 0 && <>
-            <div><dt>{t("subtotal")}</dt><dd>{money(receipt.subtotal)}</dd></div>
-            <div><dt>{t("discount")}</dt><dd>−{money(receipt.discount)}</dd></div>
-          </>}
-          {receipt.deposit>0&&<div><dt>{german?"Pfand":"Container deposit"}</dt><dd>{money(receipt.deposit)}</dd></div>}
-          <div><dt>{dish("total")}</dt><dd>{money(receipt.total)}</dd></div>
-        </dl>
-        <p>{t("demoPayment")}</p>
-        <Button fullWidth onPress={receipt.approved ? () => router.replace(orderHref(receipt.reference)) : back}>
-          {receipt.approved ? home("trackOrder") : t("retryPayment")} <ArrowRight size={18}/>
-        </Button>
-        {receipt.approved && <Button variant="ghost" fullWidth onPress={back}>{t("viewOrders")}</Button>}
-      </section> : !ready || (count > 0 && (!addressesReady || !cardsReady)) ? (
+      {!ready || (count > 0 && (!addressesReady || !cardsReady)) ? (
         <LoadingSkeleton layout="checkout" />
       ) : !count ? (
         <div className="list-empty" aria-live="polite">
@@ -546,7 +480,7 @@ export function PaymentFlow() {
               paymentMethod === "Cash" ? (german ? "Bestellung prüfen" : "Review order") :
               (german ? "Weiter zur Zahlung" : "Continue to payment")} <ArrowRight size={18} />
           </Button>
-          {paymentMethod ? <p><ShieldCheck size={14} />{paymentMethod==="Cash"?(german?"Bar bei Lieferung":"Pay the courier on delivery"):process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY?"Stripe":t("demoPayment")}</p> :
+          {paymentMethod ? <p><ShieldCheck size={14} />{paymentMethod==="Cash"?(german?"Bar bei Lieferung":"Pay the courier on delivery"):"Stripe"}</p> :
             cardsReady && <p role="status">{german?"Zahlungen sind derzeit nicht verfügbar.":"Payments are currently unavailable."}</p>}
         </footer>
         {panel === "sides" && <SideSuggestions configured={configured} onClose={closePanel} />}

@@ -147,8 +147,8 @@ export function AddressBook() {
 }
 
 export function canUsePaymentMethod(method: string) {
-  return method === "Cash" || process.env.NODE_ENV !== "production" ||
-    Boolean(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY?.trim());
+  const key = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY?.trim();
+  return method === "Cash" || (!!key && (process.env.NODE_ENV !== "production" || key.startsWith("pk_live_")));
 }
 
 export function usePaymentMethods(){

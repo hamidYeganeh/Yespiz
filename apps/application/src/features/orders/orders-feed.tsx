@@ -96,12 +96,12 @@ export function OrdersFeed({ status: tab, onStatusChange, onCancel, onReview }: 
                   </div>
                   <div className="order-total">
                     <b>{total}</b>
-                    {order.paymentStatus==="cash_due" ? <span>{t("orderList.cashDue")}</span> : (!order.paymentStatus||order.paymentStatus==="paid")&&<span><Check size={13} strokeWidth={2.5} aria-hidden="true" />{t("orderList.paid")}{order.simulated?" · Demo":""}</span>}
+                    {order.paymentStatus==="cash_due" ? <span>{t("orderList.cashDue")}</span> : order.paymentStatus==="paid"&&<span><Check size={13} strokeWidth={2.5} aria-hidden="true" />{t("orderList.paid")}</span>}
                   </div>
                 </Link>
                 <OrderJourney order={order} />
                 <div className="orders-actions">
-                  {(!order.paymentStatus||order.paymentStatus==="pending"||order.stage==="matching"||order.stage==="waiting")&&<UiButton data-yp-control="" type="button" aria-haspopup="dialog" onPress={() => onCancel(order.reference)}>
+                  {(order.paymentStatus==="pending"||order.stage==="matching"||order.stage==="waiting")&&<UiButton data-yp-control="" type="button" aria-haspopup="dialog" onPress={() => onCancel(order.reference)}>
                     <CircleX size={15} aria-hidden="true" />{t("orderList.cancel")}
                   </UiButton>}
                   <Link className="order-track" href={orderHref(order.reference)} transitionTypes={["slide"]}>

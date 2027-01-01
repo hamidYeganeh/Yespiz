@@ -801,7 +801,7 @@ export async function verifyMarkets(url, db, code, first, second) {
           packageId,
         ])
       ).rows[0].reference;
-      await customer.goto(url + '/orders/demo/?ref=' + ref);
+      await customer.goto(url + '/orders/details/?ref=' + ref);
       const showPin = customer.getByText('Show delivery PIN', { exact: true });
       await customer.getByRole('button',{name:'Message courier'}).click();
       const chat = customer.getByRole('dialog',{name:'Message courier'});
@@ -874,7 +874,7 @@ export async function verifyMarkets(url, db, code, first, second) {
         /Private dispatch note|Contact restored/,
       );
       await customer
-        .locator('a[href*="orders/demo"][href*="' + ref + '"]')
+        .locator('a[href*="orders/details"][href*="' + ref + '"]')
         .click();
       await visibleCode.waitFor({ state: 'detached' });
       await showPin.waitFor();
@@ -906,7 +906,7 @@ export async function verifyMarkets(url, db, code, first, second) {
       assert.equal(await delivered.count(), 1);
       await delivered.click();
       const orderLink = customer.locator(
-        'a[href*="orders/demo"][href*="' + ref + '"]',
+        'a[href*="orders/details"][href*="' + ref + '"]',
       );
       await orderLink.waitFor();
       await customer.route('**/api/v1/account/notifications', (route) =>

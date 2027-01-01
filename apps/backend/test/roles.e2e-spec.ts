@@ -1,3 +1,5 @@
+import express from 'express';
+import { OtpMail } from '../src/features/identity/otp-mail.js';
 import { codeHash } from '../src/features/identity/customer-auth.js';
 import { firstOrderDiscount } from '../src/features/commerce/referral-rules.js';
 import { SmsSender } from '../src/features/delivery/courier.js';
@@ -32,15 +34,25 @@ it.skipIf(!!process.env.YESPIZ_SANDBOX_KEY)(
   () => exerciseDelivery(true),
   150000,
 );
-async function exerciseDelivery(returnToBranch: boolean) {
+it.skipIf(!!process.env.YESPIZ_SANDBOX_KEY)(
+  'delivers a cash order through live order, kitchen, rider and settlement APIs',
+  () => exerciseDelivery(false, true),
+  150000,
+);
+async function exerciseDelivery(returnToBranch: boolean, cashDelivery = false) {
+  if (cashDelivery) vi.stubEnv('YESRIDE_DELIVERY_CENTS', '420');
   const sandboxKey = process.env.YESPIZ_SANDBOX_KEY;
   if (sandboxKey && !/^sk_test_[A-Za-z0-9]+$/.test(sandboxKey))
     throw new Error('Stripe sandbox required');
   let sandboxIntent: Stripe.PaymentIntent | undefined;
   vi.stubEnv('OTP_SECRET', 'test-only-secret-for-challenge-signatures');
   let loginCode = '';
+  let emailCode = '';
+  const browserCash = cashDelivery && process.env.YESPIZ_CASH_BROWSER === '1';
   const db = new PGlite();
   const module = await Test.createTestingModule({ imports: [AppModule] })
+    .overrideProvider(OtpMail)
+    .useValue({ send: (_target: string, code: string) => { emailCode = code; } })
     .overrideProvider(SmsSender)
     .useValue({
       send: (_target: string, value: string) => {
@@ -59,7 +71,10 @@ async function exerciseDelivery(returnToBranch: boolean) {
       { query: (q, args) => db.query(q, args), script: (q) => db.exec(q) },
       resolve(import.meta.dirname, '../migrations'),
     );
-    await app.init();
+    if (browserCash) {
+      app.use(express.static(resolve('../application/out')));
+      await app.listen(0, '127.0.0.1');
+    } else await app.init();
     const http = request(app.getHttpServer());
     async function session(audience: string, role: string, scope: string) {
       const token = randomBytes(32).toString('hex');
@@ -101,7 +116,7 @@ async function exerciseDelivery(returnToBranch: boolean) {
         .put(methodPath)
         .set('Authorization', auth)
         .send({
-          methods: { ...methods, card, cash: returnToBranch && card },
+          methods: { ...methods, card, cash: (returnToBranch || cashDelivery) && card },
           expectedVersion,
         });
     await configureMethods(user.auth, 0, false).expect(403);
@@ -1003,7 +1018,19 @@ async function exerciseDelivery(returnToBranch: boolean) {
           .send({ qr: code.qr })
           .expect(403);
         expect((await preview(2, 0)).status).toBe('AVAILABLE');
-        const waiter = await session('account', 'CUSTOMER', 'account');
+        async function registerCustomer() {
+          const email = 'cash-customer@example.org';
+          const auth = (path: string) => http.post('/api/v1/account/auth/' + path);
+          const { body: challenge } = await auth('otp').send({ email, purpose: 'continue' }).expect(200);
+          const { body: proof } = await auth('otp/confirm').send({
+            email, challengeId: challenge.challengeId, otp: emailCode,
+          }).expect(200);
+          const { body: member } = await auth('sign-up').send({
+            email, name: 'Customer', street: data.line, point: data.point, verificationToken: proof.verificationToken,
+          }).expect(200);
+          return { auth: 'Bearer ' + member.accessToken, account: member.account };
+        }
+        const waiter = cashDelivery ? await registerCustomer() : await session('account', 'CUSTOMER', 'account');
         const home = await create(
           '/api/v1/account/addresses',
           { name: 'Home', line: data.line, point: data.point },
@@ -1014,23 +1041,31 @@ async function exerciseDelivery(returnToBranch: boolean) {
           items: { '2': 1 },
           configuredItems: [],
         };
-        const temporary = await create(matches, request, waiter.auth);
-        const waitingQuote = await create(
-          '/api/v1/checkout/quotes',
-          {
-            ...request,
-            matchRequestId: temporary.matchRequestId,
-            paymentMethod: returnToBranch ? 'Cash' : 'card',
-          },
-          waiter.auth,
-        );
-        const waitingOrder = await create(
-          '/api/v1/orders',
-          { quoteId: waitingQuote.quoteId },
-          waiter.auth,
-        );
+        const submitCheckout = async () => {
+          if (browserCash && 'account' in waiter) {
+            const { checkout } = await import(resolve('browser-test/cash-checkout.mjs'));
+            return checkout(await app.getUrl(), waiter.auth.slice(7), waiter.account, home);
+          }
+          const temporary = await create(matches, request, waiter.auth);
+          const waitingQuote = await create(
+            '/api/v1/checkout/quotes',
+            {
+              ...request,
+              matchRequestId: temporary.matchRequestId,
+              paymentMethod: returnToBranch || cashDelivery ? 'Cash' : 'card',
+            },
+            waiter.auth,
+          );
+          const waitingOrder = await create(
+            '/api/v1/orders',
+            { quoteId: waitingQuote.quoteId },
+            waiter.auth,
+          );
+          return { temporary, waitingQuote, waitingOrder };
+        };
+        const { temporary, waitingQuote, waitingOrder } = await submitCheckout();
         const waitPath = '/api/v1/orders/' + waitingOrder.reference;
-        if (returnToBranch) {
+        if (returnToBranch || cashDelivery) {
           expect(waitingOrder.paymentStatus).toBe('cash_due');
           await post(
             waitPath + '/payments',
@@ -1046,8 +1081,52 @@ async function exerciseDelivery(returnToBranch: boolean) {
           await http.get(offersPath).set('Authorization', manager).expect(200)
         ).body;
         expect(refused.cashDue).toBe(
-          returnToBranch ? waitingQuote.total : null,
+          returnToBranch || cashDelivery ? waitingQuote.total : null,
         );
+        if (cashDelivery) {
+          const read = async (path: string, auth: string) =>
+            (await http.get(path).set('Authorization', auth).expect(200)).body;
+          expect(waitingOrder).toMatchObject({ simulated: false, paymentStatus: 'cash_due', total: 1700 });
+          await http.get(waitPath).set('Authorization', manager).expect(404);
+          await http.get(waitPath).set('Authorization', driver.auth).expect(403);
+          await post('/api/v1/orders', waiter.auth, 'duplicate-cash-order')
+            .send({ quoteId: waitingQuote.quoteId }).expect(409);
+          await create(offersPath + '/' + refused.id + '/accept', { expectedVersion: refused.version }, manager);
+          const kitchen = '/api/v1/business/orders';
+          const ticket = kitchen + '/' + waitingOrder.reference;
+          const [job] = await read(kitchen, manager);
+          const start = await create(ticket + '/start', { expectedVersion: job.version }, manager);
+          await create(ticket + '/ready', {
+            expectedVersion: start.version, packedQuantities: [1], packageCount: 1,
+          }, manager);
+          const trips = '/api/v1/courier/trips';
+          const [offer] = await read(trips, driver.auth);
+          expect(offer).toMatchObject({ cashDue: waitingQuote.total, feeCents: 420, simulated: false });
+          await create(trips + '/' + offer.id + '/accept', { offerId: offer.offerId }, driver.auth);
+          const [trip] = await read(trips, driver.auth);
+          const [stop] = trip.stops;
+          const pickup = await create(ticket + '/pickup-code', {}, manager);
+          await create('/api/v1/courier/packages/' + stop.packageIds[0] + '/pickup', { qr: pickup.qr }, driver.auth);
+          expect(await read(waitPath, waiter.auth)).toMatchObject({ stage: 'out_for_delivery', paymentStatus: 'cash_due' });
+          const proof = await create(waitPath + '/delivery-code', {}, waiter.auth);
+          const drop = '/api/v1/courier/stops/' + stop.id + '/deliver';
+          const body = { pin: proof.pin, cashCents: waitingQuote.total, tipCents: 100 };
+          await post(drop, driver.auth, 'underpaid').send({ ...body, cashCents: 1 }).expect(409);
+          for (let i = 0; i < 2; i++)
+            await post(drop, driver.auth, 'delivered-once').send(body).expect(200);
+          expect(await read(waitPath, waiter.auth)).toMatchObject({
+            status: 'completed', stage: 'delivered', simulated: false, paymentStatus: 'paid',
+          });
+          const cash = await db.query<{ id: string; cents: number; tip: number }>(
+            'SELECT id,cents,tip FROM ride_cash WHERE reference=$1', [waitingOrder.reference],
+          );
+          expect(cash.rows).toMatchObject([{ cents: waitingQuote.total, tip: 100 }]);
+          const id = cash.rows[0].id;
+          await create('/api/v1/courier/cash/' + id + '/handover', {}, driver.auth);
+          await create('/api/v1/business/ride-cash/' + id + '/receive', { cents: waitingQuote.total }, manager);
+          expect((await read('/api/v1/business/finance', manager)).cash[0].outstanding).toBe('0');
+          return;
+        }
         // Simulate a release timestamp still ahead of the database clock.
         // The only rider and final pizza are held by this very checkout.
         await db.transaction(async (tx) => {

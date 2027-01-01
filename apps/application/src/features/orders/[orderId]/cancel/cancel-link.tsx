@@ -8,7 +8,7 @@ import { useEffect } from "react";
 export function CancelLink({ orderId }: { orderId: string }) {
   const router = useRouter();
   const params = useSearchParams();
-  const reference = orderId === "demo" ? params.get("ref") : orderId;
+  const reference = orderId === "demo" || orderId === "details" ? params.get("ref") : orderId;
   useEffect(() => {
     router.replace(reference ? `/orders/?cancel=${encodeURIComponent(reference)}` : "/orders/");
   }, [reference, router]);

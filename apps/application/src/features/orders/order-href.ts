@@ -5,7 +5,7 @@ export function orderNumber(reference: string) {
 }
 
 export function orderHref(reference: string) {
-  return `/orders/demo?ref=${encodeURIComponent(reference)}`;
+  return `/orders/details/?ref=${encodeURIComponent(reference)}`;
 }
 
 export function supportHref(reference?:string) {

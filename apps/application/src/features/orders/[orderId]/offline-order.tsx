@@ -24,14 +24,14 @@ import { useOrder } from "../use-order";
 import { CourierChat } from "./courier-chat";
 import { api } from "../../auth/actions";
 import { OrderTimeline } from "./order-timeline";
-import { OrderTracking } from "./tracking";
+
 
 export function OfflineOrder() {
   const t = useTranslations("Application");
   const de=useLocale().startsWith("de");
   const dish = useTranslations("Application.menu");
   const format = useFormatter();
-  const reference = useSearchParams().get("ref") || "1";
+  const reference = useSearchParams().get("ref") || "";
   const { order, ready, status } = useOrder(reference);
   const [reviewOpen, setReviewOpen] = useState(false);
   const [cancelling,setCancelling]=useState(false);
@@ -45,7 +45,6 @@ export function OfflineOrder() {
     <p role="status">{t("orderList.unavailableHelp")}</p>
     <ButtonLink href="/orders/">{t("checkout.viewOrders")}</ButtonLink>
   </main>;
-  if (status === "active"&&!order.paymentStatus) return <OrderTracking orderId={reference} order={order} />;
 
   const date = new Date(order.date);
   const items = [
@@ -88,7 +87,7 @@ export function OfflineOrder() {
       </div>}
       {order.paymentMethod && <div>
         <dt><CreditCard size={19} aria-hidden />{t("checkout.payment")}</dt>
-        <dd>{order.paymentStatus==="cash_due"?(de?"Bar bei Lieferung":"Cash on delivery"):order.paymentMethod}{order.simulated?" · Demo":""}{order.paymentStatus==="pending"?(de?" · Ausstehend":" · Pending"):""}</dd>
+        <dd>{order.paymentStatus==="cash_due"?(de?"Bar bei Lieferung":"Cash on delivery"):order.paymentMethod}{order.paymentStatus==="pending"?(de?" · Ausstehend":" · Pending"):""}</dd>
       </div>}
     </dl>
     {(order.stage==="matching"||order.stage==="waiting")&&<section aria-live="polite">

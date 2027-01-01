@@ -36,7 +36,7 @@ if (process.env.VERCEL_ENV === 'production' || checkOnly) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(process.env.FIRST_ADMIN_EMAIL || ''))
       missing.push('FIRST_ADMIN_EMAIL');
   }
-  if (!catalogOnly && full) missing.push(...missingOrderingConfig());
+  if (!catalogOnly && full) missing.push(...missingOrderingConfig(true));
   if (missing.length)
     throw Error('Missing production variables: ' + missing.join(', '));
   if (!catalogOnly && (

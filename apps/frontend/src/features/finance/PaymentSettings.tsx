@@ -11,7 +11,11 @@ const labels = {
     applePay: 'Apple Pay',
 }
 type Key = keyof typeof labels
-type Settings = { version: number; methods: Record<Key, boolean> }
+type Settings = {
+    version: number
+    methods: Record<Key, boolean>
+    readiness?: { delivery: boolean; stripe: boolean }
+}
 const path = 'admin/resources/payment-methods'
 export default function PaymentSettings({ token }: { token: string }) {
     const decision = useDecision()
@@ -43,6 +47,12 @@ export default function PaymentSettings({ token }: { token: string }) {
                 pauses checkout. Wallet availability also depends on the device
                 and Stripe account.
             </p>
+            {data?.readiness && (
+                <div role="status">
+                    {!data.readiness.delivery && <p>Checkout is paused. Complete dispatch, courier sign-in and the delivery fee before taking orders.</p>}
+                    {!data.readiness.stripe && <p>Online payments are unavailable until live Stripe credentials and the webhook are connected. Cash on delivery works independently.</p>}
+                </div>
+            )}
             {data && (
                 <UiForm data-yp-control=""
                     key={data.version}
@@ -53,7 +63,8 @@ export default function PaymentSettings({ token }: { token: string }) {
                             Object.keys(labels).map((k) => [k, fields.has(k)]),
                         )
                         if (
-                            !Object.values(methods).some(Boolean) &&
+                            !Object.entries(methods).some(([key, checked]) =>
+                                checked && (key === 'cash' || data.readiness?.stripe !== false)) &&
                             !(await decision.confirm('Pause checkout', 'Pause checkout in all cities?'))
                         )
                             return

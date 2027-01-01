@@ -1,9 +1,8 @@
 "use client";
 
-import { Button as UiButton } from "@heroui/react";
 import { DrinkImage } from "../menu/drink-image";
 import { Button } from "@heroui/react";
-import { Check, LockKeyhole, ArrowRight } from "lucide-react";
+import { LockKeyhole, ArrowRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { BottomSheet } from "@/components/ui/xevrion-stacked-drawer";
@@ -63,32 +62,21 @@ export function SideSuggestions({ configured, onClose }: {
 
 export function PaymentReview({ referral, seller, allergens, eta, method, amount, destination, onClose, onConfirm }: {
   referral?:string;
-  seller:string; allergens:string[]; eta:string; method: string; amount: string; destination: string; onClose: () => void; onConfirm: (declined: boolean) => void;
+  seller:string; allergens:string[]; eta:string; method: string; amount: string; destination: string; onClose: () => void; onConfirm: () => void;
 }) {
   const de = useLocale().startsWith("de");
   const t = useTranslations("Application.checkout");
-  const [decline, setDecline] = useState(false);
   const cash = method === "Cash";
   const stripe = method === "Stripe" || method.startsWith("••••");
   const provider = stripe ? "Stripe" : method;
-  const connected=cash||!!process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
   return <BottomSheet fitContent title={de ? "Zahlung prüfen" : "Review payment"} closeLabel={t("close")} onClose={onClose}>
     {close => <div className="payment-review">
-      <div className="review-provider"><PaymentMark value={provider} /><strong>{cash?(de?"Bar bei Lieferung":"Cash on delivery"):provider}{!connected&&" · Demo"}</strong><LockKeyhole size={17} /></div>
+      <div className="review-provider"><PaymentMark value={provider} /><strong>{cash?(de?"Bar bei Lieferung":"Cash on delivery"):provider}</strong><LockKeyhole size={17} /></div>
       <strong className="review-amount">{amount}</strong>
       {referral && <p>{de?"Einladungsrabatt für die erste Bestellung":"First order invitation discount"} · −{referral}</p>}
       <p>{seller} · {destination}</p><p>{eta}</p>
       {allergens.length>0 && <p><strong>{de?"Allergene":"Allergens"}</strong> · {allergens.join(", ")}</p>}
-      {!connected&&<div className="checkout-group" role="group" aria-label={de ? "Testzahlung" : "Test payment"}>
-        {[false, true].map(reject => <UiButton data-yp-control="" key={String(reject)} type="button" className="checkout-row"
-          aria-pressed={decline === reject} onPress={() => setDecline(reject)}>
-          <span className="checkout-symbol">{decline === reject && <Check size={18} />}</span>
-          <span><strong>{reject ? (de ? "Ablehnung testen" : "Test a decline")
-            : stripe ? (de ? "Testkarte " : "Test card ") + (method === "Stripe" ? "•••• 4242" : method) : method}</strong>
-            <small>{reject ? (de ? "Warenkorb bleibt erhalten" : "Keeps your basket for retry") : t("demoPayment")}</small></span>
-        </UiButton>)}
-      </div>}
-      <Button fullWidth onPress={() => onConfirm(!cash&&decline)}>{cash?(de?"Zahlungspflichtig bestellen":"Place order and pay on delivery"):connected?(de?"Weiter zur Zahlung":"Continue to payment"):(de ? "Testzahlung" : "Pay in demo")} · {amount}</Button>
+      <Button fullWidth onPress={onConfirm}>{cash?(de?"Zahlungspflichtig bestellen":"Place order and pay on delivery"):(de?"Weiter zur Zahlung":"Continue to payment")} · {amount}</Button>
       <Button fullWidth variant="ghost" onPress={close}>{de ? "Zurück zur Kasse" : "Back to checkout"}</Button>
     </div>}
   </BottomSheet>;

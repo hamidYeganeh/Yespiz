@@ -11,6 +11,7 @@ import { z } from 'zod';
 import { actor, bearer } from '../../access.js';
 import { validate } from '../identity/customer-auth.js';
 import { Database, type Sql } from '../../database.js';
+import { livePayments } from '../../ordering-config.js';
 
 const methods = z.strictObject({
   card: z.boolean(),
@@ -38,8 +39,9 @@ async function read(sql: Sql) {
   };
 }
 function enabled(settings: z.infer<typeof methods>) {
+  const { delivery, stripe } = livePayments();
   return (Object.keys(names) as (keyof typeof names)[])
-    .filter((k) => settings[k])
+    .filter((k) => delivery && settings[k] && (k === 'cash' || stripe))
     .map((k) => names[k]);
 }
 export async function assertMethod(sql: Sql, value: unknown) {
@@ -60,7 +62,7 @@ export class PaymentSettings {
   admin(@Req() req: Request) {
     return this.db.transaction(async (sql) => {
       await actor(sql, bearer(req), true);
-      return read(sql);
+      return { ...(await read(sql)), readiness: livePayments() };
     });
   }
   @Put('admin/resources/payment-methods')
@@ -85,7 +87,7 @@ export class PaymentSettings {
         'INSERT INTO payment_method_history(version,methods,actor_id) VALUES($1,$2,$3)',
         [next.version, JSON.stringify(next.methods), uid],
       );
-      return next;
+      return { ...next, readiness: livePayments() };
     });
   }
 }
